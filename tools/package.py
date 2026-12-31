@@ -38,7 +38,7 @@ def archive(filename, entries):
     return target.read_bytes()
 
 
-kit = {name: (build / name).read_bytes() for name in ['desktop.js', 'installer.py', 'LICENSE-noble-hashes.txt']}
+kit = {name: (build / name).read_bytes() for name in ['desktop.js', 'installer.py', 'LICENSE-noble-hashes.txt','LICENSE-noble-curves.txt']}
 kit['README.md'] = (root / 'docs/usage.md').read_bytes()
 kit['LICENSE'] = (root / 'LICENSE').read_bytes()
 if sha(kit['desktop.js']).encode() not in kit['installer.py']:

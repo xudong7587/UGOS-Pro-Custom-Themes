@@ -15,8 +15,10 @@ export function glassPreferences(input) {
 
 // Keep the foreground icons opaque. Only the single layer behind them
 // receives the tint, rim and displacement map, in both preview and live Dock.
-export function paintGlass(el,glass,dark) {
-  const radius=8+glass.radius*.19;
+export function paintGlass(el,glass,dark,concentric,scale=1) {
+  // The default follows the corners of the outer icons as sizes change.
+  // A smaller custom percentage keeps the original 8px lower limit.
+  const radius=(8+(concentric-8)*glass.radius/100)*scale;
   el.style.setProperty('--si-glass-radius',radius+'px');
   paintSurface(el,{...glass,radius,dark,dock:true,palette:'catppuccin'});
 }
@@ -52,6 +54,9 @@ export function glassEditor(ui,picker,dock,get,change,artwork,backIcon) {
     <div class="si-glass-note" role="status"></div>`;
   ui.append(page);
   const back=page.querySelector('.si-glass-back');
+  const sample=picker.querySelector('.si-dock-sample');
+  const scene=page.querySelector('.si-glass-scene');
+  const look=page.querySelector('.si-glass-look');
   const preview=page.querySelector('.si-glass-preview');
   const icons=page.querySelector('.si-glass-icons');
   const notice=page.querySelector('.si-glass-note');
@@ -60,28 +65,50 @@ export function glassEditor(ui,picker,dock,get,change,artwork,backIcon) {
   const night=matchMedia('(prefers-color-scheme: dark)');
   const reduced=matchMedia('(forced-colors: active), (prefers-reduced-transparency: reduce)');
   let scroll=0,signature='';
+  // Use a constant scale at each viewport size so changing padding or
+  // spacing cannot make the preview icons shrink, even at maximum values.
+  function drawSample(){
+    if(!scene.clientWidth || !scene.clientHeight)return;
+    const {size,spacing,padding,glass}=get();
+    const count=Math.max(1,icons.childElementCount);
+    const scale=Math.min(1,(scene.clientWidth-16)/(count*160+(count-1)*32+64),
+      (scene.clientHeight-12)/(160+64));
+    if(scale<=0)return;
+    preview.style.padding=padding*scale+'px';
+    preview.style.setProperty('--si-sample-size',size*scale+'px');
+    icons.style.gap=spacing*scale+'px';
+    const inside=size*dock.iconRadius()/100;
+    preview.style.setProperty('--si-sample-corner',inside*scale+'px');
+    preview.toggleAttribute('data-night',night.matches);
+    paintGlass(preview,glass,night.matches,inside+padding,scale);
+  }
+  const resize=new ResizeObserver(drawSample);
+  resize.observe(scene);
   function render(){
     const state=get(),glass=state.glass;
     const active=Object.keys(presets).find(id=>fields.every(k=>presets[id][k]===glass[k]));
     entry.querySelector('span').textContent=presets[active]?.label||'自定义';
+    if(page.hidden && picker.hidden){clearSurface(preview);return;}
+    const parent=page.hidden?sample:look;
+    if(scene.parentElement!==parent)parent.prepend(scene);
+    const apps=dock.apps();
+    const samples=[...new Set([...state.pins,...apps.keys()])].map(id=>apps.get(id)).filter(Boolean).slice(0,page.hidden?3:4);
+    const next=JSON.stringify(samples.map(app=>[app.id,app.src,app.name]));
+    if(next!==signature){
+      signature=next;
+      icons.replaceChildren(...samples.map(app=>artwork(doc,app)));
+    }
+    drawSample();
     if(page.hidden)return;
     for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.glassPreset===active));
     for(const input of inputs){
       const n=glass[input.dataset.glass];
       if(input.valueAsNumber!==n)input.value=n;
       input.style.setProperty('--si-percent',n+'%');
-      input.setAttribute('aria-valuetext',n+'%');
-      input.parentNode.querySelector('output').value=n+'%';
+      const label=input.dataset.glass==='radius' && n===100?'同心':n+'%';
+      input.setAttribute('aria-valuetext',label);
+      input.parentNode.querySelector('output').value=label;
     }
-    const apps=dock.apps();
-    const samples=[...new Set([...state.pins,...apps.keys()])].map(id=>apps.get(id)).filter(Boolean).slice(0,4);
-    const next=JSON.stringify(samples.map(app=>[app.id,app.src,app.name]));
-    if(next!==signature){
-      signature=next;
-      icons.replaceChildren(...samples.map(app=>artwork(doc,app)));
-    }
-    preview.toggleAttribute('data-night',night.matches);
-    paintGlass(preview,glass,night.matches);
     notice.textContent=reduced.matches?'系统已限制透明效果':!state.enabled || !state.pins.some(id=>apps.has(id))?
       '示例预览 · 开启 Dock 并添加应用后生效':ui.hasAttribute('data-phone')?'仅用于手机':'仅用于电脑';
   }
@@ -101,9 +128,9 @@ export function glassEditor(ui,picker,dock,get,change,artwork,backIcon) {
   };
   function leave(){
     page.hidden=true;
-    clearSurface(preview);
     ui.dataset.editing='dock';
     picker.hidden=false;
+    render();
     ui.parentElement.scrollTop=scroll;
     entry.focus({preventScroll:true});
   }
@@ -116,6 +143,7 @@ export function glassEditor(ui,picker,dock,get,change,artwork,backIcon) {
     render,
     notice(text){if(!page.hidden)notice.textContent=text;},
     dispose(){
+      resize.disconnect();
       for(const mq of [night,reduced])mq.removeEventListener('change',render);
       clearSurface(preview);
     }

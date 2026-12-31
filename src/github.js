@@ -1,4 +1,4 @@
-import {builtins,digest as sha256} from './provider.js';
+import {builtins,digest as sha256} from './bridge.js';
 // Public data only. Neither the catalog nor a pack can supply a URL or script.
 const base='https://raw.githubusercontent.com/xudong7587/UGOS-Pro-Custom-Themes/main/feed/';
 const MiB=1024*1024;

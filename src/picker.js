@@ -20,10 +20,20 @@ export function dockPicker(ui, dock, get, update) {
       <strong>底部 Dock</strong><span class="si-sync-group"><span class="si-sync" role="status"></span><button type="button" class="si-retry">立即同步</button></span>
       <label class="si-toggle">显示 Dock<input type="checkbox" role="switch" name="dock-enabled"></label>
     </div>
-    <button type="button" class="si-open-glass">
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2C8 5 4 9 4 12a6 6 0 0 0 12 0c0-3-4-7-6-10Z"/><path d="M7 12a3 3 0 0 0 3 3" stroke-linecap="round"/></svg>
-      玻璃效果<span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
-    </button>
+    <div class="si-dock-design">
+      <div class="si-dock-sample"></div>
+      <div class="si-options" role="group" aria-label="Dock 布局">
+        ${[['size','图标大小',44,160],['spacing','图标间距',0,32],['padding','内边距',0,32]].map(([key,label,min,max])=>`
+          <div><label for="si-dock-${key}">${label}</label>
+            <input id="si-dock-${key}" name="dock-${key}" type="range" min="${min}" max="${max}">
+            <output for="si-dock-${key}" aria-hidden="true"></output></div>`).join('')}
+      </div>
+      <button type="button" class="si-open-glass">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2C8 5 4 9 4 12a6 6 0 0 0 12 0c0-3-4-7-6-10Z"/><path d="M7 12a3 3 0 0 0 3 3" stroke-linecap="round"/></svg>
+        玻璃效果<span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+      </button>
+      <label class="si-toggle">悬停放大<input type="checkbox" role="switch" name="dock-zoom"></label>
+    </div>
     <div class="si-library">
       <div class="si-column">
         <div class="si-list-title"><strong>桌面应用</strong>
@@ -35,13 +45,6 @@ export function dockPicker(ui, dock, get, update) {
           <span class="si-feedback" role="status"></span></div>
         <div class="si-list si-fixed" role="list" aria-label="Dock 顺序"></div>
       </div>
-    </div>
-    <div class="si-options">
-      <div><label for="si-dock-size">图标大小<output aria-hidden="true"></output></label>
-        <input id="si-dock-size" name="dock-size" type="range" min="44" max="160"></div>
-      <div><label for="si-dock-spacing">图标间距<output aria-hidden="true"></output></label>
-        <input id="si-dock-spacing" name="dock-spacing" type="range" min="0" max="32"></div>
-      <label class="si-toggle">悬停放大<input type="checkbox" role="switch" name="dock-zoom"></label>
     </div>`;
   ui.append(picker);
   const back = picker.querySelector('.si-back');
@@ -155,6 +158,7 @@ export function dockPicker(ui, dock, get, update) {
   entry.onclick = () => {
     picker.hidden=false;
     ui.dataset.editing='dock';
+    ui.parentElement.scrollTop=0;
     query.value='';
     notice('');
     render();
@@ -163,6 +167,7 @@ export function dockPicker(ui, dock, get, update) {
   back.onclick = () => {
     picker.hidden=true;
     delete ui.dataset.editing;
+    glass.render();
     entry.focus({preventScroll:true});
   };
   query.oninput = () => {available.scrollTop=0;render();};

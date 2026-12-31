@@ -1,6 +1,6 @@
 import {themeId} from './themes.js';
 // Use the logged-in UGOS file manager. The desktop never reads credentials
-// and never delegates NAS authentication to a separate server.
+// and never delegates NAS authentication to Library or to a separate server.
 const filename='.sunny-dock-v1.json';
 const format='sunny-dock/1';
 const options={showError:false,timeout:10000};
@@ -121,7 +121,7 @@ export function accountPreferences({dock,phone,scope,receive,dirty,read,status})
     active=true;
     let failure='unknown';
     try {
-      client??=(await import('/desktop/static/ugos-core-Cuu-qOJV.js')).o;
+      client??=(await import(new URL('/desktop/static/ugos-core-Cuu-qOJV.js',location.origin).href)).o;
       const id=await who(client);
       if(!current())return;
       if(owner!==id){owner=id;scope(id);}

@@ -1,4 +1,4 @@
-import {accepts, effective, remember} from './provider.js';
+import {initialize, accepts, effective, remember} from './bridge.js';
 import {installMobileMenu} from './mobile-menu.js';
 import {bindPreview} from './live-preview.js';
 import {accountPreferences,shared} from './account.js';
@@ -11,15 +11,15 @@ import {glassPreferences} from './glass.js';
 import {dockPicker} from './picker.js';
 
 // Run once in the host desktop. The settings window can be a same-origin iframe.
-(() => {
-  'use strict';
+export function mount(host,attachUpdates) {
+  initialize(host);
   if (window !== window.top || !accepts() ||
       !/^\/desktop(?:\/|$)/.test(location.pathname) || document.getElementById('sunny-ugos-icons')) return;
   const LEGACY = 'sunny-ugos-icons-v1';
   const hosted = document.body?.dataset.versionnumber==='81070';
   let KEY = hosted ? '' : LEGACY;
   const phone = matchMedia('(max-width: 800px), (max-width: 1024px) and (max-height: 540px), (max-width: 1024px) and (pointer: coarse)');
-  const small = Object.freeze({size:56,gap:24,dockSize:56,dockSpacing:6});
+  const small = Object.freeze({size:56,gap:24,dockSize:56,dockSpacing:6,dockPadding:13});
   let sync, syncText=hosted?'正在同步':'';
   const defaults = Object.freeze({ enabled: true, size: 60, gap: 44, frame: false });
   const limits = { size: [36, 160], gap: [24, 112] };
@@ -37,7 +37,7 @@ import {dockPicker} from './picker.js';
       if (!data) return result;
       result.theme = themeId(data.theme);
       result.github = data.github===true && result.theme.startsWith('nas-');
-      for(const [k,[lo,hi]] of Object.entries({...limits,dockSize:[44,160],dockSpacing:[0,32]})){
+      for(const [k,[lo,hi]] of Object.entries({...limits,dockSize:[44,160],dockSpacing:[0,32],dockPadding:[0,32]})){
         if(Number.isInteger(data.mobile?.[k]))result.mobile[k]=Math.max(lo,Math.min(hi,data.mobile[k]));
       }
       result.dock = dockPreferences(data.dock);
@@ -84,7 +84,8 @@ import {dockPicker} from './picker.js';
     restore();
   }
   function viewDock(value) {
-    return phone.matches?{...value.dock,size:value.mobile.dockSize,spacing:value.mobile.dockSpacing,glass:value.mobile.glass}:value.dock;
+    const {dockSize:size,dockSpacing:spacing,dockPadding:padding,glass}=value.mobile;
+    return phone.matches?{...value.dock,size,spacing,padding,glass}:value.dock;
   }
   function savePins(pins) {
     // An open settings panel owns the live preview, including direct drops.
@@ -107,7 +108,7 @@ import {dockPicker} from './picker.js';
   }
   function apply(value) {
     const layout=phone.matches?value.mobile:value;
-    dock.update(viewDock(value));
+    dock.update(viewDock(value),effective(value.theme));
     library.select(effective(value.theme),value.github);
     if (!value.enabled) {
       root.removeAttribute('data-sunny-icons');
@@ -147,6 +148,15 @@ import {dockPicker} from './picker.js';
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
       <button class="si-open-dock" type="button"><span>底部 Dock</span><span class="si-count"></span>
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+      <div class="si-program">
+        <div class="si-program-line"><span class="si-program-version"></span>
+          <button type="button" class="si-program-check">更新主程序</button>
+          <button type="button" class="si-program-reload" hidden>刷新启用</button>
+        </div>
+        <div class="si-program-line"><span class="si-program-status" role="status"></span>
+          <button type="button" class="si-program-reset" hidden>恢复内置版</button>
+        </div>
+      </div>
       <div class="si-note"><span aria-live="polite"></span><button type="button">恢复默认</button></div>`;
     const note = ui.querySelector('.si-note span');
     const inputs = [...ui.querySelectorAll('input')];
@@ -154,9 +164,10 @@ import {dockPicker} from './picker.js';
     let dirty = false;
     const picker = dockPicker(ui, dock, () => viewDock(draft), value => {
       if (!phone.matches) return edit({dock:value});
-      const {size,spacing,glass,...shared}=value;
-      edit({dock:{...draft.dock,...shared},mobile:{...draft.mobile,dockSize:size,dockSpacing:spacing,glass}});
+      const {size,spacing,padding,glass,...shared}=value;
+      edit({dock:{...draft.dock,...shared},mobile:{...draft.mobile,dockSize:size,dockSpacing:spacing,dockPadding:padding,glass}});
     });
+    const detachUpdates=attachUpdates(ui,()=>dirty || [...panels.values()].some(p=>p.isDirty()));
     const stopPreview=bindPreview(ui,phone);
     const themes = themePicker(ui, library, dock, () => effective(draft.theme), theme => edit({theme:remember(theme),github:library.publicTheme(theme)}));
     const retry=ui.querySelector('.si-retry');
@@ -240,6 +251,7 @@ import {dockPicker} from './picker.js';
       isDirty: () => dirty,
       unmount() {
         footer.removeEventListener('click', confirm, true);
+        detachUpdates();
         stopPreview();
         picker.dispose();
         themes.dispose();
@@ -332,4 +344,4 @@ import {dockPicker} from './picker.js';
     apply(read());
     for (const panel of panels.values()) panel.reset();
   });
-})();
+}

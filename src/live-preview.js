@@ -34,7 +34,7 @@ export function bindPreview(ui, phone) {
     const input = event.target;
     if (!phone.matches || finish || !input.matches('input[type=range]:enabled')) return;
     // Keep the sample visible when the user has no live Dock yet.
-    if (input.hasAttribute('data-glass') && !document.querySelector('#si-dock')) return;
+    if ((input.hasAttribute('data-glass') || input.name.startsWith('dock-')) && !document.querySelector('#si-dock')) return;
     const keyboard = event.type === 'keydown';
     if (keyboard ? !adjustment.test(event.key) : event.button !== 0) return;
     const marks = surfaces(input.parentElement);

@@ -1,18 +1,29 @@
 import {githubThemes} from './github.js';
-import {catalog,messages} from './provider.js';
-export const themeId = key => typeof key==='string' && /^(system|nas-[a-z0-9-]{1,60})$/.test(key) ? key : '';
+import {controls,catalog,messages} from './bridge.js';
+export const themeId = key => typeof key==='string' && /^(system|nas-[a-z0-9-]{1,60}|local-\d{1,12})$/.test(key) ? key : '';
 
 // Only a selected theme id is persisted. The catalog is requested after the
 // desktop has mounted, or when explicitly opening the theme chooser.
 export function createThemes(dock) {
-  let id='', fromGitHub=false, list=[], state='idle', pending;
+  let id='', fromGitHub=false, list=[], library=[], state='idle', pending;
   const listeners = new Set();
   function notify(){for (const fn of listeners) fn();}
   const github=githubThemes(rebuild);
   function current(){return list.find(t=>t.id===id);}
   function rebuild(change=false) {
     if(change) {
-      const next=[...github.saved.values()];
+      // A signed-in Library edit takes precedence over its public snapshot.
+      const merged=new Map(library.map(t=>[t.id,t]));
+      for(const row of github.saved.values()){
+        if(merged.get(row.id)?.local && !(fromGitHub && row.id===id))continue;
+        const duplicate=library.find(t=>t.local && t.name===row.name);
+        if(duplicate && duplicate.id!==row.id) {
+          if(id===row.id)merged.delete(duplicate.id);
+          else continue;
+        }
+        merged.set(row.id,row);
+      }
+      const next=[...merged.values()];
       if(next.length!==list.length || next.some((row,i)=>row!==list[i]))list=next;
       dock.setTheme(current()?.art);
     }
@@ -28,6 +39,7 @@ export function createThemes(dock) {
     pending={only};
     notify();
     catalog(github,only).then(data=>{
+      library=data.list;
       state=data.state;
     }).catch(()=>{state='offline';}).finally(()=>{
       const {all}=pending;
@@ -41,7 +53,7 @@ export function createThemes(dock) {
   }
   dock.subscribe(check);
   return {
-    publicTheme(next){return github.saved.has(next);},
+    publicTheme(next){return github.saved.has(next) && !list.find(t=>t.id===next)?.local;},
     select(next,download) {
       if (next===id && download===fromGitHub) return;
       id=next;
@@ -65,6 +77,7 @@ export function themePicker(ui,library,dock,get,update) {
     <div class="si-toolbar">
       <button class="si-back" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>返回</button>
       <strong>图标主题</strong>
+      ${controls}
       <button class="si-github" type="button">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8m-3-3 3 3 3-3M2 10v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2"/></svg>
         从 GitHub 更新
@@ -74,6 +87,7 @@ export function themePicker(ui,library,dock,get,update) {
     <div class="si-theme-status"><span class="si-feedback" role="status"></span><span class="si-account" role="status"></span></div>`;
   ui.append(area);
   const back=area.querySelector('.si-back');
+  const reload=area.querySelector('.si-refresh');
   const download=area.querySelector('.si-github');
   const gallery=area.querySelector('.si-gallery');
   const message=area.querySelector('.si-feedback');
@@ -117,6 +131,7 @@ export function themePicker(ui,library,dock,get,update) {
       gallery.replaceChildren(...[{name:'跟随系统',id:''},...list].map(choice));
       shown=list;
     }
+    if(reload)reload.disabled=state==='loading';
     for (const btn of gallery.children) btn.setAttribute('aria-pressed',String(btn.dataset.theme===(selected?.id||'')));
     const {busy,message,error}=library.github.info();
     download.disabled=busy;
@@ -139,6 +154,7 @@ export function themePicker(ui,library,dock,get,update) {
     render();
     back.focus({preventScroll:true});
   };
+  if(reload)reload.onclick=()=>{library.github.clear();library.load();};
   download.onclick=library.github.update;
   back.onclick=()=>{
     area.hidden=true;

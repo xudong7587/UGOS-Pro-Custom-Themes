@@ -17,6 +17,7 @@ export function dockPreferences(input) {
     pins:[...new Set(pins.filter(id=>typeof id==='string' && id.length>0 && id.length<=512))],
     size:validNumber(input?.size,44,160,base.size),
     spacing:validNumber(input?.spacing,0,32,base.spacing),
+    padding:validNumber(input?.padding,0,32,base.padding),
     zoom:input?.zoom !== false,
     glass:glassPreferences(input?.glass),
   };
@@ -174,6 +175,11 @@ function mount(container, activate) {
     const slots=Math.max(2,Math.floor((usable+settings.spacing)/(settings.size+settings.spacing)));
     const grid={width,cols:apps.length>slots?slots-1:slots};
     const layout=dockLayout(apps.length,config,grid,false,width);
+    // Free Layout reserves extra space inside tight slots. UGOS icons already
+    // have transparent edges, so changing spacing must not resize the art.
+    layout.size=layout.slot;
+    layout.inside=layout.size*settings.iconRadius/100;
+    layout.radius=layout.inside+layout.pad;
     host.toggleAttribute('dark',dark.matches);
     for(const key of ['size','spacing','width','pad','slot','height','inset','inside']) {
       host.style.setProperty('--'+key,layout[key]+'px');
@@ -208,7 +214,7 @@ function mount(container, activate) {
       total.textContent=count>99?'99+':String(count);
     }
     magnify(layout);
-    paintGlass(nav,settings.glass,dark.matches);
+    paintGlass(nav,settings.glass,dark.matches,layout.radius);
   }
   dark.addEventListener('change',draw,{signal});
   const resize = new ResizeObserver(()=>{resizeSurfaces();draw();});
@@ -287,8 +293,13 @@ export function createDock(savePins) {
       theme=art;
       if (grid?.isConnected) refresh();
     },
-    update(value) {
-      settings = value;
+    // Arc centres include the transparent inset of each theme. Irregular
+    // artwork keeps its silhouette, using the default for the glass only.
+    iconRadius:()=>settings.iconRadius,
+    update(value,id) {
+      const iconRadius=({'nas-macos':28,'nas-luminous':28,'nas-liquid-fresh':29,
+        'nas-liquid-rich':29,'nas-original':22})[id]??27;
+      settings = {...value,iconRadius};
       if (grid?.isConnected) render();
       else detect();
     },

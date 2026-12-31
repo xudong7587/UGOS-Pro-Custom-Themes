@@ -21,13 +21,18 @@ for(const t of themes) {
   await writeFile('dist/packs/'+filename,bytes);
   packs[t.id]=t.sha256;
 }
-const result=await build({
-  entryPoints:['src/main.js'], charset:'utf8', format:'iife',
+const {version:appVersion}=JSON.parse(await readFile('package.json'));
+const options={
+  charset:'utf8', format:'iife',
   platform:'browser', external:['/desktop/static/*'], bundle:true,
   write:false, treeShaking:true, minifyWhitespace:true, target:'es2022',
   alias:{'free-layout':resolve('src/layout')}, loader:{'.css':'text'},
-  define:{__UGOS_PACKS__:JSON.stringify(themes)}
-});
+  define:{__UGOS_VERSION__:JSON.stringify(appVersion),__UGOS_PACKS__:JSON.stringify(themes)}
+};
+const result=await build({...options,entryPoints:['src/entry.js']});
+const program=await build({...options,entryPoints:['src/main.js'],format:'esm'});
+await writeFile('dist/program.mjs',program.outputFiles[0].contents);
+await copyFile('node_modules/@noble/curves/LICENSE','dist/LICENSE-noble-curves.txt');
 const source=result.outputFiles[0].text;
 assert(source.includes('https://ugos-placeholder.invalid') && source.includes('__UGOS_DEFAULT_THEME__'));
 const installer=(await readFile('installer.py','utf8'))
