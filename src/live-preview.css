@@ -1,0 +1,33 @@
+/* Only the ancestor chain of the active control is transparent. Leave the
+   layout, modal hit area, native range dragging and scroll offsets intact. */
+[data-si-preview="surface"] {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition: none !important;
+}
+/* A mismatch between the iframe and its document forces an opaque canvas. */
+:is(iframe, :root)[data-si-preview="surface"] { color-scheme: light dark !important; }
+[data-si-preview="surface"]::before,
+[data-si-preview="surface"]::after,
+[data-si-preview="surface"] > :not([data-si-preview]) {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  transition: none !important;
+}
+#cloud-window-modal-mask[data-si-preview="mask"] {
+  opacity: 0 !important;
+  transition: none !important;
+}
+/* Paint outside the box without adjusting padding or moving the thumb. */
+.si-settings [data-si-preview="control"] {
+  --si-paper: var(--color-bg-2, #fff);
+  background: var(--si-paper);
+  border-radius: 6px;
+  box-shadow: 0 0 0 8px var(--si-paper), 0 4px 18px 7px #0c1e3b26;
+}
+@media (forced-colors: active) {
+  .si-settings [data-si-preview="control"] { outline: 2px solid CanvasText; outline-offset: 4px; }
+}

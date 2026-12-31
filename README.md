@@ -1,0 +1,54 @@
+# 绿联 UGOS Pro 自定义主题
+
+给绿联 NAS 网页桌面换图标、调整布局、添加底部 Dock。电脑和手机都可使用。安装一次后，日常换肤在网页的「个性化设置」中完成。
+
+[下载独立 SSH 工具包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.1.3/ugos-icons-ssh-1.1.3.zip) · [只下载 PNG 图标包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.1.3/ugreen-nas-themes-256.zip) · [SHA-256](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.1.3/SHA256SUMS) · [完整用法和回退](docs/usage.md)
+
+> 目前适配 **UGOS Pro 1.23.0.81070 原厂网页入口**。如已装过 1.1.2 独立版，先用当时的工具包卸载。安装器遇到其他固件或修改过的入口会停止，避免覆盖未知文件。仅下载 PNG 无需安装或 SSH。
+
+## 一行安装
+
+用有 sudo 权限的管理员账号 SSH 登录自己的 NAS，在终端粘贴下面这一行。需要 curl、sha256sum、Python 3.9 以上和可写的个人目录。工具会校验下载内容，备份原厂入口，启用手机访问并将柔光轻拟物设为默认主题。改动对这台 NAS 的网页用户生效。
+
+```sh
+mkdir -m 700 "$HOME/ugos-icons-1.1.3" && cd "$HOME/ugos-icons-1.1.3" && curl -fL --retry 2 -o kit.zip https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.1.3/ugos-icons-ssh-1.1.3.zip && echo '98acc426017dbc8a78d9288259bffe97ef78c105cc32d589016db1e18e211bc7  kit.zip' | sha256sum -c - && python3 -I -m zipfile -e kit.zip . && sudo python3 -I installer.py install --mobile --theme nas-soft
+```
+
+刷新原来的绿联首页即可。默认支持内网 HTTP 9999、HTTPS 9443 和转发同一套网页与静态资源的反向代理，无需手填 IP。建议使用 HTTPS。若 NAS 无法直连 GitHub，可按[离线安装说明](docs/usage.md)操作。无需安装 Git、Docker 或额外的主题服务。
+
+## 选择主题
+
+点「头像 → 个性化设置 → 壁纸与图标 → 图标主题」。每张主题卡片预览四枚图标。点选后桌面和 Dock 同时预览，点「确定」保存。内置 7 套主题，每套 62 枚，共 434 枚 256 × 256 PNG。
+
+![七套 UGOS 应用图标预览](docs/themes.png)
+
+- **更新主题**　点「从 GitHub 更新」，只下载新增或改变的图标包。校验失败时保留旧包。更新源在本仓库的 [feed](feed/themes.json) 目录，仅含图标数据。
+- **底部 Dock**　可拖入、移出和调序，手机先长按。已固定应用不再重复显示在桌面上。放不下的应用会合并到最右侧，点开后可上下滚动。
+- **手机布局**　桌面竖向滚动。左上角导航保留，右上角的「…」展开半透明工具栏，横滑查看更多。收起后露出系统原有的小仪表和网速。拖动设置滑块时可直接预览桌面。
+- **同账号同步**　主题选择、Dock 开关和应用顺序通过绿联账号的个人文件夹同步，需要对 `.sunny-dock-v1.json` 有读写权限。手机和电脑分别保存图标大小与间距。浏览器和网址不同，本地缓存也分开。
+- **隐私**　安装器只操作本机网页入口、备份和新增资源。账号同步使用已登录的 NAS 会话。获取公开更新时不向 GitHub 发送 NAS 账号、凭据或个人配置。
+
+## 卸载与回退
+
+保留安装目录。按上方命令安装的用户可在 SSH 中执行下面这一行，恢复安装前备份的网页。卸载保留个人配置和原版备份。升级固件前建议先卸载。
+
+```sh
+cd "$HOME/ugos-icons-1.1.3" && sudo python3 -I installer.py uninstall
+```
+
+## 开发与贡献
+
+项目使用 Node.js 20 以上、Python 3.9 以上和 Playwright。运行测试时使用本机浏览器缓存，测试页面和账号服务均为模拟数据。没有配置自动部署。
+
+```sh
+npm ci
+npx playwright install chromium webkit
+npm test
+npm run pack:release
+```
+
+`npm run build` 构建至 `dist/`。打包结果在 `release/`，包含独立 SSH 工具包、PNG 合集和校验文件。提交新图标请参考[新增主题](docs/add-theme.md)。已验证范围包括模拟安装、异常恢复、移动端浏览器、切换主题和离线缓存。未覆盖其他固件或所有真实机型。
+
+## 许可
+
+本项目为社区工具。代码按 [MIT](LICENSE) 许可开源。图标、商标和标志归各自权利人所有，不在代码的 MIT 许可范围内。

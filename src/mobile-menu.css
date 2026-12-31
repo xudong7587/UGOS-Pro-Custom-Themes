@@ -1,0 +1,108 @@
+/* Keep the native row-reverse ordering and the Vue-owned menu items. Match
+   the translucent fill and outline of the UGOS Home control, even when open. */
+.system-desktop .task-bar:has(> [data-si-tools]) {
+  --si-tray-glass: #00000026;
+  --si-tray-line: inset 0 0 0 1px #ffffff26;
+  --si-tray-right: calc(8px + env(safe-area-inset-right,0px));
+  --si-tray-reserve: 42px;
+  box-sizing: border-box;
+  padding-inline: env(safe-area-inset-left,0px) env(safe-area-inset-right,0px);
+}
+.system-desktop .task-bar:has(> [data-si-tools]:not([data-si-expanded]) > .tray-item-wrap[data-key="monitor"] .dashboard-container) {
+  --si-tray-reserve: 184px;
+}
+.system-desktop .task-bar:has(> [data-si-tools]) .nav-home {flex: none;}
+.system-desktop .task-bar:has(> [data-si-tools]) .nav-center {
+  max-width: calc(100% - var(--si-tray-reserve) - 24px);
+}
+.system-desktop .task-bar:has(> [data-si-tools]) .nav-apps {min-width: 0;}
+.system-desktop .task-bar > .nav-operate[data-si-tools] {
+  box-sizing: border-box;
+  align-items: center;
+  width: max-content;
+  max-width: max(var(--si-tray-reserve), calc(100% - 148px));
+  /* UGOS measures the tray to place its window switcher. Reserve both
+     fixed controls in the first row without scrolling them with the tools. */
+  border-right: var(--si-tray-reserve) solid transparent;
+  margin: 3px 8px 0 4px;
+  padding: 0;
+  height: 40px;
+  overflow: hidden;
+  transition: none;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pinch-zoom;
+}
+.system-desktop .task-bar > .nav-operate[data-si-tools]::-webkit-scrollbar {display:none;}
+.system-desktop .task-bar > .nav-operate[data-si-tools]:not([data-si-expanded]) > :not(.si-tools-toggle,[data-key="monitor"]) {
+  display: none !important;
+}
+.system-desktop .task-bar > .nav-operate[data-si-tools][data-si-expanded] {
+  border-radius: 8px;
+  background: var(--si-tray-glass) padding-box;
+  box-shadow: var(--si-tray-line);
+  overflow-x: auto;
+}
+.nav-operate[data-si-tools] > button.si-tools-toggle {
+  display: grid;
+  place-items: center;
+  /* WebKit scrolls sticky items offscreen in a reverse flex row. */
+  position: fixed;
+  top: 3px;
+  right: var(--si-tray-right);
+  z-index: 5;
+  padding: 0;
+  border: 0;
+  width: 42px;
+  height: 40px;
+  color: white;
+  background: var(--si-tray-glass);
+  border-radius: 8px;
+  box-shadow: var(--si-tray-line);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-operate[data-si-tools] > button.si-tools-toggle:focus-visible {outline:2px solid #8eccff;outline-offset:-4px;}
+.si-tools-toggle[aria-expanded="false"] path, .si-tools-toggle[aria-expanded="true"] g {display:none;}
+.nav-operate[data-si-tools][data-si-expanded] > .tray-item-wrap:not([data-key="monitor"]) {
+  margin: 0;
+  justify-content: center;
+  min-width: 40px;
+}
+.nav-operate[data-si-tools][data-si-expanded] :is(.user-avatar-bar,.tool-use-operate) {
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+}
+.nav-operate[data-si-tools][data-si-expanded] > :not([data-key="monitor"]) .dashboard-tooltip-box {height:auto;}
+/* TrayMonitor owns the meters, both live speed labels, and the launch action.
+   Leave its v-show and the account's resource-monitor setting untouched. */
+.system-desktop .task-bar > .nav-operate[data-si-tools] > [data-key="monitor"] {
+  position: fixed;
+  right: calc(var(--si-tray-right) + 48px);
+  top: 3px;
+  height: 40px;
+  margin: 0;
+  z-index: 4;
+}
+.nav-operate[data-si-tools] > [data-key="monitor"] .dashboard-container {
+  min-width: 0;
+  width: 136px;
+  justify-content: center;
+}
+.nav-operate[data-si-tools] > [data-key="monitor"] :is(.dashboard-tooltip-box,.dashboard) {height:34px;}
+.nav-operate[data-si-tools] > [data-key="monitor"] .monitor-item .item-number > span {
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+/* The open tools temporarily occupy the monitor's space on the same line. */
+.system-desktop .task-bar > .nav-operate[data-si-tools][data-si-expanded] > [data-key="monitor"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .system-desktop .task-bar:has(> [data-si-tools]) {--si-tray-glass:#18293f;}
+}
+@media (forced-colors: active) {
+  .nav-operate[data-si-tools] > button.si-tools-toggle {outline:1px solid ButtonText;outline-offset:-2px;}
+}

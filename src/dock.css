@@ -1,0 +1,128 @@
+:host {
+  display: block;
+  position: absolute;
+  bottom: calc(var(--inset) + env(safe-area-inset-bottom, 0px));
+  inset-inline: 0;
+  margin: 0 auto !important;
+  width: var(--width);
+  max-width: 100%;
+  z-index: 3;
+  color: white;
+  font: 14px/1.4 system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+*, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+nav, #icons, button { display: flex; align-items: center; justify-content: center; }
+nav { position: relative; padding: var(--pad); isolation: isolate; }
+nav, #icons { gap: var(--spacing); }
+button {
+  position: relative;
+  border: none;
+  background: none;
+  padding: 0;
+  width: var(--slot);
+  height: var(--slot);
+  cursor: pointer;
+  flex: none;
+  border-radius: var(--inside);
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible { outline: 3px solid #6db4ff; outline-offset: 2px; }
+button:active { opacity: .72; }
+button img, .fallback, .mini {
+  width: var(--size);
+  height: var(--size);
+  object-fit: contain;
+  pointer-events: none;
+}
+.fallback {
+  display: grid;
+  place-items: center;
+  background: #364860;
+  border-radius: 24%;
+  font-weight: 600;
+  font-size: calc(var(--size) * .45);
+}
+.mini {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:5%;padding:10%;border-radius:26%;background:#e3efff38;box-shadow:inset 0 0 0 1px #fff4;
+}
+.mini img,.mini .fallback {width:100%;height:100%;min-width:0;min-height:0;font-size:calc(var(--size) * .19);}
+.total {
+  position:absolute;right:-3px;top:-3px;border-radius:99px;min-width:19px;padding:0 4px;
+  background:#175fd3;color:white;box-shadow:0 0 0 1px #fffb;
+  font:600 11px/19px system-ui,sans-serif;pointer-events:none;
+}
+#more[aria-expanded=true] .mini {background:#d6eaff66;}
+output {
+  position: absolute;
+  pointer-events: none;
+  bottom: calc(100% + 10px);
+  padding: 5px 11px;
+  width: max-content;
+  max-width: min(230px, 78vw);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: #192332ed;
+  border-radius: 9px;
+  font-size: 13px;
+}
+#overflow {
+  position: absolute;
+  max-height: min(360px,calc(100dvh - var(--height) - var(--inset) - env(safe-area-inset-bottom,0px) - 76px));
+  width: min(360px, var(--popup));
+  inset-inline: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 12px);
+  border-radius: 22px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(70px,100%),1fr));
+  gap: 4px;
+  overflow: hidden auto;
+  touch-action:pan-y;
+  scrollbar-width:thin;
+  background: #1c3049e8;
+  box-shadow: 0 10px 24px #0003;
+  overscroll-behavior: contain;
+  backdrop-filter: blur(16px);
+}
+#overflow button {
+  min-width:0;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  height: 78px;
+  --size: 42px;
+  border-radius: 12px;
+}
+#overflow button:hover { background: #ffffff1a; }
+#overflow button span:last-child {
+  width: 95%;
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) {
+  nav > [data-spt-surface] { transform: scaleX(var(--stretch,1)); transition: transform .15s cubic-bezier(.23,.73,.27,1); }
+  nav button {
+    transform-origin: center bottom;
+    transition: transform .15s cubic-bezier(.23,.73,.27,1), opacity .15s;
+    transform: translate(var(--push,0px),var(--lift,0px)) scale(var(--scale,1));
+  }
+  nav[magnifying] output { bottom: calc(100% + var(--size) * .56 + 8px); }
+}
+@media (forced-colors:active) { nav,button {outline: 1px solid ButtonText;} }
+@media (prefers-reduced-transparency: reduce) { #overflow {background:#1c3049;} }
+:host([data-transferring]) output {display:none;}
+:host([data-over]) nav {outline:2px solid #c3e8ff;border-radius:calc(var(--inside) + var(--pad));}
+button[data-si-moving] {opacity:.32;}
+button[data-id] {-webkit-touch-callout:none;user-select:none;}
+nav button[data-id] {touch-action:none;}

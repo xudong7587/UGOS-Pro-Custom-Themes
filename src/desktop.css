@@ -1,0 +1,259 @@
+/* Both desktop renderers use column-first grids. Keep the actual click and
+   drop rectangles aligned with the pictures, including the floating clone. */
+html[data-sunny-icons] {
+  --si-column: calc(var(--si-icon) + var(--si-gap));
+  --si-row: calc(var(--si-column) + 20px);
+  --si-inset: max(6px, calc((var(--si-gap) - 20px) / 2));
+  --si-focus: calc(var(--si-icon) + 12px);
+}
+
+html[data-sunny-icons] .system-desktop .desktop-container > :is(.app-list,.icon-keeper-app-list) > .apply-list {
+  grid-auto-columns: var(--si-column);
+  grid-template-rows: repeat(auto-fill, var(--si-row));
+  grid-auto-rows: var(--si-row);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff80 transparent;
+}
+
+/* The old grid places desktop-mode on list-item itself. The new grid nests it. */
+html[data-sunny-icons] :is(
+  .system-desktop .desktop-container > :is(.app-list,.icon-keeper-app-list) > .apply-list > .list-item,
+  body > .list-item:is(.desktop-app-fallback,.icon-keeper-drag-helper)
+) {
+  &, & > :is(.app-item-wrapper.desktop-mode,.desktop-group-item) {
+    width: var(--si-column);
+    min-height: 0;
+    height: var(--si-box, var(--si-row));
+    box-sizing: border-box;
+  }
+  &.app-item-wrapper.desktop-mode, & > :is(.app-item-wrapper.desktop-mode,.desktop-group-item) {
+    padding-top: var(--si-inset);
+    justify-content: flex-start;
+  }
+  & :is(.click-region,.mask-layer,.app-img,.desktop-group-item__icon) {
+    width: var(--si-icon);
+    height: var(--si-icon);
+    flex: none;
+    box-sizing: border-box;
+  }
+  & .app-img.shortcut-img {
+    max-width: var(--si-icon);
+    max-height: var(--si-icon);
+    object-fit: contain;
+  }
+  & .desktop-group-item__icon {
+    border-radius: calc(var(--si-icon) * .2);
+    padding: calc(var(--si-icon) * .085);
+    gap: calc(var(--si-icon) * .06);
+    grid-template-rows: repeat(2,minmax(0,1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  & :is(.app-name,.desktop-group-item__name) {
+    padding: 0 2px;
+    margin: 6px 0 0;
+    line-height: 16px;
+    border: none;
+    font-size: 13px;
+    width: fit-content;
+    max-width: calc(100% - 6px);
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+  & .app-name.has-unopened-dot { padding-inline: 12px; }
+  & .app-name__text { overflow-wrap: anywhere; }
+  &.selected .click-region::before, & .group-preview-icon {
+    width: var(--si-focus);
+    height: var(--si-focus);
+    border-radius: calc(var(--si-icon) * .24 + 5px);
+  }
+  & .group-preview-icon {
+    top: calc(var(--si-inset) - 6px);
+    left: calc((var(--si-column) - var(--si-focus)) / 2);
+  }
+  &:is([data-sunny-icons="clean"] *) {
+    & :is(.click-region, .app-img, .si-art, .mask-layer) {
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      border: none !important;
+    }
+    & :is(.app-img, .si-art) { filter: none; object-fit: contain; }
+    & .click-region:has(.app-mask:not([style*="display: none"])) {filter: brightness(.72);}
+    /* Highlight the alpha silhouette, never the bounding box of the bitmap. */
+    &.selected .click-region::before, &.selected .app-name::before {content: none !important;}
+    &.selected .click-region {filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #0065ff);}
+    &.selected .app-name__text {font-weight:600;text-decoration:underline;text-underline-offset:2px;}
+    &.draged .click-region {opacity:.5;}
+  }
+  /* A clamped label clips a text-shadow into a rectangle. Apply the shadow
+     to the glyphs after clipping, so it fades naturally on light wallpaper. */
+  &:is([data-sunny-icons="clean"] *) :is(.app-name__content,.desktop-group-item__name) {
+    text-shadow: none;
+    filter: drop-shadow(0 1px 2px #0008);
+  }
+}
+
+/* Keep UGOS in charge of the original list and its launch handlers. Removing
+   grid items or reparenting Vue nodes breaks native drag sorting. */
+.system-desktop .desktop-container[data-si-bar] > :is(.icon-keeper-app-list, .app-list) {
+  height: calc(100% - var(--si-reserve) - env(safe-area-inset-bottom, 0px));
+}
+.system-desktop .desktop-container[data-si-bar] > :is(.icon-keeper-app-list, .app-list) > .apply-list {
+  overflow: auto;
+}
+/* Keep the icon pitch but stop reserving a full gap after the last label.
+   The 28px covers the focus inset, label margin and one line of text.
+   Narrow columns need room for a second line. Keep the clone aligned too. */
+html[data-sunny-icons]:has(.desktop-container[data-si-bar]) {
+  --si-inset: 6px;
+  --si-box: auto;
+  --si-track: calc(var(--si-icon) + 28px + clamp(0px, 96px - var(--si-column), 16px));
+  --si-space: calc(var(--si-row) - var(--si-track));
+}
+html[data-sunny-icons] .system-desktop .desktop-container:where([data-si-bar]) > :is(.icon-keeper-app-list, .app-list) {
+  padding-block: 0;
+  & > .apply-list {
+    grid-template-rows: repeat(auto-fill, var(--si-track));
+    row-gap: var(--si-space);
+    align-items: start;
+    /* Share leftover space without moving a sparse column to the bottom.
+       Keep the full scrollport when even one icon is taller than the grid. */
+    @supports (height: mod(10px, 3px)) {
+      --si-extra: mod(100% + var(--si-space), var(--si-row));
+      --si-offset: clamp(0px, min(100% - var(--si-track), var(--si-extra) / 2), 48px);
+      position: relative;
+      top: var(--si-offset);
+      height: calc(100% - var(--si-offset));
+    }
+  }
+  /* IconKeeper only accepts drops between adjacent hit rectangles. */
+  &.is-dragging > .apply-list { --si-box: var(--si-row); }
+}
+.system-desktop .desktop-container[data-si-bar] .apply-list > .list-item[data-si-pinned] {
+  position: absolute !important;
+  left: -10000px !important;
+  top: -10000px !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+/* Keep the observed image inside the viewport until UGOS resolves its lazy
+   blob. Never show the underlying node or permit it to receive pointer events. */
+.system-desktop .desktop-container[data-si-bar] .apply-list > [data-si-pinned] .app-img {
+  position: fixed !important;
+  top: 70px;
+  left: 12px;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.system-desktop.top #si-dock, .desktop-container:has(> :is(.icon-keeper-app-list,.app-list)[style*="display: none"]) #si-dock {
+  display: none !important;
+}
+.desktop-container:has(> :is(.icon-keeper-app-list,.app-list):is(.freeze,.is-dragging)) #si-dock {
+  pointer-events: none;
+}
+
+/* UGOS normally redirects phones before any of these panes are rendered. */
+@media (max-width: 800px), (max-height: 540px) {
+  html:has(.system-desktop), body:has(.system-desktop) { touch-action: auto; }
+  .cloud-window-main[data-name="personalization"] {
+    top: max(4px,env(safe-area-inset-top,0px)) !important;
+    left: max(0px,calc(50vw - 400px)) !important;
+    width: min(800px,100vw) !important;
+    height: calc(100dvh - 8px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+}
+/* Fill phone rows from left to right. Only the app list scrolls, so the
+   Dock stays outside the scroll viewport and keeps its own touch targets. */
+@media (max-width: 800px), (max-width: 1024px) and (max-height: 540px), (max-width: 1024px) and (pointer: coarse) {
+  html {
+    --si-requested-icon: var(--si-icon, 52px);
+    --si-requested-gap: var(--si-gap, 32px);
+  }
+  html:has(.system-desktop), body:has(.system-desktop) { touch-action: auto; }
+  html:root .system-desktop { height: 100dvh; }
+  .system-desktop .desktop-container.widget-panel-pinned {right:0;}
+  .system-desktop .task-bar .nav-apps {min-width:0;}
+  html:root .system-desktop .desktop-container {
+    /* Respect both requested values while at least two columns fit. Account
+       for landscape notches and a large Dock without changing preferences. */
+    --si-left: env(safe-area-inset-left, 0px);
+    --si-right: env(safe-area-inset-right, 0px);
+    --si-half: calc((100vw - var(--si-left) - var(--si-right)) / 2);
+    --si-room: calc(100dvh - var(--si-reserve, 0px) - env(safe-area-inset-bottom, 0px) - 100px);
+    --si-icon: min(var(--si-requested-icon), var(--si-half) - 24px, max(44px, var(--si-room)));
+    --si-gap: min(var(--si-requested-gap), var(--si-half) - var(--si-icon));
+    --si-column: calc(var(--si-icon) + var(--si-gap));
+    --si-row: calc(var(--si-icon) + 44px);
+    --si-inset: 6px;
+    --si-focus: calc(var(--si-icon) + 12px);
+    --si-box: auto;
+    height: 100%;
+    & > :is(.app-list, .icon-keeper-app-list) {
+      padding: 0 var(--si-right) 0 var(--si-left);
+      & > .apply-list {
+        top: auto;
+        height: 100%;
+        grid-auto-flow: row;
+        grid-template-columns: repeat(auto-fill, min(100%, var(--si-column)));
+        grid-template-rows: none;
+        grid-auto-rows: minmax(var(--si-row), auto);
+        gap: calc(var(--si-gap) - 24px) 0;
+        place-content: start center;
+        place-items: start center;
+        overflow: hidden auto;
+        overscroll-behavior: contain;
+        touch-action: pan-y pinch-zoom;
+        scrollbar-width: none;
+        &::-webkit-scrollbar { display: none; }
+        & > .list-item, & > .list-item > :is(.app-item-wrapper.desktop-mode,.desktop-group-item) {
+          width: 100%;
+          min-width: 0;
+          min-height: 0;
+          height: auto;
+        }
+        & > .list-item :is(.app-name, .desktop-group-item__name) {
+          max-width: calc(100% - 6px);
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+      }
+    }
+  }
+}
+/* UGOS centres a fixed-height login card. Keep controls reachable in
+   landscape and allow the browser to pan when the keyboard opens. */
+@media (max-width: 768px), (max-height: 500px) {
+  html:has(.web-login), body:has(.web-login) { touch-action: auto; }
+  body #app .web-login { height: 100dvh; }
+  body .web-login .web-login__panel {
+    min-height: 0;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    overflow: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y pinch-zoom;
+  }
+  body .web-login .web-account-login-card__input .arco-input { font-size: 16px; }
+  body .web-login .web-scan-code-page { min-height: 352px; }
+}
+
+.click-region > img.si-art {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+  opacity:0;
+}
+.click-region > img.si-art[data-ready] {opacity:1;}
+/* A UGOS drag helper forces a cloned native image to opacity:1. Keep its
+   layout and lazy observer, but never show it behind transparent theme art. */
+.click-region > .app-img:has(+ img.si-art[data-ready]) {opacity:0 !important;visibility:hidden !important;}
+.click-region > img.si-art {border-radius:0;box-shadow:none;background:transparent;}
+html[data-sunny-icons="framed"] .si-art {filter:drop-shadow(0 1.5px 3.5px #0003);}
