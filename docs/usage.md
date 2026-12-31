@@ -1,20 +1,46 @@
-# 绿联网页桌面 · 独立 SSH 工具包 1.2.1
+# 绿联 UGOS Pro 自定义主题 · 独立 SSH 工具包 1.3.0
 
-适用于 **UGOS Pro 1.23.0.81070 的原版网页入口**。安装器先核对原版 HTML 和 gzip 两份文件的 SHA-256，备份通过后才写入。校验失败请停止，其他版本或改过的入口不能直接套用。请在自己管理的 NAS 上操作。需要可使用 sudo 的 SSH 账号和 Python 3.9 以上。首次安装会更改该 NAS 上所有用户打开的网页桌面。无需 Git、Docker、浏览器插件或额外的主题服务。
+适用于 **UGOS Pro 1.23.0.81070**。首次安装会更改这台 NAS 上所有用户打开的网页桌面。启用 App 图标同步后，这台 NAS 的绿联云 App 用户共用一套应用图标。只下载 PNG 图标合集无需安装。
 
-## 安装
+## 安装前准备
 
-[发布页](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/tag/v1.2.1)提供带校验的一行命令。若 NAS 不能访问 GitHub，先在电脑下载 ZIP，核对发布页上的 SHA-256，把文件上传到 NAS 并在新目录中解压。在解压目录中运行下列命令。
+- 使用自己管理的 NAS 和有 sudo 权限的 SSH 账号。网页功能需要 Python 3.9 或以上。安装器核对原厂 HTML 和 gzip 入口的 SHA-256，并在修改前备份。校验失败时请检查固件及现有安装。
+- App 同步另需 systemd、系统 `/usr/bin/python3` 3.10 或以上以及 Pillow。可以运行 `/usr/bin/python3 -I -c 'import sys, PIL; print(sys.version, PIL.__version__)'` 查看版本。缺少依赖时可先只安装网页功能。
+- [1.3.0 发布页](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/tag/v1.3.0)提供一行安装命令，需 curl、sha256sum 和可写的个人目录。离线安装时，在电脑上下载 SSH 工具包 ZIP 并核对发布页的 SHA-256，上传到 NAS 的新目录解压。以下命令均在解压目录中运行。
+
+## 首次安装
+
+下面的命令开启手机网页访问、App 图标同步，并将「柔光轻拟物」设为默认主题。只需要网页功能时去掉 `--app-icons`。
 
 ```sh
-sudo python3 -I installer.py install --mobile --theme nas-soft
+sudo python3 -I installer.py install --mobile --theme nas-soft --app-icons
 ```
 
-安装后刷新绿联网页。可继续使用原网址，内网 IP 的 HTTP 9999、HTTPS 9443 及转发到同一套网页的反代都适用。反代需保留原路径、网页静态资源和正常登录流程。系统首页一般会自动转入 `/desktop/`，无需修改端口或跳转。安装不会替你配置反代或证书。
-
+- `--app-icons` 启用本机 systemd 服务 `ugos-app-icons.service`。服务不开放网络端口。启用失败时安装器会撤销本次网页修改。
+- `--account 用户名` 指定管理 App 主题的绿联账号。默认使用调用 sudo 的用户。直接以 root 身份运行时请明确指定一个绿联用户。该账号的个人文件夹需可读写。
 - `--mobile` 允许手机浏览器进入桌面，仍需正常登录。省略此参数会保留原来的手机提示页。
 - `--theme nas-soft` 使用柔光轻拟物作为默认主题。省略则默认跟随系统。
-- 需要限定单一 HTTPS 入口时，安装命令可加 `--origin https://nas.example.com:8443`。替换为实际地址，不包含路径。此时其他入口保持原版行为。
+- 需要限定单一 HTTPS 网页入口时可追加 `--origin https://nas.example.com:8443`。替换为实际地址，不包含路径。此选项仅限制网页入口，App 图标仍由整台 NAS 共用。
+
+安装后刷新原来的绿联网页。内网 HTTP 9999、HTTPS 9443 和转发到同一套网页的反代都适用。系统首页一般会自动转入 `/desktop/`。反代需保留原路径、静态资源和登录流程。安装不会修改端口、反代或证书。
+
+## 给已安装的网页加上 App 同步
+
+已安装本项目 1.2.1 网页版时，保留原来的安装目录。复制 1.3.0 发布页的完整一行命令，只将 `installer.py` 后面的 `install --mobile --theme nas-soft --app-icons` 改为 `app-icons enable`。如果已解压 1.3.0，或者先装了 1.3.0 纯网页版，在 1.3.0 目录中直接运行下方命令。需要指定账号时追加 `--account 用户名`。
+
+```sh
+sudo python3 -I installer.py app-icons enable
+```
+
+加装会校验已有网页和内置主题文件，保留原网页。若使用 1.1.2 至 1.2.0，请先在原安装目录用旧版 `uninstall` 恢复原厂网页，再按首次安装步骤操作。浏览器里的「更新主程序」不会安装此服务。
+
+## App 图标何时更新
+
+1. 在网页上用绑定的管理员账号打开「头像 → 个性化设置 → 壁纸与图标 → 图标主题」。选择内置主题后，网页桌面与 Dock 立即预览。取消或关闭窗口可撤销预览。
+2. 点「确定」，等主题选择成功写入个人文件夹的 `.sunny-dock-v1.json`。后台服务读取已保存的选择，备份后更新 `/ugreen/static/icons` 下匹配的应用图标及 `min`、`normal`、`max` 缩略图。仅在浏览器本地保存的选择不会触发此更新。
+3. 在绿联云 App 查看图标。客户端可能缓存旧图，必要时完全退出再打开。若仍未更新，请先确认网页显示「已同步」，再用下方 `app-icons status` 检查服务和账号。
+
+**同一台 NAS 的所有用户共用 App 图标。** 只有绑定账号保存的选择会影响这套图标，其他账号可自行设置网页主题。私有主题、新下载的非内置图标包、Dock 布局和间距只在网页生效。要恢复 App 原始图标，请用绑定账号选择「跟随系统」，点「确定」并等同步完成。
 
 ## 在网页上使用
 
@@ -48,19 +74,26 @@ sudo python3 -I installer.py install --mobile --theme nas-soft
 
 ## 在 SSH 上管理
 
-保留本目录供以后回退。发布页的一行命令将它放在 `$HOME/ugos-icons-1.2.1`。先进入该目录，再按需选择一条命令。
+请保留工具包目录。发布页的一行命令将新版放在 `$HOME/ugos-icons-1.3.0`。App 操作使用 1.3.0 目录，网页管理命令使用当时安装网页的工具包目录。
 
 | 操作 | 命令 |
 | --- | --- |
-| 查看当前状态 | `sudo python3 -I installer.py status` |
+| 查看 App 同步状态 | `sudo python3 -I installer.py app-icons status` |
+| 还原 App 图标，保留网页功能 | `sudo python3 -I installer.py app-icons disable` |
+| 查看网页安装状态 | `sudo python3 -I installer.py status` |
 | 默认主题切换为拟物 | `sudo python3 -I installer.py theme nas-skeuomorphic` |
 | 恢复上一默认主题 | `sudo python3 -I installer.py theme --rollback` |
 | 默认跟随系统 | `sudo python3 -I installer.py theme system` |
-| 卸载，恢复原版网页 | `sudo python3 -I installer.py uninstall` |
+| 卸载全新安装的 1.3.0 | `sudo python3 -I installer.py uninstall` |
 
-默认主题对未手选主题的账号生效。手动选择优先。内置标识包括 `nas-macos`、`nas-skeuomorphic`、`nas-liquid-fresh`、`nas-liquid-rich`、`nas-luminous`、`nas-soft`、`nas-original`。
+网页默认主题对未手选主题的账号生效。手动选择优先。内置标识包括 `nas-macos`、`nas-skeuomorphic`、`nas-liquid-fresh`、`nas-liquid-rich`、`nas-luminous`、`nas-soft`、`nas-original`。
 
-原版入口备份在 `/ugreen/.ugos-icons-backup-81070/`。工具不替换系统应用原始图标或数据库。卸载保留备份、浏览器偏好及个人同步文件。固件更新前建议先卸载，若入口已被更新，工具会停止，避免旧文件覆盖新系统。
+### 卸载顺序
+
+- **全新安装 1.3.0** 时，在本目录执行 `sudo python3 -I installer.py uninstall`。若 App 服务已启用，工具会先停用同步并恢复图标，再还原网页。
+- **保留 1.2.1 网页、另行加装服务** 时，先在 1.3.0 目录执行 `sudo python3 -I installer.py app-icons disable`，成功后再在原 1.2.1 目录执行 `sudo python3 -I installer.py uninstall`。旧版卸载器只能还原网页。
+
+网页入口备份位于 `/ugreen/.ugos-icons-backup-81070/`，App 图标备份位于 `/ugreen/.ugos-app-icons-81070/`。请保留备份。卸载不会清除浏览器偏好或个人同步文件。建议固件更新前先卸载。若网页入口已被更新，工具会拒绝覆盖。仍可独立运行 `app-icons status` 和 `app-icons disable` 查看或尝试恢复 App 图标。
 
 ## 兼容与来源
 
@@ -69,6 +102,8 @@ sudo python3 -I installer.py install --mobile --theme nas-soft
 图标由 Sunny 整理。原图、各应用名称和标志归相应权利人所有。浏览器端包含 @noble/hashes 1.8.0 的 SHA-256 实现，以及 @noble/curves 1.9.7 的 Ed25519 验证实现，许可见 LICENSE-noble-hashes.txt 和 LICENSE-noble-curves.txt。
 
 ## 版本差异
+
+1.3.0 新增可选的 App 图标同步服务，支持在已安装的 1.2.1 网页版上单独加装。
 
 1.2.1 「绿联原始图标」的 62 枚图标已等比居中，主体长边从 256 调至 240 像素，和其余六套保持一致。七套共 434 枚，画布均为 256 × 256。拟物图标保留各自的轮廓和长宽比。已安装的用户打开「个性化设置 → 壁纸与图标 → 图标主题」，点「从 GitHub 更新」即可获取新版图标，无需重新安装。使用 1.2.0 时还可点「更新主程序」，同步新的 Dock 圆角。
 
@@ -79,7 +114,5 @@ sudo python3 -I installer.py install --mobile --theme nas-soft
 1.1.4 修正窄窗口未上传旧 Dock、先换主题使旧 Dock 变空的问题。首次合并保留已有主题和旧 Dock，主动移空则记录清空状态。保存后回读验证。网页兼容两种原生文件下载接口。
 
 1.1.3 修正手机打开个性化设置等子窗口时再次出现的电脑版提示。右上角工具栏收起时保留系统已有的仪表和网速，展开时原位覆盖它们。公开版从独立仓库的 feed 目录读取更新，仅请求公开清单与选定的图标数据，不会从更新源执行代码。
-
-如需更换 NAS 内置版本，且以前安装过 1.1.2 至 1.2.0 独立包，请先使用当时的安装目录执行卸载，再安装新版本。原版入口必须与支持的固件校验值匹配。
 
 本项目为社区工具，与设备厂商无隶属关系。代码按 MIT 许可证提供。图标和商标归各自权利人所有，不包含在代码的 MIT 授权中。

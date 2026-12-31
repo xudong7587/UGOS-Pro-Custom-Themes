@@ -38,11 +38,14 @@ def archive(filename, entries):
     return target.read_bytes()
 
 
-kit = {name: (build / name).read_bytes() for name in ['desktop.js', 'installer.py', 'LICENSE-noble-hashes.txt','LICENSE-noble-curves.txt']}
+kit = {name: (build / name).read_bytes() for name in [
+    'desktop.js', 'installer.py', 'app_sync.py', 'app_icons.py',
+    'LICENSE-noble-hashes.txt', 'LICENSE-noble-curves.txt']}
 kit['README.md'] = (root / 'docs/usage.md').read_bytes()
 kit['LICENSE'] = (root / 'LICENSE').read_bytes()
-if sha(kit['desktop.js']).encode() not in kit['installer.py']:
-    raise ValueError('script checksum mismatch')
+for script in ('desktop.js', 'app_sync.py', 'app_icons.py'):
+    if sha(kit[script]).encode() not in kit['installer.py']:
+        raise ValueError('script checksum mismatch: ' + script)
 png = {}
 manifest = []
 for row in json.loads((root / 'feed/themes.json').read_text())['themes']:
@@ -52,7 +55,7 @@ for row in json.loads((root / 'feed/themes.json').read_text())['themes']:
         raise ValueError('invalid theme reference')
     path = 'packs/' + digest + '.json'
     data = (build / path).read_bytes()
-    if sha(data) != digest or digest.encode() not in kit['installer.py']:
+    if sha(data) != digest or any(digest.encode() not in kit[f] for f in ('installer.py', 'app_sync.py')):
         raise ValueError('invalid pack ' + path)
     kit[path] = data
     icons = {}

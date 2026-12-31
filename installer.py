@@ -10,12 +10,16 @@ import os
 from pathlib import Path
 import re
 import stat
+import subprocess
+import sys
 import tempfile
 
 WEB = Path('/ugreen/@appstore/com.ugreen.desktop/www')
 BACKUP = Path('/ugreen/.ugos-icons-backup-81070')
 SOURCE = Path(__file__).with_name('desktop.js')
 SHA = '__SHA256__'
+WEB_121 = '59d90953787b245a5ae06f0a1ba6da3245e91ab705e8227eac6c576988ee82c3'
+APP_FILES = {'app_sync.py': '__APP_SYNC_SHA256__', 'app_icons.py': '__APP_ICONS_SHA256__'}
 HTML, GZ = 'index.html', 'index.html.gz'
 STOCK = {
     HTML: '78de28856bae91a42a9338333f2008950f9730b1033ae8003592220ebeef309d',
@@ -128,7 +132,7 @@ def write(path, before, after, mode):
             os.unlink(name)
 
 
-def commit(changes):
+def commit(changes, finish=None):
     undo = []
     try:
         for path, before, after, mode in changes:
@@ -138,6 +142,8 @@ def commit(changes):
             undo.append((path, after, before, mode))
             if after is not None:
                 require(read(path) == after, '写入校验失败 ' + str(path))
+        if finish is not None:
+            finish()
     except BaseException:
         for change in reversed(undo):
             write(*change)
@@ -161,6 +167,43 @@ def packaged(path, digest):
     return data
 
 
+def app_command(action, account=None, default=''):
+    """Check both helper files before changing the web entry or starting a process."""
+    options = [action]
+    if action == 'enable':
+        if account is None:
+            account = os.environ.get('SUDO_USER')
+        require(account and account != 'root' and not account.startswith('-') and
+                account.isprintable() and account == account.strip() and '/' not in account,
+                '请用 --account 指定一个绿联用户，或从该账号通过 sudo 安装')
+        options.extend(['--account', account])
+        if default:
+            options.extend(['--default', default])
+    helpers = {name: packaged(SOURCE.parent / name, digest)
+               for name, digest in APP_FILES.items()}
+
+    def run():
+        # The user's extraction directory can change after verification.
+        # Execute only the bytes already checked, from a private 0700 directory.
+        with tempfile.TemporaryDirectory(prefix='.ugos-app-install-', dir=BACKUP.parent) as directory:
+            folder = Path(directory)
+            for name, data in helpers.items():
+                write(folder / name, None, data, 0o600)
+                require(read(folder / name) == data, 'App 模块写入校验失败')
+            try:
+                subprocess.run([sys.executable, '-I', str(folder / 'app_sync.py'), *options],
+                               cwd=folder, check=True)
+            except subprocess.CalledProcessError as exc:
+                raise ValueError('App 图标操作失败，请检查上方提示') from exc
+    return run
+
+
+def disable_active_app():
+    if os.path.lexists(BACKUP.parent / '.ugos-app-icons-81070' / 'active.json'):
+        disable = app_command('disable')
+        disable()
+
+
 def theme_id(value):
     if value == 'system':
         return ''
@@ -181,10 +224,11 @@ def release(stock, script, site, mobile, theme, previous=None):
     return config, asset, js, {HTML: html, GZ: packed}
 
 
-def checked_config(config):
+def checked_config(config, allow_121=False):
     require(isinstance(config, dict) and set(config) ==
             {'origin', 'mobile', 'theme', 'previous', 'package', 'packs', 'gzip'}, '安装记录异常')
-    require(config['package'] == SHA and config['packs'] == sha(encode(PACKS)),
+    require((config['package'] == SHA or (allow_121 and config['package'] == WEB_121))
+            and config['packs'] == sha(encode(PACKS)),
             '请使用安装时的同一版本包')
     require((config['origin'] == '' or origin(config['origin']) == config['origin']) and type(config['mobile']) is bool
             and (config['theme'] == '' or config['theme'] in PACKS)
@@ -214,6 +258,7 @@ def operate(args, script):
         require(not packs.is_symlink() and packs.is_dir(), '主题包目录异常')
         files = [(p, None, packaged(packs / (digest + '.json'), digest), 0o644)
                  for p, digest in targets.items()]
+        enable = app_command('enable', args.account, config['theme']) if args.app_icons else None
         BACKUP.mkdir(mode=0o700, exist_ok=True)
         for name, data in live.items():
             if not os.path.lexists(BACKUP / name):
@@ -222,13 +267,15 @@ def operate(args, script):
         print('原版备份已校验', BACKUP)
         commit([(state, None, encode(config), 0o600)] + files +
                [(asset, None, js, 0o644)] +
-               [(WEB / k, live[k], updated[k], None) for k in STOCK])
+               [(WEB / k, live[k], updated[k], None) for k in STOCK], finish=enable)
         print('安装成功', site_label(config), '默认主题', config['theme'] or 'system')
         return
 
     if not os.path.lexists(state):
         verify_stock(live)
-        require(args.action != 'theme', '尚未安装')
+        require(args.action not in ('theme', 'app-icons'), '尚未安装网页工具包')
+        if args.action == 'uninstall':
+            disable_active_app()
         print('未安装，当前为 UGOS 81070 原版入口')
         return
 
@@ -240,7 +287,14 @@ def operate(args, script):
     # The journal describes both sides of a theme change. If power is lost
     # between renames, uninstall can still verify each surviving file.
     switching = config.pop('switching', None)
-    checked_config(config)
+    checked_config(config, allow_121=args.action == 'app-icons' and switching is None)
+    if config['package'] != SHA:
+        # Only the optional enable command accepts an existing 1.2.1 install.
+        # Reconstruct its entry from the installed script. render() calculates
+        # the SRI and filename again, and the journal pins the compressed HTML.
+        match = re.search(rb"s\.src = '/desktop/static/(ugos-icons-[0-9a-f]{16}\.js)';", live[HTML])
+        require(match, '未找到 1.2.1 网页脚本')
+        script = read(WEB / 'static' / match[1].decode('ascii'))
     versions = [config]
     if switching is not None:
         checked_config(switching)
@@ -268,12 +322,17 @@ def operate(args, script):
         if args.action == 'uninstall':
             removals.append((path, data, None, 0o644))
     if args.action == 'uninstall':
+        disable_active_app()
         commit([(WEB / k, live[k], stock[k], None) for k in STOCK] + removals +
                [(state, record, None, 0o600)])
         print('已卸载，原版备份保留在', BACKUP)
         return
 
     require(complete, '安装不完整，可运行 uninstall 恢复原版')
+    if args.action == 'app-icons':
+        enable = app_command('enable', args.account, config['theme'])
+        enable()
+        return
     if args.action == 'status':
         print('已安装', site_label(config), '手机', '开启' if config['mobile'] else '关闭',
               '默认主题', config['theme'] or 'system')
@@ -305,6 +364,13 @@ def main(argv=None):
     install.add_argument('--origin', help='限定为单一 HTTPS 来源，省略时支持此 NAS 的全部网页入口及反向代理')
     install.add_argument('--mobile', action='store_true')
     install.add_argument('--theme', default='system')
+    install.add_argument('--app-icons', action='store_true', help='同时启用 App 图标同步')
+    install.add_argument('--account', help='同步所用的绿联账号，默认使用调用 sudo 的用户')
+    app = commands.add_parser('app-icons', allow_abbrev=False)
+    actions = app.add_subparsers(dest='app_action', required=True)
+    actions.add_parser('enable', allow_abbrev=False).add_argument('--account', help='同步所用的绿联账号')
+    actions.add_parser('disable')
+    actions.add_parser('status')
     theme = commands.add_parser('theme', allow_abbrev=False)
     choice = theme.add_mutually_exclusive_group(required=True)
     choice.add_argument('theme', nargs='?')
@@ -312,6 +378,14 @@ def main(argv=None):
     commands.add_parser('status')
     commands.add_parser('uninstall')
     args = parser.parse_args(argv)
+    if args.action == 'install' and args.account is not None:
+        require(args.app_icons, '指定 --account 时请同时启用 --app-icons')
+    if args.action == 'app-icons' and args.app_action != 'enable':
+        # Firmware updates can replace the web root. Keep recovery available.
+        require(BACKUP.parent.resolve(strict=True) == BACKUP.parent, '系统目录异常')
+        command = app_command(args.app_action)
+        command()
+        return
     require(isinstance(PACKS, dict) and 1 <= len(PACKS) <= 64 and
             all(re.fullmatch('nas-[a-z0-9-]{1,60}', k) and re.fullmatch('[a-f0-9]{64}', v)
                 for k, v in PACKS.items()) and len(set(PACKS.values())) == len(PACKS), '主题清单异常')

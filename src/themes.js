@@ -119,7 +119,13 @@ export function themePicker(ui,library,dock,get,update) {
       strip.append(image);
     }
     btn.append(strip,label);
-    btn.onclick=()=>{library.github.clear();update(theme.id);};
+    btn.onclick=()=>{
+      library.github.clear();
+      update(theme.id);
+      if (!theme.id || theme.id.startsWith('nas-')) {
+        notice('点「确定」保存。已启用 App 同步时，绑定账号的选择会影响全机。');
+      }
+    };
     return btn;
   }
   function render() {

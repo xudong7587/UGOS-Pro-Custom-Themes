@@ -21,6 +21,8 @@ import subprocess
 import stat
 import sys
 import tempfile
+from types import SimpleNamespace
+from unittest.mock import patch
 
 if len(sys.argv) != 2:
     raise SystemExit(__doc__)
@@ -65,7 +67,7 @@ with tempfile.TemporaryDirectory() as tmp:
     static = web/'static'
     static.mkdir(parents=True)
     pkg.mkdir()
-    for name in ('desktop.js', 'installer.py'):
+    for name in ('desktop.js', 'installer.py', 'app_sync.py', 'app_icons.py'):
         shutil.copyfile(package/name, pkg/name)
     shutil.copytree(package/'packs', pkg/'packs')
     for name, data in stock.items():
@@ -81,6 +83,30 @@ with tempfile.TemporaryDirectory() as tmp:
     # Substitute only the fixture paths and reference digests in memory.
     # The packaged installer, JS digest and pack digests stay unmodified.
     ns.update(WEB=web, BACKUP=backup, STOCK={name: sha(data) for name, data in stock.items()})
+    # Exercise the installer boundary without ever launching the service manager.
+    active = base/'.ugos-app-icons-81070'/'active.json'
+    calls = []
+    fail_action = None
+    def app_process(argv, *, cwd, check):
+        assert check and argv[:3] == [sys.executable, '-I', str(cwd/'app_sync.py')]
+        assert cwd.parent == base and stat.S_IMODE(cwd.stat().st_mode) == 0o700
+        for name in ('app_sync.py', 'app_icons.py'):
+            assert (cwd/name).read_bytes() == (package/name).read_bytes()
+            assert stat.S_IMODE((cwd/name).stat().st_mode) == 0o600
+        assert all(digest.encode() in (cwd/'app_sync.py').read_bytes() for digest in ns['PACKS'].values())
+        calls.append(argv[3:])
+        action = argv[3]
+        if action == 'enable':
+            assert state.exists() and b'id="ugos-icons-entry"' in (web/html).read_bytes()
+            assert len(list(static.glob('ugos-theme-*.json'))) == len(ns['PACKS'])
+        if action == fail_action:
+            raise subprocess.CalledProcessError(1, argv)
+        if action == 'enable':
+            active.parent.mkdir(exist_ok=True)
+            active.write_text('{}')
+        elif action == 'disable' and active.exists():
+            active.unlink()
+    ns['subprocess'] = SimpleNamespace(run=app_process, CalledProcessError=subprocess.CalledProcessError)
     assert ns['SOURCE'] == pkg/'desktop.js'
     packs = ns['PACKS']
     assert len(packs) >= 7 and 'nas-soft' in packs
@@ -267,4 +293,66 @@ with tempfile.TemporaryDirectory() as tmp:
     run('uninstall')
     assert snapshot(web) == pristine and not state.exists()
     assert all((backup/n).read_bytes() == stock[n] for n in stock)
+    assert calls == [], 'web-only installs must not launch App helpers'
     print('PASS synthetic entry, bundled packs, install, themes, rollback, integrity, lock, interruption recovery, exact uninstall')
+
+    reject('install', '--account', 'test-user')
+    reject('app-icons', 'enable', '--account', 'test-user')
+    for action in ('status', 'disable'):
+        reject('app-icons', action, '--account', 'test-user')
+    with patch.dict(os.environ, SUDO_USER='root'):
+        reject('install', '--app-icons')
+    for name in ('app_sync.py', 'app_icons.py'):
+        helper = pkg/name
+        data = helper.read_bytes()
+        helper.write_bytes(data+b'!')
+        reject('install', '--app-icons', '--account', 'test-user')
+        reject('app-icons', 'status')
+        helper.write_bytes(data)
+    assert not calls
+    install_app = ['install', '--mobile', '--theme', 'nas-soft', '--app-icons']
+    with patch.dict(os.environ, SUDO_USER='test-user'):
+        fail_action = 'enable'
+        reject(*install_app)
+        assert snapshot(web) == pristine and not state.exists()
+        fail_action = None
+        run(*install_app)
+    assert calls == [['enable','--account','test-user','--default','nas-soft']]*2
+    installed('nas-soft',True,origin='')
+    fail_action = 'disable'
+    reject('uninstall')
+    fail_action = None
+    run('uninstall')
+    assert calls[-2:] == [['disable'],['disable']]
+    assert snapshot(web) == pristine and not active.exists()
+
+    # Model a previous, fully installed 1.2.1 web package in the fixture.
+    # Enable must verify it without rewriting its files or owning its uninstall.
+    old_script = source + b'\n// synthetic previous version\n'
+    ns['WEB_121'] = ns['SHA'] = sha(old_script)
+    (pkg/'desktop.js').write_bytes(old_script)
+    run(*entry, '--theme', 'nas-soft')
+    ns['SHA'] = sha(source)
+    (pkg/'desktop.js').write_bytes(source)
+    legacy = snapshot(web), snapshot(backup)
+    legacy_asset, = static.glob('ugos-icons-*.js')
+    original = legacy_asset.read_bytes()
+    legacy_asset.write_bytes(original+b'!')
+    add = ['app-icons','enable','--account','other-user']
+    reject(*add)
+    assert calls[-1] == ['disable']
+    legacy_asset.write_bytes(original)
+    fail_action = 'enable'
+    reject(*add)
+    fail_action = None
+    run(*add)
+    assert calls[-1] == ['enable','--account','other-user','--default','nas-soft']
+    assert (snapshot(web), snapshot(backup)) == legacy
+    reject('uninstall')
+    assert active.exists()
+    web.rename(base/'replaced-by-firmware')
+    run('app-icons','status')
+    run('app-icons','disable')
+    assert calls[-2:] == [['status'],['disable']] and not active.exists()
+    assert not list(base.glob('.ugos-app-install-*'))
+    print('PASS App helper integrity, isolated launch, account selection, rollback, 1.2.1 add-on and recovery')

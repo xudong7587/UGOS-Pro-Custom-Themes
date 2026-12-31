@@ -35,8 +35,15 @@ await writeFile('dist/program.mjs',program.outputFiles[0].contents);
 await copyFile('node_modules/@noble/curves/LICENSE','dist/LICENSE-noble-curves.txt');
 const source=result.outputFiles[0].text;
 assert(source.includes('https://ugos-placeholder.invalid') && source.includes('__UGOS_DEFAULT_THEME__'));
+const syncTemplate=await readFile('app_sync.py','utf8');
+assert.equal(syncTemplate.split('__APP_PACKS_JSON__').length,2,'expected one App pack manifest');
+const sync=syncTemplate.replace('__APP_PACKS_JSON__',JSON.stringify(packs));
+const icons=await readFile('app_icons.py');
 const installer=(await readFile('installer.py','utf8'))
+  .replace('__APP_SYNC_SHA256__',hash(sync)).replace('__APP_ICONS_SHA256__',hash(icons))
   .replace('__SHA256__',hash(source)).replace('__PACKS_JSON__',JSON.stringify(packs));
+await writeFile('dist/app_sync.py',sync);
+await writeFile('dist/app_icons.py',icons);
 await writeFile('dist/desktop.js',source);
 await writeFile('dist/installer.py',installer);
 await copyFile('node_modules/@noble/hashes/LICENSE','dist/LICENSE-noble-hashes.txt');
