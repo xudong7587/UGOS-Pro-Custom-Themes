@@ -16,7 +16,7 @@ export function dockPicker(ui, dock, get, update) {
   picker.innerHTML = `
     <div class="si-toolbar">
       <button class="si-back" type="button">${icon('back')}返回</button>
-      <strong>底部 Dock</strong><span class="si-sync" role="status"></span>
+      <strong>底部 Dock</strong><span class="si-sync-group"><span class="si-sync" role="status"></span><button type="button" class="si-retry">立即同步</button></span>
       <label class="si-toggle">显示 Dock<input type="checkbox" role="switch" name="dock-enabled"></label>
     </div>
     <div class="si-library">

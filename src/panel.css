@@ -271,11 +271,14 @@
   .si-themes .si-toolbar strong {font-size:14px;}
   .si-themes .si-back {padding-right:6px;}
 }
+.si-sync-group {display:flex;align-items:center;gap:8px;}
 .si-sync {color:var(--si-muted);font-size:12px;}
+.si-picker .si-sync-group .si-retry {min-height:28px;font-size:12px;color:var(--si-accent);}
+.si-picker .si-retry[hidden] {display:none;}
 .si-sync:empty {display:none;}
 @media(max-width:480px){
   .si-picker:not(.si-themes) .si-toolbar {flex-wrap:wrap;row-gap:2px;}
-  .si-picker .si-sync {order:4;width:100%;text-align:right;}
+  .si-picker .si-sync-group {order:4;width:100%;justify-content:flex-end;}
   .si-settings[data-phone] input[type=range] {height:32px;}
   .si-settings[data-phone] input[type=range]::-webkit-slider-thumb {width:22px;height:22px;}
 }

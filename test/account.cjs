@@ -82,4 +82,36 @@ run(async browser=>{
   const panel3=await open(bad);await panel3.locator('.si-open-dock').click();
   await panel3.getByText('仅本机',{exact:true}).waitFor();
   assert.equal(writes.length,3);
+  // First run on a narrow computer. A fresh phone must not create an empty file.
+  const fresh=await device(true,404);
+  const panel4=await open(fresh);
+  await panel4.locator('.si-open-dock').click();
+  await panel4.getByText('请刷新原电脑桌面',{exact:true}).waitFor();
+  assert.equal(writes.length,3);
+  const narrow=await device(true,404,{dock:{enabled:true,pins:['D','A']}});
+  await narrow.waitForFunction(()=>!!window.pre);
+  await fresh.bringToFront();
+  await panel4.locator('.si-retry').click();
+  await wait(fresh,['D','A']);
+  await panel4.getByText('已同步',{exact:true}).waitFor();
+  assert.equal(writes.length,4);
+  // Theme-only records must merge the original Dock even on a small screen.
+  const file5=accountPath(505);
+  saved.set(file5,JSON.stringify({format:'sunny-dock/1',enabled:true,pins:[],theme:'nas-macos',github:false}));
+  const earlier=await device(true,505,{dock:{enabled:true,pins:['C','B']}});
+  await earlier.waitForFunction(()=>!!window.pre);
+  const after=await device(true,505);
+  await wait(after,['C','B']);
+  assert.equal(JSON.parse(saved.get(file5)).theme,'nas-macos');
+  const p5=await open(after);await p5.locator('.si-open-dock').click();
+  for(const id of ['C','B'])await p5.locator('[data-id='+id+'] [data-action=minus]').click();
+  await close(after,p5);
+  await after.waitForFunction(()=>!!window.pre&&!localStorage.getItem('sunny-ugos-icons-v1:user-505:dock-pending'));
+  assert.equal(JSON.parse(saved.get(file5)).cleared,true);
+  const stale=await device(false,505,{dock:{enabled:true,pins:['B']}});
+  await stale.waitForFunction(()=>!!JSON.parse(localStorage.getItem('sunny-ugos-icons-v1:user-505'))?.dockCleared);
+  assert.deepEqual(await order(stale),[]);
+  assert.equal(writes.length,6);
+  console.log('PASS narrow migration, blank phone, manual sync, theme-first merge, intentional clear');
+
 });

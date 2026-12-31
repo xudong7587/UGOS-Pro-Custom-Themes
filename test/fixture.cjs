@@ -53,6 +53,14 @@ const account=`export const o={
   async get(url,opts){
     if(url==='v1/user/current/user')return {data:{uid:window.uid}};
     if(url==='v2/filemgr/userLoginBaseConfig')return {data:window.hasHome?{home_share:{path:'/mock/'+window.uid}}:{}};
+    if(url==='v1/filemgr/downloadFile' && window.uid===404)throw Error('v2 only');
+    if(url==='v2/filemgr/getDownloadToken' && window.uid===404){
+      window.filePath=opts.params.paths;
+      return {data:{dl_token:'test-only'}};
+    }
+    if(url==='v2/filemgr/downloadFile' && opts.params.token==='test-only' && opts.tokenAuth===false){
+      return new Blob([await readFileMock(window.filePath)]);
+    }
     if(url==='v1/filemgr/downloadFile')return {data:new Blob([await readFileMock(opts.params.paths)])};
     throw Error(url);
   },
@@ -133,7 +141,7 @@ async function profile(browser,{
       assert.equal(p,accountPath(owner));
       assert.equal(meta.action_type,saved.has(p)?1:0);
       const record=JSON.parse(text);
-      assert.deepEqual(Object.keys(record).sort(),['enabled','format','github','pins','theme']);
+      assert.deepEqual(Object.keys(record).sort(),[...(JSON.parse(text).cleared?['cleared']:[]),'enabled','format','github','pins','theme']);
       saved.set(p,text);
       writes.push({device:mobile?'mobile':'pc',record});
     });

@@ -40,6 +40,7 @@ import {dockPicker} from './picker.js';
         if(Number.isInteger(data.mobile?.[k]))result.mobile[k]=Math.max(lo,Math.min(hi,data.mobile[k]));
       }
       result.dock = dockPreferences(data.dock);
+      result.dockCleared = data.dockCleared===true && !result.dock.pins.length;
       for (const name of ['enabled', 'frame']) {
         if (typeof data[name] === 'boolean') result[name] = data[name];
       }
@@ -51,7 +52,8 @@ import {dockPicker} from './picker.js';
   }
   function write(value) {
     if(!KEY) throw Error('账号载入中');
-    const before=shared(read());
+    const previous=read(),before=shared(previous);
+    value.dockCleared=!value.dock.pins.length && Boolean(previous.dock.pins.length || previous.dockCleared);
     localStorage.setItem(KEY,JSON.stringify(value));
     if(shared(value)!==before)sync?.changed(value,before);
   }
@@ -72,10 +74,10 @@ import {dockPicker} from './picker.js';
     apply(read());
     for(const p of panels.values()) p.reset();
   }
-  function receive({enabled,pins,theme,github}) {
+  function receive({enabled,pins,theme,github,cleared}) {
     const value=read();
     Object.assign(value.dock,{enabled,pins});
-    Object.assign(value,{theme,github});
+    Object.assign(value,{theme,github,dockCleared:cleared===true});
     localStorage.setItem(KEY,JSON.stringify(value));
     restore();
   }
@@ -155,9 +157,17 @@ import {dockPicker} from './picker.js';
     });
     const stopPreview=bindPreview(ui,phone);
     const themes = themePicker(ui, library, dock, () => effective(draft.theme), theme => edit({theme:remember(theme),github:library.publicTheme(theme)}));
+    const retry=ui.querySelector('.si-retry');
+    retry.hidden=!sync;
+    retry.addEventListener('click',()=>{
+      if(dirty)return picker.notice('请先确定或取消更改');
+      sync?.refresh();
+    });
     const updateStatus=()=>{
+      retry.disabled=syncText==='正在同步';
       ui.querySelector('.si-sync').textContent=syncText;
-      ui.querySelector('.si-account').textContent=syncText?'绿联账号 · '+syncText:'';
+      const themeStatus=syncText==='主题已同步，等待 Dock'?'已同步':syncText;
+      ui.querySelector('.si-account').textContent=themeStatus?'绿联账号 · '+themeStatus:'';
     };
     updateStatus();
     function render() {
