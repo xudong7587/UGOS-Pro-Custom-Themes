@@ -115,8 +115,14 @@ export function githubThemes(changed) {
   }
   function restore(){
     return ready??=storage().then(packs=>{
-      install(packs);
-      if(packs.length)changed(true);
+      // A 1.2.1 installation already includes the corrected original artwork.
+      // Ignore only its obsolete public cache, keeping newer and custom packs.
+      const corrected=builtins.some(row=>row.id==='nas-original' &&
+        row.sha256==='59be869ccb87768013aa8d9052e0869f11389e2125e9e9d68f648f042cbe2a6b');
+      const keep=packs.filter(row=>!(corrected && row.id==='nas-original' &&
+        row.sha256==='f50732da2cb27cf6d6ba5e0da47d1fde8abb8e335280459cbccd42868453bfac'));
+      install(keep);
+      if(keep.length)changed(true);
     }).catch(()=>{ready=null;});
   }
   async function update(only){

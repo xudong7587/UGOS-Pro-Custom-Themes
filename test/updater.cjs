@@ -20,8 +20,8 @@ const source = read('program.mjs') + '\nglobalThis.__programLoaded = true;\n';
 const changed = source + 'globalThis.__unverified = true;\n';
 const feed = 'https://raw.githubusercontent.com/xudong7587/UGOS-Pro-Custom-Themes/main/updates/';
 const cache = 'sunny-ugos-program-v1';
-const builtin = '1.2.0';
-const newer = '1.2.1';
+const builtin = require('../package.json').version;
+const newer = builtin.replace(/\d+$/,n=>String(Number(n)+1));
 
 function release(version, body) {
   const sha256 = sha(body);

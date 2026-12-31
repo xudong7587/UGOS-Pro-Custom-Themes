@@ -298,7 +298,7 @@ export function createDock(savePins) {
     iconRadius:()=>settings.iconRadius,
     update(value,id) {
       const iconRadius=({'nas-macos':28,'nas-luminous':28,'nas-liquid-fresh':29,
-        'nas-liquid-rich':29,'nas-original':22})[id]??27;
+        'nas-liquid-rich':29,'nas-original':24})[id]??27;
       settings = {...value,iconRadius};
       if (grid?.isConnected) render();
       else detect();

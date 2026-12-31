@@ -2,16 +2,22 @@
 
 给绿联 NAS 网页桌面换图标、调整布局、添加底部 Dock。电脑和手机都可使用。安装一次后，日常换肤在网页的「个性化设置」中完成。
 
-[下载独立 SSH 工具包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.2.0/ugos-icons-ssh-1.2.0.zip) · [只下载 PNG 图标包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.2.0/ugreen-nas-themes-256.zip) · [SHA-256](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.2.0/SHA256SUMS) · [完整用法和回退](docs/usage.md)
+[下载独立 SSH 工具包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.2.1/ugos-icons-ssh-1.2.1.zip) · [只下载 PNG 图标包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.2.1/ugreen-nas-themes-256.zip) · [SHA-256](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.2.1/SHA256SUMS) · [完整用法和回退](docs/usage.md)
 
-> 目前适配 **UGOS Pro 1.23.0.81070 原厂网页入口**。如已装过 1.1.2 至 1.1.5 独立版，先用当时的工具包卸载。安装器遇到其他固件或修改过的入口会停止，避免覆盖未知文件。仅下载 PNG 无需安装或 SSH。
+> 目前适配 **UGOS Pro 1.23.0.81070 原厂网页入口**。如需替换 NAS 内置版，原有 1.1.2 至 1.2.0 独立版请先用对应工具包卸载。安装器遇到其他固件或修改过的入口会停止，避免覆盖未知文件。仅下载 PNG 无需安装或 SSH。
+
+## 图标更新
+
+「绿联原始图标」的 62 枚图标已等比居中，主体长边从 256 调至 240 像素，和其余六套保持一致。七套共 434 枚，画布均为 256 × 256。拟物图标保留各自的轮廓和长宽比。
+
+已安装的用户打开「个性化设置 → 壁纸与图标 → 图标主题」，点「从 GitHub 更新」即可获取新版图标，无需重新安装。使用 1.2.0 时还可点「更新主程序」，同步新的 Dock 圆角。
 
 ## 一行安装
 
 用有 sudo 权限的管理员账号 SSH 登录自己的 NAS，在终端粘贴下面这一行。需要 curl、sha256sum、Python 3.9 以上和可写的个人目录。工具会校验下载内容，备份原厂入口，启用手机访问并将柔光轻拟物设为默认主题。改动对这台 NAS 的网页用户生效。
 
 ```sh
-mkdir -m 700 "$HOME/ugos-icons-1.2.0" && cd "$HOME/ugos-icons-1.2.0" && curl -fL --retry 2 -o kit.zip https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.2.0/ugos-icons-ssh-1.2.0.zip && echo '6bb109d1dc924a37106cbc8c70538e95b5157b91324add3b21ff9c9e3725513f  kit.zip' | sha256sum -c - && python3 -I -m zipfile -e kit.zip . && sudo python3 -I installer.py install --mobile --theme nas-soft
+mkdir -m 700 "$HOME/ugos-icons-1.2.1" && cd "$HOME/ugos-icons-1.2.1" && curl -fL --retry 2 -o kit.zip https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.2.1/ugos-icons-ssh-1.2.1.zip && echo '8c9078706273009498f183dfc402ff432ffd44979f576d1ec7a1c86884cfeca5  kit.zip' | sha256sum -c - && python3 -I -m zipfile -e kit.zip . && sudo python3 -I installer.py install --mobile --theme nas-soft
 ```
 
 刷新原来的绿联首页即可。默认支持内网 HTTP 9999、HTTPS 9443 和转发同一套网页与静态资源的反向代理，无需手填 IP。建议使用 HTTPS。若 NAS 无法直连 GitHub，可按[离线安装说明](docs/usage.md)操作。无需安装 Git、Docker 或额外的主题服务。
@@ -57,7 +63,7 @@ mkdir -m 700 "$HOME/ugos-icons-1.2.0" && cd "$HOME/ugos-icons-1.2.0" && curl -fL
 保留安装目录。按上方命令安装的用户可在 SSH 中执行下面这一行，恢复安装前备份的网页。卸载保留个人配置和原版备份。升级固件前建议先卸载。
 
 ```sh
-cd "$HOME/ugos-icons-1.2.0" && sudo python3 -I installer.py uninstall
+cd "$HOME/ugos-icons-1.2.1" && sudo python3 -I installer.py uninstall
 ```
 
 ## 开发与贡献
