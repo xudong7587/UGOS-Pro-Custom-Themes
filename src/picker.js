@@ -1,4 +1,5 @@
 import {dockOrder,dockInsert} from 'free-layout/dock.js';
+import {glassEditor} from './glass.js';
 import {artwork} from './bottom-bar.js';
 
 const paths = {
@@ -19,6 +20,10 @@ export function dockPicker(ui, dock, get, update) {
       <strong>底部 Dock</strong><span class="si-sync-group"><span class="si-sync" role="status"></span><button type="button" class="si-retry">立即同步</button></span>
       <label class="si-toggle">显示 Dock<input type="checkbox" role="switch" name="dock-enabled"></label>
     </div>
+    <button type="button" class="si-open-glass">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2C8 5 4 9 4 12a6 6 0 0 0 12 0c0-3-4-7-6-10Z"/><path d="M7 12a3 3 0 0 0 3 3" stroke-linecap="round"/></svg>
+      玻璃效果<span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+    </button>
     <div class="si-library">
       <div class="si-column">
         <div class="si-list-title"><strong>桌面应用</strong>
@@ -45,6 +50,7 @@ export function dockPicker(ui, dock, get, update) {
   const pinned = picker.querySelector('.si-fixed');
   const message = picker.querySelector('.si-feedback');
   const controls = [...picker.querySelectorAll('input[name]')];
+  const glass=glassEditor(ui,picker,dock,get,change,artwork,icon('back'));
   let key;
 
   function action(kind,title,handler,disabled=false) {
@@ -81,6 +87,7 @@ export function dockPicker(ui, dock, get, update) {
     el.scrollTop = pos;
   }
   function notice(text,error=false) {
+    glass.notice(text);
     message.textContent=text;
     message.toggleAttribute('data-error',error);
   }
@@ -93,6 +100,7 @@ export function dockPicker(ui, dock, get, update) {
     const apps = dock.apps();
     const fixed = state.pins.map(id=>apps.get(id)).filter(Boolean);
     entry.querySelector('.si-count').textContent = !state.enabled?'已关闭':fixed.length?'已固定 '+fixed.length+' 个':'选择常用应用';
+    glass.render();
     if (picker.hidden) return;
     for (const input of controls) {
       const value = state[input.name.slice(5)];
@@ -161,6 +169,6 @@ export function dockPicker(ui, dock, get, update) {
   for(const input of controls) input.oninput=()=>{
     change({[input.name.slice(5)]:input.type==='range'?Number(input.value):input.checked});
   };
-  const dispose = dock.subscribe(render);
-  return {render,dispose,notice};
+  const unsubscribe=dock.subscribe(render);
+  return {render,notice,dispose(){unsubscribe();glass.dispose();}};
 }

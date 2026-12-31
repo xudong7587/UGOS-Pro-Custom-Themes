@@ -159,10 +159,20 @@ html[data-sunny-icons] .system-desktop .desktop-container:where([data-si-bar]) >
 @media (max-width: 800px), (max-height: 540px) {
   html:has(.system-desktop), body:has(.system-desktop) { touch-action: auto; }
   .cloud-window-main[data-name="personalization"] {
-    top: max(4px,env(safe-area-inset-top,0px)) !important;
-    left: max(0px,calc(50vw - 400px)) !important;
-    width: min(800px,100vw) !important;
-    height: calc(100dvh - 8px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) !important;
+    /* The native close action belongs below the tray, even while expanded. */
+    --si-panel-top: max(calc(var(--si-tray-bottom, 40px) + 8px), env(safe-area-inset-top, 0px));
+    --si-panel-left: env(safe-area-inset-left, 0px);
+    --si-panel-room: calc(100vw - var(--si-panel-left) - env(safe-area-inset-right, 0px));
+    top: var(--si-panel-top) !important;
+    left: calc(var(--si-panel-left) + max(0px, (var(--si-panel-room) - 800px) / 2)) !important;
+    width: min(800px, var(--si-panel-room)) !important;
+    height: calc(100dvh - var(--si-panel-top) - 4px - env(safe-area-inset-bottom,0px)) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+  /* UGOS writes the desktop minimum size directly on the iframe. */
+  .cloud-window-main[data-name="personalization"] > .container > iframe {
+    display: block;
     min-width: 0 !important;
     min-height: 0 !important;
   }
@@ -178,6 +188,20 @@ html[data-sunny-icons] .system-desktop .desktop-container:where([data-si-bar]) >
   html:root .system-desktop { height: 100dvh; }
   .system-desktop .desktop-container.widget-panel-pinned {right:0;}
   .system-desktop .task-bar .nav-apps {min-width:0;}
+  /* Let rows move behind the glass. The trailing space travels with the
+     rows so the last label can still scroll fully above the fixed Dock. */
+  html:root .system-desktop .desktop-container[data-si-bar] > :is(.icon-keeper-app-list, .app-list) {
+    height: 100%;
+    /* The stock label extends below its grid track when sizing is off. */
+    --si-label-overhang: 20px;
+    &:is([data-sunny-icons] *) { --si-label-overhang: 0px; }
+    & > .apply-list {
+      --si-tail: calc(var(--si-reserve) + var(--si-label-overhang) + env(safe-area-inset-bottom, 0px));
+      box-sizing: border-box;
+      padding-bottom: var(--si-tail);
+      scroll-padding-bottom: var(--si-tail);
+    }
+  }
   html:root .system-desktop .desktop-container {
     /* Respect both requested values while at least two columns fit. Account
        for landscape notches and a large Dock without changing preferences. */

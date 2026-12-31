@@ -7,6 +7,7 @@ import transferCSS from './transfer.css';
 import desktopCSS from './desktop.css';
 import panelCSS from './panel.css';
 import {createDock, dockPreferences} from './bottom-bar.js';
+import {glassPreferences} from './glass.js';
 import {dockPicker} from './picker.js';
 
 // Run once in the host desktop. The settings window can be a same-origin iframe.
@@ -29,7 +30,7 @@ import {dockPicker} from './picker.js';
   const watched = new Map();
 
   function read() {
-    const result = { ...defaults, mobile:{...small}, theme:'', github:false, dock: dockPreferences() };
+    const result = { ...defaults, mobile:{...small,glass:glassPreferences()}, theme:'', github:false, dock: dockPreferences() };
     if (!KEY) return result;
     try {
       const data = JSON.parse(localStorage.getItem(KEY));
@@ -40,6 +41,7 @@ import {dockPicker} from './picker.js';
         if(Number.isInteger(data.mobile?.[k]))result.mobile[k]=Math.max(lo,Math.min(hi,data.mobile[k]));
       }
       result.dock = dockPreferences(data.dock);
+      result.mobile.glass=glassPreferences(data.mobile?.glass);
       result.dockCleared = data.dockCleared===true && !result.dock.pins.length;
       for (const name of ['enabled', 'frame']) {
         if (typeof data[name] === 'boolean') result[name] = data[name];
@@ -82,7 +84,7 @@ import {dockPicker} from './picker.js';
     restore();
   }
   function viewDock(value) {
-    return phone.matches?{...value.dock,size:value.mobile.dockSize,spacing:value.mobile.dockSpacing}:value.dock;
+    return phone.matches?{...value.dock,size:value.mobile.dockSize,spacing:value.mobile.dockSpacing,glass:value.mobile.glass}:value.dock;
   }
   function savePins(pins) {
     // An open settings panel owns the live preview, including direct drops.
@@ -152,8 +154,8 @@ import {dockPicker} from './picker.js';
     let dirty = false;
     const picker = dockPicker(ui, dock, () => viewDock(draft), value => {
       if (!phone.matches) return edit({dock:value});
-      const {size,spacing,...shared}=value;
-      edit({dock:{...draft.dock,...shared},mobile:{...draft.mobile,dockSize:size,dockSpacing:spacing}});
+      const {size,spacing,glass,...shared}=value;
+      edit({dock:{...draft.dock,...shared},mobile:{...draft.mobile,dockSize:size,dockSpacing:spacing,glass}});
     });
     const stopPreview=bindPreview(ui,phone);
     const themes = themePicker(ui, library, dock, () => effective(draft.theme), theme => edit({theme:remember(theme),github:library.publicTheme(theme)}));

@@ -122,7 +122,7 @@ output {
 @media (forced-colors:active) { nav,button {outline: 1px solid ButtonText;} }
 @media (prefers-reduced-transparency: reduce) { #overflow {background:#1c3049;} }
 :host([data-transferring]) output {display:none;}
-:host([data-over]) nav {outline:2px solid #c3e8ff;border-radius:calc(var(--inside) + var(--pad));}
+:host([data-over]) nav {outline:2px solid #c3e8ff;border-radius:var(--si-glass-radius);}
 button[data-si-moving] {opacity:.32;}
 button[data-id] {-webkit-touch-callout:none;user-select:none;}
 nav button[data-id] {touch-action:none;}

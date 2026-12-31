@@ -1,5 +1,11 @@
 /* Keep the native row-reverse ordering and the Vue-owned menu items. Match
    the translucent fill and outline of the UGOS Home control, even when open. */
+/* Match the native Home frame. Share its baseline with the settings window. */
+:root:has(.system-desktop .task-bar > [data-si-tools]) {
+  --si-tray-top: max(6px, env(safe-area-inset-top, 0px));
+  --si-tray-height: 34px;
+  --si-tray-bottom: calc(var(--si-tray-top) + var(--si-tray-height));
+}
 .system-desktop .task-bar:has(> [data-si-tools]) {
   --si-tray-glass: #00000026;
   --si-tray-line: inset 0 0 0 1px #ffffff26;
@@ -13,6 +19,9 @@
 }
 .system-desktop .task-bar:has(> [data-si-tools]) .nav-home {flex: none;}
 .system-desktop .task-bar:has(> [data-si-tools]) .nav-center {
+  box-sizing: border-box;
+  margin-top: var(--si-tray-top);
+  height: var(--si-tray-height);
   max-width: calc(100% - var(--si-tray-reserve) - 24px);
 }
 .system-desktop .task-bar:has(> [data-si-tools]) .nav-apps {min-width: 0;}
@@ -24,9 +33,9 @@
   /* UGOS measures the tray to place its window switcher. Reserve both
      fixed controls in the first row without scrolling them with the tools. */
   border-right: var(--si-tray-reserve) solid transparent;
-  margin: 3px 8px 0 4px;
+  margin: var(--si-tray-top) 8px 0 4px;
   padding: 0;
-  height: 40px;
+  height: var(--si-tray-height);
   overflow: hidden;
   transition: none;
   scrollbar-width: none;
@@ -48,13 +57,13 @@
   place-items: center;
   /* WebKit scrolls sticky items offscreen in a reverse flex row. */
   position: fixed;
-  top: 3px;
+  top: var(--si-tray-top);
   right: var(--si-tray-right);
   z-index: 5;
   padding: 0;
   border: 0;
   width: 42px;
-  height: 40px;
+  height: var(--si-tray-height);
   color: white;
   background: var(--si-tray-glass);
   border-radius: 8px;
@@ -72,7 +81,7 @@
 .nav-operate[data-si-tools][data-si-expanded] :is(.user-avatar-bar,.tool-use-operate) {
   box-sizing: border-box;
   width: 40px;
-  height: 40px;
+  height: var(--si-tray-height);
 }
 .nav-operate[data-si-tools][data-si-expanded] > :not([data-key="monitor"]) .dashboard-tooltip-box {height:auto;}
 /* TrayMonitor owns the meters, both live speed labels, and the launch action.
@@ -80,8 +89,8 @@
 .system-desktop .task-bar > .nav-operate[data-si-tools] > [data-key="monitor"] {
   position: fixed;
   right: calc(var(--si-tray-right) + 48px);
-  top: 3px;
-  height: 40px;
+  top: var(--si-tray-top);
+  height: var(--si-tray-height);
   margin: 0;
   z-index: 4;
 }
@@ -90,7 +99,7 @@
   width: 136px;
   justify-content: center;
 }
-.nav-operate[data-si-tools] > [data-key="monitor"] :is(.dashboard-tooltip-box,.dashboard) {height:34px;}
+.nav-operate[data-si-tools] > [data-key="monitor"] :is(.dashboard-tooltip-box,.dashboard) {height:var(--si-tray-height);}
 .nav-operate[data-si-tools] > [data-key="monitor"] .monitor-item .item-number > span {
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;

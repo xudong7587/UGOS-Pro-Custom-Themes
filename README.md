@@ -2,16 +2,16 @@
 
 给绿联 NAS 网页桌面换图标、调整布局、添加底部 Dock。电脑和手机都可使用。安装一次后，日常换肤在网页的「个性化设置」中完成。
 
-[下载独立 SSH 工具包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.1.4/ugos-icons-ssh-1.1.4.zip) · [只下载 PNG 图标包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.1.4/ugreen-nas-themes-256.zip) · [SHA-256](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.1.4/SHA256SUMS) · [完整用法和回退](docs/usage.md)
+[下载独立 SSH 工具包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.1.5/ugos-icons-ssh-1.1.5.zip) · [只下载 PNG 图标包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.1.5/ugreen-nas-themes-256.zip) · [SHA-256](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.1.5/SHA256SUMS) · [完整用法和回退](docs/usage.md)
 
-> 目前适配 **UGOS Pro 1.23.0.81070 原厂网页入口**。如已装过 1.1.2 或 1.1.3 独立版，先用当时的工具包卸载。安装器遇到其他固件或修改过的入口会停止，避免覆盖未知文件。仅下载 PNG 无需安装或 SSH。
+> 目前适配 **UGOS Pro 1.23.0.81070 原厂网页入口**。如已装过 1.1.2 至 1.1.4 独立版，先用当时的工具包卸载。安装器遇到其他固件或修改过的入口会停止，避免覆盖未知文件。仅下载 PNG 无需安装或 SSH。
 
 ## 一行安装
 
 用有 sudo 权限的管理员账号 SSH 登录自己的 NAS，在终端粘贴下面这一行。需要 curl、sha256sum、Python 3.9 以上和可写的个人目录。工具会校验下载内容，备份原厂入口，启用手机访问并将柔光轻拟物设为默认主题。改动对这台 NAS 的网页用户生效。
 
 ```sh
-mkdir -m 700 "$HOME/ugos-icons-1.1.4" && cd "$HOME/ugos-icons-1.1.4" && curl -fL --retry 2 -o kit.zip https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.1.4/ugos-icons-ssh-1.1.4.zip && echo '3d7842999c938e2ac4d49fa7ea317788572a408e07cc9ff30058598da2150732  kit.zip' | sha256sum -c - && python3 -I -m zipfile -e kit.zip . && sudo python3 -I installer.py install --mobile --theme nas-soft
+mkdir -m 700 "$HOME/ugos-icons-1.1.5" && cd "$HOME/ugos-icons-1.1.5" && curl -fL --retry 2 -o kit.zip https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.1.5/ugos-icons-ssh-1.1.5.zip && echo 'd8fda483c4fa998980c504327b91d673d3b9ced0f04f2334d7c89fcd002d7ecf  kit.zip' | sha256sum -c - && python3 -I -m zipfile -e kit.zip . && sudo python3 -I installer.py install --mobile --theme nas-soft
 ```
 
 刷新原来的绿联首页即可。默认支持内网 HTTP 9999、HTTPS 9443 和转发同一套网页与静态资源的反向代理，无需手填 IP。建议使用 HTTPS。若 NAS 无法直连 GitHub，可按[离线安装说明](docs/usage.md)操作。无需安装 Git、Docker 或额外的主题服务。
@@ -24,9 +24,17 @@ mkdir -m 700 "$HOME/ugos-icons-1.1.4" && cd "$HOME/ugos-icons-1.1.4" && curl -fL
 
 - **更新主题**　点「从 GitHub 更新」，只下载新增或改变的图标包。校验失败时保留旧包。更新源在本仓库的 [feed](feed/themes.json) 目录，仅含图标数据。
 - **底部 Dock**　可拖入、移出和调序，手机先长按。已固定应用不再重复显示在桌面上。放不下的应用会合并到最右侧，点开后可上下滚动。
-- **手机布局**　桌面竖向滚动。左上角导航保留，右上角的「…」展开半透明工具栏，横滑查看更多。收起后露出系统原有的小仪表和网速。拖动设置滑块时可直接预览桌面。
+- **手机布局**　桌面竖向滚动，图标可以从玻璃 Dock 下方经过，最后一排能滚到 Dock 上方。左右按钮等高，个性化窗口在工具栏下方。左上角导航保留，右上角的「…」展开半透明工具栏，横滑查看更多。收起后露出系统原有的小仪表和网速。拖动设置滑块时可直接预览桌面。
 - **同账号同步**　主题选择、Dock 开关和应用顺序通过绿联账号的个人文件夹同步，需要对 `.sunny-dock-v1.json` 有读写权限。手机和电脑分别保存图标大小与间距。浏览器和网址不同，本地缓存也分开。
 - **隐私**　安装器只操作本机网页入口、备份和新增资源。账号同步使用已登录的 NAS 会话。获取公开更新时不向 GitHub 发送 NAS 账号、凭据或个人配置。
+
+## 调节 Dock 玻璃效果
+
+打开「个性化设置 → 壁纸与图标 → 底部 Dock → 玻璃效果」。默认「清透」，不透明度和磨砂度均为 0%。也可选「轻盈」或「柔雾」，再微调不透明度、磨砂度、高光、阴影、边缘折射和底栏圆角。
+
+设置页和桌面 Dock 同步预览。手机有可见 Dock 时，拖动只保留当前滑块。没有固定应用时可以先看示例。点「确定」保存，点「取消」或关闭窗口撤销。手机和电脑在当前浏览器各自保存玻璃参数，不会改动同账号的图标顺序。系统限制透明效果时保留实色背景，折射效果因浏览器而异。
+
+![Dock 玻璃效果调节页，使用示例图标预览](docs/glass.png)
 
 ## 旧版 Dock 首次迁移
 
@@ -37,7 +45,7 @@ mkdir -m 700 "$HOME/ugos-icons-1.1.4" && cd "$HOME/ugos-icons-1.1.4" && curl -fL
 保留安装目录。按上方命令安装的用户可在 SSH 中执行下面这一行，恢复安装前备份的网页。卸载保留个人配置和原版备份。升级固件前建议先卸载。
 
 ```sh
-cd "$HOME/ugos-icons-1.1.4" && sudo python3 -I installer.py uninstall
+cd "$HOME/ugos-icons-1.1.5" && sudo python3 -I installer.py uninstall
 ```
 
 ## 开发与贡献

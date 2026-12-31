@@ -308,3 +308,52 @@
   .si-themes .si-gallery {min-height:108px;}
 }
 .si-themes .si-toolbar .si-github {margin-left:auto;}
+
+/* The Dock subpage keeps the native footer and a single scroll region. */
+.si-picker .si-open-glass {
+  flex:none; gap:8px; justify-content:flex-start; min-height:36px;
+  padding:0 10px; border-radius:8px; background:var(--color-fill-1,#f5f7fa); color:inherit;
+}
+.si-picker .si-open-glass span {margin-left:auto;color:var(--si-accent);font-size:13px;}
+.si-open-glass svg:last-child {color:var(--si-accent);}
+.si-settings[data-editing="glass"], .si-picker.si-glass {height:100%;min-height:0;}
+.ug-personalization[data-si-panel] .personalization-change-wallpaper:has([data-editing="glass"]) {overflow:hidden;}
+.si-glass .si-toolbar {flex:none;}
+.si-glass .si-glass-back {border-right:1px solid var(--si-line);padding-right:12px;}
+.si-glass .si-glass-reset {margin-left:auto;font-size:13px;min-height:32px;}
+.si-glass-body {
+  flex:1; min-height:0; display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:32px; align-items:center;overflow:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;touch-action:pan-y pinch-zoom;padding:4px;
+}
+.si-glass-look {display:grid;gap:14px;min-width:0;}
+.si-glass-scene {
+  display:grid;place-items:center;min-height:160px;overflow:hidden;border-radius:14px;
+  background:radial-gradient(ellipse 65% 100% at 85% 125%,#202986 20%,#5466e3 54%,transparent 55%),
+    radial-gradient(ellipse 98% 138% at 10% -15%,#ffd3a1 20%,#fa8b70 49%,#da6097 61%,transparent 62%),
+    linear-gradient(128deg,#6e479f 20%,#90d9fa 86%);
+}
+.si-glass-preview {position:relative;isolation:isolate;padding:12px;max-width:94%;}
+.si-glass-icons {display:flex;gap:10px;align-items:center;justify-content:center;min-height:42px;}
+.si-glass-icons :is(img,.fallback){width:42px;height:42px;object-fit:contain;min-width:0;}
+.si-glass-icons .fallback {display:grid;place-items:center;border-radius:24%;background:#364860;color:white;}
+.si-glass-presets {display:flex;gap:4px;border-radius:10px;padding:3px;background:var(--color-fill-2,#eef1f6);}
+.si-glass-presets button {flex:1;height:34px;border-radius:8px;color:inherit;font-size:13px;}
+.si-glass-presets button[aria-pressed="true"] {color:var(--si-accent);background:var(--color-bg-2,#fff);box-shadow:0 1px 4px #13294c1c;font-weight:600;}
+.si-glass-controls {display:grid;align-content:start;gap:2px;min-width:0;}
+.si-glass-controls label {font-size:13px;line-height:18px;}
+.si-glass-controls input[type=range] {margin:0;height:22px;}
+.si-glass-note {color:var(--si-muted);font-size:12px;line-height:16px;text-align:right;}
+@media (max-width:680px) {
+  .si-glass-body {grid-template-columns:minmax(0,1fr);align-content:start;row-gap:16px;}
+  .si-glass-look {gap:10px;}
+  .si-glass-scene {min-height:116px;}
+  .si-glass-controls {gap:6px;}
+}
+@media (max-width:360px) {
+  .si-glass-icons {gap:6px;}
+  .si-glass-icons :is(img,.fallback) {width:36px;height:36px;}
+}
+@media (forced-colors:active) {
+  .si-glass-presets button[aria-pressed="true"] {outline:2px solid Highlight;}
+}

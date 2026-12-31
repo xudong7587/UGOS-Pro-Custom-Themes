@@ -2,7 +2,8 @@
 // identifies desktop apps and hands activation back to the live Vue node.
 import {dockConfig, dockLayout, magnifier} from 'free-layout/dock.js';
 import {dockEdgeCSS} from 'free-layout/dock-tools.js';
-import {paintSurface, clearSurface, resizeSurfaces} from 'free-layout/surfaces.js';
+import {glassPreferences,paintGlass} from './glass.js';
+import {clearSurface, resizeSurfaces} from 'free-layout/surfaces.js';
 import {bindTransfers} from './transfer.js';
 import style from './dock.css';
 
@@ -17,6 +18,7 @@ export function dockPreferences(input) {
     size:validNumber(input?.size,44,160,base.size),
     spacing:validNumber(input?.spacing,0,32,base.spacing),
     zoom:input?.zoom !== false,
+    glass:glassPreferences(input?.glass),
   };
 }
 
@@ -206,7 +208,7 @@ function mount(container, activate) {
       total.textContent=count>99?'99+':String(count);
     }
     magnify(layout);
-    paintSurface(nav,{...base,dock:true,dark:dark.matches,radius:layout.radius});
+    paintGlass(nav,settings.glass,dark.matches);
   }
   dark.addEventListener('change',draw,{signal});
   const resize = new ResizeObserver(()=>{resizeSurfaces();draw();});
