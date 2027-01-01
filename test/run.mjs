@@ -9,6 +9,6 @@ run(process.execPath,'build.mjs');
 run(process.execPath,'--check','dist/desktop.js');
 run('python3','-B','test/installer.py','dist');
 for(const engine of ['chromium','webkit']){
-  for(const test of ['account','github','theme-sync','mobile','navigation','glass','updater','portable'])
+  for(const test of ['account','github','theme-sync','mobile','navigation','compose','glass','updater','portable'])
     run(process.execPath,'test/'+test+'.cjs','dist',engine);
 }

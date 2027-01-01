@@ -1,8 +1,18 @@
-# 绿联 UGOS Pro 自定义主题 · 独立 SSH 工具包 1.3.3
+# 绿联 UGOS Pro 自定义主题 · 独立 SSH 工具包 1.3.4
 
 适用于 **UGOS Pro 1.23.0.81070**。首次安装会更改这台 NAS 上所有用户打开的网页桌面。启用 App 图标同步后，这台 NAS 的绿联云 App 用户共用一套应用图标。只下载 PNG 图标合集无需安装。
 
-## 手机导航
+## 手机版全面优化
+
+手机浏览器用原来的地址登录。打开「个性化设置 → 壁纸与图标」，分别调节手机图标的大小和间距。桌面按屏幕宽度换行，列表上下滚动。切换主题与 Dock 固定顺序可通过同一绿联账号同步。
+
+### Docker Compose 编辑
+
+在 Docker 的「项目」里打开项目详情，选择顶部的代码图标进入「Compose 配置」。点进 YAML 修改内容。可用高度减少时会收起路径等信息，为编辑区和下方的「重新部署」留出空间。新建项目时，名称、目录和 YAML 编辑区按屏幕宽度排列，可上下滚动查看。
+
+修改后先核对缩进、端口和挂载路径。仅在准备好应用新配置时点「重新部署」，服务可能短暂中断。原版 Docker 仍负责校验和部署。
+
+### 原生程序导航
 
 - **文件管理**　左侧常驻一列 44 像素宽的图标。轻点即可在个人文件夹、共享文件夹和收藏之间切换。长按查看名称，松开仍留在原目录。
 - **控制面板**　先在左栏选「文件服务」，再点顶部图标切换 SMB、FTP 等二级页面。菜单较长时上下滚动，右侧留给当前内容。
@@ -10,7 +20,7 @@
 
 ## 已安装时怎样更新
 
-**只更新手机导航**　使用 1.2.0、1.2.1 或 1.3.0 且已开通手机网页访问时，在手机上打开原 NAS 网址，进入「个性化设置 → 壁纸与图标」，点「更新主程序」。通过校验后保存手头工作，点「刷新启用」。仅当前浏览器和网址生效，其他设备需分别更新。图标主题里的「从 GitHub 更新」只更新图标。
+**只更新手机网页和 Compose 编辑布局**　使用 1.2.0、1.2.1、1.3.0 或 1.3.3 且已开通手机网页访问时，在手机上打开原 NAS 网址，进入「个性化设置 → 壁纸与图标」，点「更新主程序」。通过校验后保存手头工作，点「刷新启用」。仅当前浏览器和网址生效，其他设备需分别更新。图标主题里的「从 GitHub 更新」只更新图标。
 
 **给所有浏览器升级或首次开通手机访问**　保留原安装目录和备份。先在安装网页时使用的工具包目录执行 `sudo python3 -I installer.py uninstall`，恢复原厂入口后再按下方首次安装步骤操作。若曾在 1.2.1 上单独加装 App 同步，须先在当时加装服务的目录运行 `sudo python3 -I installer.py app-icons disable`。卸载会还原同步过的系统图标。
 
@@ -18,7 +28,7 @@
 
 - 使用自己管理的 NAS 和有 sudo 权限的 SSH 账号。网页功能需要 Python 3.9 或以上。安装器核对原厂 HTML 和 gzip 入口的 SHA-256，并在修改前备份。校验失败时请检查固件及现有安装。
 - App 同步另需 systemd、系统 `/usr/bin/python3` 3.10 或以上以及 Pillow。可以运行 `/usr/bin/python3 -I -c 'import sys, PIL; print(sys.version, PIL.__version__)'` 查看版本。缺少依赖时可先只安装网页功能。
-- [1.3.3 发布页](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/tag/v1.3.3)提供一行安装命令，需 curl、sha256sum 和可写的个人目录。离线安装时，在电脑上下载 SSH 工具包 ZIP 并核对发布页的 SHA-256，上传到 NAS 的新目录解压。以下命令均在解压目录中运行。
+- [1.3.4 发布页](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/tag/v1.3.4)提供一行安装命令，需 curl、sha256sum 和可写的个人目录。离线安装时，在电脑上下载 SSH 工具包 ZIP 并核对发布页的 SHA-256，上传到 NAS 的新目录解压。以下命令均在解压目录中运行。
 
 ## 首次安装
 
@@ -38,7 +48,7 @@ sudo python3 -I installer.py install --mobile --theme nas-soft --app-icons
 
 ## 给已安装的网页加上 App 同步
 
-已安装本项目 1.2.1 网页版时，保留原来的安装目录。复制 1.3.3 发布页的完整一行命令，只将 `installer.py` 后面的 `install --mobile --theme nas-soft --app-icons` 改为 `app-icons enable`。如果已解压 1.3.3，或者先装了 1.3.3 纯网页版，在 1.3.3 目录中直接运行下方命令。需要指定账号时追加 `--account 用户名`。
+已安装本项目 1.2.1 网页版时，保留原来的安装目录。复制 1.3.4 发布页的完整一行命令，只将 `installer.py` 后面的 `install --mobile --theme nas-soft --app-icons` 改为 `app-icons enable`。如果已解压 1.3.4，或者先装了 1.3.4 纯网页版，在 1.3.4 目录中直接运行下方命令。需要指定账号时追加 `--account 用户名`。
 
 ```sh
 sudo python3 -I installer.py app-icons enable
@@ -86,7 +96,7 @@ sudo python3 -I installer.py app-icons enable
 
 ## 在 SSH 上管理
 
-请保留工具包目录。发布页的一行命令将新版放在 `$HOME/ugos-icons-1.3.3`。App 操作使用安装服务时的目录，网页管理命令使用当时安装网页的工具包目录。
+请保留工具包目录。发布页的一行命令将新版放在 `$HOME/ugos-icons-1.3.4`。App 操作使用安装服务时的目录，网页管理命令使用当时安装网页的工具包目录。
 
 | 操作 | 命令 |
 | --- | --- |
@@ -96,13 +106,13 @@ sudo python3 -I installer.py app-icons enable
 | 默认主题切换为拟物 | `sudo python3 -I installer.py theme nas-skeuomorphic` |
 | 恢复上一默认主题 | `sudo python3 -I installer.py theme --rollback` |
 | 默认跟随系统 | `sudo python3 -I installer.py theme system` |
-| 卸载全新安装的 1.3.3 | `sudo python3 -I installer.py uninstall` |
+| 卸载全新安装的 1.3.4 | `sudo python3 -I installer.py uninstall` |
 
 网页默认主题对未手选主题的账号生效。手动选择优先。内置标识包括 `nas-macos`、`nas-skeuomorphic`、`nas-liquid-fresh`、`nas-liquid-rich`、`nas-luminous`、`nas-soft`、`nas-original`。
 
 ### 卸载顺序
 
-- **全新安装 1.3.3** 时，在本目录执行 `sudo python3 -I installer.py uninstall`。若 App 服务已启用，工具会先停用同步并恢复图标，再还原网页。
+- **全新安装 1.3.4** 时，在本目录执行 `sudo python3 -I installer.py uninstall`。若 App 服务已启用，工具会先停用同步并恢复图标，再还原网页。
 - **保留 1.2.1 网页、另行加装服务** 时，先在加装服务时的目录执行 `sudo python3 -I installer.py app-icons disable`，成功后再在原 1.2.1 目录执行 `sudo python3 -I installer.py uninstall`。旧版卸载器只能还原网页。
 
 网页入口备份位于 `/ugreen/.ugos-icons-backup-81070/`，App 图标备份位于 `/ugreen/.ugos-app-icons-81070/`。请保留备份。卸载不会清除浏览器偏好或个人同步文件。建议固件更新前先卸载。若网页入口已被更新，工具会拒绝覆盖。仍可独立运行 `app-icons status` 和 `app-icons disable` 查看或尝试恢复 App 图标。
@@ -114,6 +124,8 @@ sudo python3 -I installer.py app-icons enable
 图标由 Sunny 整理。原图、各应用名称和标志归相应权利人所有。浏览器端包含 @noble/hashes 1.8.0 的 SHA-256 实现，以及 @noble/curves 1.9.7 的 Ed25519 验证实现，许可见 LICENSE-noble-hashes.txt 和 LICENSE-noble-curves.txt。
 
 ## 版本差异
+
+1.3.4 优化手机浏览器中的 Docker 项目页、Compose 配置编辑和新建项目布局，修复顶部项目名挤压及底部操作区被截断。
 
 1.3.3 增加手机网页左侧常驻图标栏和顶部二级菜单，优化文件管理、控制面板、音乐等应用的窄屏操作。
 

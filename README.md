@@ -1,18 +1,42 @@
 # 绿联 UGOS Pro 自定义主题
 
-在绿联 NAS 网页桌面调整图标、布局和底部 Dock。1.3.3 让手机上的文件管理和控制面板用上常驻图标栏。绑定的管理员在网页里换主题，同一台 NAS 的绿联云 App 也能用上这套图标。
+在绿联 NAS 网页桌面调整图标、布局和底部 Dock。在手机浏览器里切换文件夹、管理下载任务，也能编辑 Docker Compose 配置。绑定的管理员在网页里换主题，同一台 NAS 的绿联云 App 也能用上这套图标。
 
-[下载独立 SSH 工具包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.3/ugos-icons-ssh-1.3.3.zip) · [只下载 PNG 图标包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.3/ugreen-nas-themes-256.zip) · [SHA-256](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.3/SHA256SUMS) · [完整用法和回退](docs/usage.md)
+[下载独立 SSH 工具包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.4/ugos-icons-ssh-1.3.4.zip) · [只下载 PNG 图标包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.4/ugreen-nas-themes-256.zip) · [SHA-256](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.4/SHA256SUMS) · [完整用法和回退](docs/usage.md)
 
 > 仅适配 **UGOS Pro 1.23.0.81070**。首次安装要求原厂网页入口。已安装的用户请先看[更新说明](#已安装时怎样更新)。只下载 PNG 无需 SSH。
 
-## 手机导航
+<!-- mobile-guide:start -->
+## 手机版全面优化
 
-[在官网试用手机导航](https://dunn.fun/ugos-themes/#phone-nav) · 演示使用示例文件，无需连接 NAS。
+手机浏览器打开原来的 NAS 网址，登录后就能进入桌面。图标按屏幕宽度自动换行，单手上下滑动就能找到应用。手机和电脑分别保存图标大小和间距，同一账号沿用主题和 Dock 顺序。
 
-- **文件管理**　左侧常驻一列 44 像素宽的图标。轻点即可在个人文件夹、共享文件夹和收藏之间切换。长按查看名称，松开仍留在原目录。
-- **控制面板**　先在左栏选「文件服务」，再点顶部图标切换 SMB、FTP 等二级页面。菜单较长时上下滚动，右侧留给当前内容。
-- **其他应用**　手机浏览器中的音乐、相册、Docker 等也有窄屏布局。电脑仍使用原有窗口。绿联云 App 的菜单保持原样。
+[在官网调节手机图标](https://dunn.fun/ugos-themes/#mobile) · [对比 Compose 优化前后](https://dunn.fun/ugos-themes/#phone-nav) · [查看安装方法](https://dunn.fun/ugos-themes/#start)
+
+### 原生程序全方位手机端优化
+
+左栏常驻，二级菜单放在顶部。点选应用，查看完整手机画面。 以下为 UGOS 81070 网页的完整手机视口，使用示例数据。点图进入官网演示。
+
+<p align="center">
+  <a href="https://dunn.fun/ugos-themes/?app=compose#phone-nav"><img width="31%" src="docs/mobile/native-compose-e1e98819.webp" alt="Docker 项目详情中的 Compose 配置与底部重新部署按钮"></a>
+  <a href="https://dunn.fun/ugos-themes/?app=files#phone-nav"><img width="31%" src="docs/mobile/native-files-1aca5e9a.webp" alt="文件管理左侧常驻目录图标，右边列出文件名和大小"></a>
+  <a href="https://dunn.fun/ugos-themes/?app=control#phone-nav"><img width="31%" src="docs/mobile/native-control-4ef1a99b.webp" alt="控制面板文件服务页面的顶部协议选项和 FTP 设置"></a>
+</p>
+
+- **Docker Compose 编辑**　项目名和运行状态清晰可见。打开 Compose 配置，点进 YAML 修改端口。键盘弹出时，标题区收紧，底部保留「重新部署」。
+- **文件管理**　个人文件夹、共享文件夹和收藏常驻左栏。点一下切换目录，长按图标查看名称，文件列表可以独立上下滚动。
+- **控制面板**　在左栏选择文件服务，顶部就能切换 SMB、FTP、NFS 等选项。当前设置和「应用」按钮都留在屏幕内。
+
+<p align="center">
+  <a href="https://dunn.fun/ugos-themes/?app=music#phone-nav"><img width="31%" src="docs/mobile/native-music-b86e9e51.webp" alt="音乐库左侧分类、纵向曲目列表和底部播放控件"></a>
+  <a href="https://dunn.fun/ugos-themes/?app=download#phone-nav"><img width="31%" src="docs/mobile/native-download-76e18b4a.webp" alt="下载中心操作栏、任务进度和详情入口"></a>
+  <a href="https://dunn.fun/ugos-themes/?app=desktop#phone-nav"><img width="31%" src="docs/mobile/native-desktop-ea054b08.webp" alt="完整的手机网页桌面、状态栏、应用图标与底部 Dock"></a>
+</p>
+
+- **音乐**　从左栏切换专辑、歌手和收藏，右侧逐行浏览歌曲。播放控件留在底部，翻歌单时也能切歌。
+- **下载中心**　操作按钮在窄屏上分行排列。文件名和下载进度放在一起，点「详情」查看单个任务。
+- **手机桌面**　常用应用固定在底部 Dock。右上角的工具收进「…」，收起时能直接看到 CPU、内存和上下行速度。
+<!-- mobile-guide:end -->
 
 ## 换一次主题，网页和 App 一起用
 
@@ -24,7 +48,7 @@
 
 ## 已安装时怎样更新
 
-**只更新手机导航**　使用 1.2.0、1.2.1 或 1.3.0 且已开通手机网页访问时，在手机上打开原 NAS 网址，进入「个性化设置 → 壁纸与图标」，点「更新主程序」。通过校验后保存手头工作，点「刷新启用」。仅当前浏览器和网址生效，其他设备需分别更新。图标主题里的「从 GitHub 更新」只更新图标。
+**只更新手机网页和 Compose 编辑布局**　使用 1.2.0、1.2.1、1.3.0 或 1.3.3 且已开通手机网页访问时，在手机上打开原 NAS 网址，进入「个性化设置 → 壁纸与图标」，点「更新主程序」。通过校验后保存手头工作，点「刷新启用」。仅当前浏览器和网址生效，其他设备需分别更新。图标主题里的「从 GitHub 更新」只更新图标。
 
 **给所有浏览器升级或首次开通手机访问**　保留原安装目录和备份。先在安装网页时使用的工具包目录执行 `sudo python3 -I installer.py uninstall`，恢复原厂入口后再按下方首次安装步骤操作。若曾在 1.2.1 上单独加装 App 同步，须先在当时加装服务的目录运行 `sudo python3 -I installer.py app-icons disable`。卸载会还原同步过的系统图标。
 
@@ -37,14 +61,14 @@
 - **仅安装网页功能**时删掉末尾的 `--app-icons`。这样不会安装后台服务或替换系统图标。
 
 ```sh
-mkdir -m 700 "$HOME/ugos-icons-1.3.3" && cd "$HOME/ugos-icons-1.3.3" && curl -fL --retry 2 -o kit.zip https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.3/ugos-icons-ssh-1.3.3.zip && echo '81246c1e79492fb046f363d5c82c2a7862cd289a79d74f411fe3e5fb64c1bff7  kit.zip' | sha256sum -c - && python3 -I -m zipfile -e kit.zip . && sudo python3 -I installer.py install --mobile --theme nas-soft --app-icons
+mkdir -m 700 "$HOME/ugos-icons-1.3.4" && cd "$HOME/ugos-icons-1.3.4" && curl -fL --retry 2 -o kit.zip https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.4/ugos-icons-ssh-1.3.4.zip && echo '4a4e6b1931c0cf87d59b825ec1095fcfc2949fb692460b8c7cd1ea358e44416f  kit.zip' | sha256sum -c - && python3 -I -m zipfile -e kit.zip . && sudo python3 -I installer.py install --mobile --theme nas-soft --app-icons
 ```
 
 刷新原来的绿联首页即可。默认支持内网 HTTP 9999、HTTPS 9443 和转发同一套网页与静态资源的反向代理，无需手填 IP。建议使用 HTTPS。若 NAS 无法直连 GitHub，可按[离线安装说明](docs/usage.md)操作。无需 Git 或 Docker。App 同步由本机 `ugos-app-icons.service` 运行，不开放网络端口。
 
 ## 加装 App 图标同步
 
-**已安装 1.2.1 网页版**时，保留旧安装目录。复制上方完整命令，仅把 `installer.py` 后面的 `install --mobile --theme nas-soft --app-icons` 换成 `app-icons enable`。这样会将 1.3.3 解压到新目录并启用服务，原有网页保持不变。也可追加 `--account 用户名`。如已解压 1.3.3 工具包，在新目录中直接执行下面这条命令即可。
+**已安装 1.2.1 网页版**时，保留旧安装目录。复制上方完整命令，仅把 `installer.py` 后面的 `install --mobile --theme nas-soft --app-icons` 换成 `app-icons enable`。这样会将 1.3.4 解压到新目录并启用服务，原有网页保持不变。也可追加 `--account 用户名`。如已解压 1.3.4 工具包，在新目录中直接执行下面这条命令即可。
 
 ```sh
 sudo python3 -I installer.py app-icons enable
@@ -94,10 +118,10 @@ sudo python3 -I installer.py app-icons enable
 
 **从 1.2.1 加装的用户**请先在加装服务的目录执行上面的 `app-icons disable`，再到原 1.2.1 目录执行 `sudo python3 -I installer.py uninstall`。
 
-**全新安装 1.3.3 的用户**可执行下方命令完整卸载。若已启用服务，工具会先还原 App 图标，再恢复网页。保留个人配置和备份，App 图标备份位于 `/ugreen/.ugos-app-icons-81070/`。升级固件前建议先卸载。
+**全新安装 1.3.4 的用户**可执行下方命令完整卸载。若已启用服务，工具会先还原 App 图标，再恢复网页。保留个人配置和备份，App 图标备份位于 `/ugreen/.ugos-app-icons-81070/`。升级固件前建议先卸载。
 
 ```sh
-cd "$HOME/ugos-icons-1.3.3" && sudo python3 -I installer.py uninstall
+cd "$HOME/ugos-icons-1.3.4" && sudo python3 -I installer.py uninstall
 ```
 
 ## 开发与贡献
@@ -108,6 +132,7 @@ cd "$HOME/ugos-icons-1.3.3" && sudo python3 -I installer.py uninstall
 npm ci
 npx playwright install chromium webkit
 npm test
+node tools/mobile-guide.mjs --check
 # 以下两项需要 Python 3.10+ 和 Pillow
 python3 -I -B test/app_icons.py dist
 python3 -I -B test/app_sync.py dist
@@ -115,6 +140,8 @@ npm run pack:release
 ```
 
 `npm run build` 构建至 `dist/`。打包结果在 `release/`，包含独立 SSH 工具包、PNG 合集和校验文件。提交新图标请参考[新增主题](docs/add-theme.md)。已验证范围包括模拟安装、异常恢复、移动端浏览器、切换主题和离线缓存。未覆盖其他固件或所有真实机型。
+
+官网与 README 共用 `docs/mobile/guide.json` 和同目录中的整屏 WebP。调整说明或示例图后运行 `node tools/mobile-guide.mjs` 更新 README。示例图仅用于说明界面，原生界面及图标归原权利人所有。
 
 维护者发布主程序时，先递增 package.json 和锁文件的版本并完成上述测试。用 `node tools/sign-update.mjs "$RELEASE_KEY"` 签署已构建的 `dist/program.mjs`，将 `updates/stable.json` 和以摘要命名的模块一起提交，保留历史文件。签名密钥只保存在仓库之外的安全位置。更新装载器、内置公钥和安装脚本随 SSH 包发布。
 

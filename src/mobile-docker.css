@@ -101,3 +101,91 @@ html[data-si-docker] body#docker > #app > .docker_app {
   & .migration-page .migration-content {padding-inline:14px;overflow:auto}
   & .network-box.router-view {padding-inline:12px}
 }
+
+/* Project console. Keep the native editor and form mounted while the phone
+   keyboard changes the available height. Monaco observes its own container. */
+html[data-si-docker] body#docker .project-detail.router-view {
+  padding-top:4px;
+  & > .header {
+    display:grid;grid-template-columns:36px minmax(0,1fr) auto;
+    padding:0 6px;row-gap:2px;
+  }
+  & > .header .left, & > .header .left .text-wrap {display:contents}
+  & > .header .project-img-box, & > .header .right::before, & > .header .info-wrap .line {display:none}
+  & > .header .d-back-link {display:grid;place-items:center;width:36px;height:42px}
+  & > .header .name-wrap1 {min-width:0;align-items:center}
+  & > .header .name-wrap1 .name {min-width:0;margin-right:8px;font-size:15px}
+  & > .header .name-wrap1 .status {white-space:nowrap}
+  & > .header .right, & > .header .right .btn-wrap {gap:2px}
+  & > .header .right :is(.btn,.more-btn-wrap,.handle-box-btn) {min-width:36px;min-height:40px}
+  & > .header .right .handle-box-btn {display:grid;place-items:center}
+  & > .header .left .info-wrap {
+    grid-column:1/-1;grid-row:2;display:block;padding:0 6px 4px;box-sizing:border-box;
+    max-height:64px;overflow:hidden auto;overflow-wrap:anywhere;
+  }
+  & > .header .info-wrap .path-wrap {width:auto;white-space:normal;padding-right:0}
+  & > .header .info-wrap .path-wrap .info-text {white-space:normal}
+  & .content-wrap {padding-top:0}
+  & .content-wrap .p-detail-tabs-shell {margin-inline:6px}
+  & .content-wrap .arco-tabs-content {padding:0}
+  & .content-wrap:has(> .editor-detail-wrap:not([style*="display: none"])) {
+    display:flex;flex-direction:column;min-height:0;overflow:hidden auto;
+    /* Inactive chart layers remain positioned beyond the viewport. */
+    & > .detail-tab-root--layer-off {display:none}
+  }
+  & .content-wrap .editor-detail-wrap {
+    flex:1 0 150px;min-height:0;margin:0 6px;
+  }
+  & .editor-detail-content {
+    display:flex;flex-direction:column;
+  }
+  & .editor-detail-content .editor-detail {
+    width:100%;min-width:0;flex:1;min-height:0;height:auto;
+  }
+  & .editor-detail-content .form-box, & .editor-detail-content .editor-wrap {
+    display:flex;flex-direction:column;min-height:0;
+  }
+  & .editor-detail-content .form-box .editor-wrap, & .editor-wrap #editor {
+    flex:1 1 0;min-height:0;height:auto !important;
+  }
+  & .editor-wrap #problems:not(:empty), & .editor-detail-content .form-box > :is(.arco-form-item-message,.project-app-tips) {
+    flex:none;max-height:min(68px,12vh);overflow:hidden auto;overflow-wrap:anywhere;
+  }
+  & .editor-detail-content .editor-detail-footer {
+    flex:none;margin:0 !important;padding:8px 0;display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;
+  }
+  & .editor-detail-footer .arco-btn {min-height:40px;margin:0}
+  & .editor-detail-wrap .empty-data {width:100%;height:100%;padding:10px;text-align:center;box-sizing:border-box}
+  @media(max-width:370px) {
+    & > .header .name-wrap1 {align-items:flex-start;flex-direction:column}
+    & > .header .name-wrap1 .name {line-height:20px}
+  }
+  @media(max-height:500px) {
+    & > .header .left .info-wrap {display:none}
+    & .editor-detail-content .editor-detail-footer {padding-block:3px}
+  }
+}
+
+/* The firmware gives all three form fields a 620px desktop minimum. */
+html[data-si-docker] body#docker .create-project.router-view {
+  display:flex;flex-direction:column;height:calc(100vh - 44px);
+  & .create-project-title {flex:none;margin:0 10px}
+  & .create-project-title .p-ib {display:inline-flex;align-items:center;min-height:44px}
+  & .create-project-content {flex:1;min-height:0;height:auto;margin:0;padding-inline:10px;overflow:hidden auto}
+  & .form-box .arco-form-item-content {padding:0}
+  & .form-box :is(.project-name,.nas-directory-box,.storage-path .arco-form-item-error-tip,.naproject-contentme-content) {
+    min-width:0;max-width:100%;
+  }
+  & .form-box .arco-input-wrapper {min-height:38px}
+  & .editor-top-tool {padding:4px 8px;flex-wrap:wrap;gap:2px}
+  & .editor-top-tool .divid-line {display:none}
+  & .editor-top-tool .yaml-example, & .editor-top-tool .import-trigger-btn {min-height:36px;display:flex;align-items:center}
+  & .editor-top-tool .compose-id {order:2;flex:0 0 100%;justify-content:flex-start;flex-wrap:wrap}
+  & .editor-wrap {height:max(176px,100vh - 370px);display:flex;flex-direction:column}
+  & .editor-wrap #editor {flex:1;min-height:0;height:auto !important}
+  & .editor-wrap #problems:not(:empty) {max-height:64px;overflow:hidden auto;overflow-wrap:anywhere}
+  & .create-project-footer {flex:none;height:auto;padding:7px 10px;gap:4px;flex-wrap:wrap}
+  & .create-project-footer .install-tips {padding:0;min-width:0}
+  & .create-project-footer .install-tips-text {font-size:12px;white-space:normal}
+  & .create-project-footer .btn-dep-mr {min-height:40px;padding-inline:10px;margin:0}
+}
