@@ -1,6 +1,6 @@
 # 绿联 UGOS Pro 自定义主题
 
-在绿联 NAS 网页桌面调整图标、布局和底部 Dock。在手机浏览器里切换文件夹、管理下载任务，也能编辑 Docker Compose 配置。绑定的管理员在网页里换主题，同一台 NAS 的绿联云 App 也能用上这套图标。
+在绿联 NAS 网页桌面调整图标、布局和底部 Dock。用手机浏览器也能打开完整桌面。绑定的管理员在网页里换主题，同一台 NAS 的绿联云 App 也能用上这套图标。
 
 [下载独立 SSH 工具包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.4/ugos-icons-ssh-1.3.4.zip) · [只下载 PNG 图标包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.4/ugreen-nas-themes-256.zip) · [SHA-256](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.4/SHA256SUMS) · [完整用法和回退](docs/usage.md)
 
@@ -9,33 +9,48 @@
 <!-- mobile-guide:start -->
 ## 手机版全面优化
 
-手机浏览器打开原来的 NAS 网址，登录后就能进入桌面。图标按屏幕宽度自动换行，单手上下滑动就能找到应用。手机和电脑分别保存图标大小和间距，同一账号沿用主题和 Dock 顺序。
+### 01 解除手机网页访问限制
 
-[在官网调节手机图标](https://dunn.fun/ugos-themes/#mobile) · [对比 Compose 优化前后](https://dunn.fun/ugos-themes/#phone-nav) · [查看安装方法](https://dunn.fun/ugos-themes/#start)
+原厂网页会提示手机用户改用电脑浏览器或绿联云客户端。安装时启用 `--mobile` 后，用手机浏览器打开原来的 NAS 网址，照常登录就能进入桌面，无需切换到电脑版。
 
-### 原生程序全方位手机端优化
+### 02 手机桌面独立布局
 
-左栏常驻，二级菜单放在顶部。点选应用，查看完整手机画面。 以下为 UGOS 81070 网页的完整手机视口，使用示例数据。点图进入官网演示。
+手机和电脑分别保存图标大小和间距。在手机上放大图标，应用会按屏幕宽度自动换行，上下滑动就能找到下一排。用同一个绿联账号登录，主题和 Dock 顺序会同步。
+
+常用应用固定在底部 Dock。右上角的工具收进「…」，收起时能直接看到 CPU、内存和上下行速度。
 
 <p align="center">
-  <a href="https://dunn.fun/ugos-themes/?app=compose#phone-nav"><img width="31%" src="docs/mobile/native-compose-e1e98819.webp" alt="Docker 项目详情中的 Compose 配置与底部重新部署按钮"></a>
-  <a href="https://dunn.fun/ugos-themes/?app=files#phone-nav"><img width="31%" src="docs/mobile/native-files-1aca5e9a.webp" alt="文件管理左侧常驻目录图标，右边列出文件名和大小"></a>
-  <a href="https://dunn.fun/ugos-themes/?app=control#phone-nav"><img width="31%" src="docs/mobile/native-control-4ef1a99b.webp" alt="控制面板文件服务页面的顶部协议选项和 FTP 设置"></a>
+  <a href="https://dunn.fun/ugos-themes/#mobile-layout"><img width="230" src="docs/mobile/native-desktop-ea054b08.webp" alt="完整的手机网页桌面、状态栏、应用图标与底部 Dock"></a>
+  <br>
+  <a href="https://dunn.fun/ugos-themes/#mobile-layout">试调手机图标大小和间距</a>
 </p>
 
-- **Docker Compose 编辑**　项目名和运行状态清晰可见。打开 Compose 配置，点进 YAML 修改端口。键盘弹出时，标题区收紧，底部保留「重新部署」。
+### 03 原生程序全方位手机端优化
+
+一级菜单缩成左侧一列常驻图标，二级菜单移到顶部。右侧内容可以上下滚动。下图使用示例数据，点图可在官网查看完整手机画面。
+
+<p align="center">
+  <a href="https://dunn.fun/ugos-themes/?app=files#phone-nav"><img width="23%" src="docs/mobile/native-files-1aca5e9a.webp" alt="文件管理左侧常驻目录图标，右边列出文件名和大小"></a>
+  <a href="https://dunn.fun/ugos-themes/?app=control#phone-nav"><img width="23%" src="docs/mobile/native-control-4ef1a99b.webp" alt="控制面板文件服务页面的顶部协议选项和 FTP 设置"></a>
+  <a href="https://dunn.fun/ugos-themes/?app=music#phone-nav"><img width="23%" src="docs/mobile/native-music-b86e9e51.webp" alt="音乐库左侧分类、纵向曲目列表和底部播放控件"></a>
+  <a href="https://dunn.fun/ugos-themes/?app=download#phone-nav"><img width="23%" src="docs/mobile/native-download-76e18b4a.webp" alt="下载中心操作栏、任务进度和详情入口"></a>
+</p>
+
 - **文件管理**　个人文件夹、共享文件夹和收藏常驻左栏。点一下切换目录，长按图标查看名称，文件列表可以独立上下滚动。
 - **控制面板**　在左栏选择文件服务，顶部就能切换 SMB、FTP、NFS 等选项。当前设置和「应用」按钮都留在屏幕内。
-
-<p align="center">
-  <a href="https://dunn.fun/ugos-themes/?app=music#phone-nav"><img width="31%" src="docs/mobile/native-music-b86e9e51.webp" alt="音乐库左侧分类、纵向曲目列表和底部播放控件"></a>
-  <a href="https://dunn.fun/ugos-themes/?app=download#phone-nav"><img width="31%" src="docs/mobile/native-download-76e18b4a.webp" alt="下载中心操作栏、任务进度和详情入口"></a>
-  <a href="https://dunn.fun/ugos-themes/?app=desktop#phone-nav"><img width="31%" src="docs/mobile/native-desktop-ea054b08.webp" alt="完整的手机网页桌面、状态栏、应用图标与底部 Dock"></a>
-</p>
-
 - **音乐**　从左栏切换专辑、歌手和收藏，右侧逐行浏览歌曲。播放控件留在底部，翻歌单时也能切歌。
 - **下载中心**　操作按钮在窄屏上分行排列。文件名和下载进度放在一起，点「详情」查看单个任务。
-- **手机桌面**　常用应用固定在底部 Dock。右上角的工具收进「…」，收起时能直接看到 CPU、内存和上下行速度。
+
+#### Docker Compose 在线编辑优化
+
+过去在手机上打开 Docker 项目详情，项目名经常显示不全，运行状态也会竖排。现在，项目名和运行状态清晰可见。打开 Compose 配置，点进 YAML 修改端口。键盘弹出时，标题区收紧，底部保留「重新部署」。
+
+<p align="center">
+  <a href="https://dunn.fun/ugos-themes/#compose"><img width="31%" src="docs/mobile/native-before-a121e086.webp" alt="1.3.3 版本中的 Docker Compose 窄屏编辑窗口"></a>
+  <a href="https://dunn.fun/ugos-themes/#compose"><img width="31%" src="docs/mobile/native-compose-e1e98819.webp" alt="Docker 项目详情中的 Compose 配置与底部重新部署按钮"></a>
+  <br>
+  <a href="https://dunn.fun/ugos-themes/#compose">对比优化前（左）和优化后（右）的编辑界面</a>
+</p>
 <!-- mobile-guide:end -->
 
 ## 换一次主题，网页和 App 一起用
