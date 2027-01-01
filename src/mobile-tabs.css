@@ -1,0 +1,27 @@
+:root[data-si-rail] .arco-tabs-nav-tab:has(>[data-si-primary-tabs]){display:none!important}
+:root[data-si-rail] .arco-tabs-nav:has([data-si-primary-tabs]):not(:has(.arco-tabs-nav-extra,.arco-tabs-extra)){display:none!important}
+:root[data-si-app] :is(.arco-tabs-nav-tab-list,.ivu-tabs-nav):has(>[data-si-tab]){
+  display:flex;gap:2px;flex-wrap:wrap!important;height:auto!important;min-width:0;max-width:100%;transform:none!important;
+}
+:root[data-si-app] :is(.arco-tabs-nav-tab,.ivu-tabs-nav-scroll):has([data-si-tab]){height:auto!important;overflow:hidden auto!important;max-height:84px}
+:root[data-si-app] body :is(.arco-tabs-nav-tab-list,.ivu-tabs-nav)>[data-si-tab]{
+  display:flex!important;justify-content:center;align-items:center;position:relative;
+  flex:0 1 42px!important;width:42px!important;min-width:34px!important;height:40px!important;
+  padding:0!important;margin:0!important;box-sizing:border-box;touch-action:manipulation;
+  font-size:0!important;line-height:1;white-space:nowrap;
+}
+[data-si-tab]>*:not(.si-glyph){position:absolute!important;inset:0;opacity:0;max-width:100%;overflow:hidden}
+[data-si-tab]>.si-glyph{width:20px;height:20px;text-align:center;font-size:15px;line-height:20px;pointer-events:none;flex:none}
+[data-si-tab]:is(.arco-tabs-tab-active,.ivu-tabs-tab-active){color:var(--si-rail-accent,#2765dc);box-shadow:inset 0 -2px currentColor}
+.ivu-tabs-nav:has([data-si-tab]) .ivu-tabs-ink-bar{display:none!important}
+
+
+:root[data-si-app=taskcenter][data-si-rail] #app :is(main,.task-center-home) {width:100%!important;min-width:0!important;max-width:100%}
+body>.si-nav-hint {
+  position:fixed;z-index:10000;background:#1c273af5;color:white;font:500 14px/20px system-ui;
+  border-radius:9px;box-shadow:0 4px 12px #0002;box-sizing:border-box;padding:7px 10px;
+  pointer-events:none;max-width:calc(100% - 58px);overflow-wrap:anywhere;max-height:90px;overflow:hidden;
+}
+:is(.si-rail,[data-si-tab],.si-note-sections){-webkit-touch-callout:none;user-select:none}
+:root[data-si-app=personalization]:not([data-si-preview]) body{background:var(--color-bg-2,#fff)}
+:root[data-si-preview] body>nav.si-rail{visibility:hidden!important}

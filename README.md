@@ -1,10 +1,18 @@
 # 绿联 UGOS Pro 自定义主题
 
-在绿联 NAS 网页桌面调整图标、布局和底部 Dock。1.3.0 新增 App 图标同步。绑定的管理员在网页里换主题，同一台 NAS 的绿联云 App 也能用上这套图标。
+在绿联 NAS 网页桌面调整图标、布局和底部 Dock。1.3.3 让手机上的文件管理和控制面板用上常驻图标栏。绑定的管理员在网页里换主题，同一台 NAS 的绿联云 App 也能用上这套图标。
 
-[下载独立 SSH 工具包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.0/ugos-icons-ssh-1.3.0.zip) · [只下载 PNG 图标包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.0/ugreen-nas-themes-256.zip) · [SHA-256](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.0/SHA256SUMS) · [完整用法和回退](docs/usage.md)
+[下载独立 SSH 工具包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.3/ugos-icons-ssh-1.3.3.zip) · [只下载 PNG 图标包](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.3/ugreen-nas-themes-256.zip) · [SHA-256](https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.3/SHA256SUMS) · [完整用法和回退](docs/usage.md)
 
-> 仅适配 **UGOS Pro 1.23.0.81070**。首次安装要求原厂网页入口。已装本项目 1.2.1 网页版的用户请看[加装 App 图标同步](#加装-app-图标同步)。只下载 PNG 无需 SSH。
+> 仅适配 **UGOS Pro 1.23.0.81070**。首次安装要求原厂网页入口。已安装的用户请先看[更新说明](#已安装时怎样更新)。只下载 PNG 无需 SSH。
+
+## 手机导航
+
+[在官网试用手机导航](https://dunn.fun/ugos-themes/#phone-nav) · 演示使用示例文件，无需连接 NAS。
+
+- **文件管理**　左侧常驻一列 44 像素宽的图标。轻点即可在个人文件夹、共享文件夹和收藏之间切换。长按查看名称，松开仍留在原目录。
+- **控制面板**　先在左栏选「文件服务」，再点顶部图标切换 SMB、FTP 等二级页面。菜单较长时上下滚动，右侧留给当前内容。
+- **其他应用**　手机浏览器中的音乐、相册、Docker 等也有窄屏布局。电脑仍使用原有窗口。绿联云 App 的菜单保持原样。
 
 ## 换一次主题，网页和 App 一起用
 
@@ -13,6 +21,12 @@
 3. 点「确定」。等主题选择成功写入该账号个人文件夹的 `.sunny-dock-v1.json`，后台服务会更新 `/ugreen/static/icons` 下匹配的图标和缩略图。若 App 仍显示旧缓存，请完全退出后重新打开。
 
 **同一台 NAS 上的 App 用户共用一套图标。** 由绑定账号决定 App 主题，其他账号仍可单独选择网页主题。选「跟随系统」并保存可还原 App 原图。私有主题和新下载的非内置图标包仅在网页生效。Dock、图标间距等布局设置也只影响网页。
+
+## 已安装时怎样更新
+
+**只更新手机导航**　使用 1.2.0、1.2.1 或 1.3.0 且已开通手机网页访问时，在手机上打开原 NAS 网址，进入「个性化设置 → 壁纸与图标」，点「更新主程序」。通过校验后保存手头工作，点「刷新启用」。仅当前浏览器和网址生效，其他设备需分别更新。图标主题里的「从 GitHub 更新」只更新图标。
+
+**给所有浏览器升级或首次开通手机访问**　保留原安装目录和备份。先在安装网页时使用的工具包目录执行 `sudo python3 -I installer.py uninstall`，恢复原厂入口后再按下方首次安装步骤操作。若曾在 1.2.1 上单独加装 App 同步，须先在当时加装服务的目录运行 `sudo python3 -I installer.py app-icons disable`。卸载会还原同步过的系统图标。
 
 ## 一行安装
 
@@ -23,20 +37,20 @@
 - **仅安装网页功能**时删掉末尾的 `--app-icons`。这样不会安装后台服务或替换系统图标。
 
 ```sh
-mkdir -m 700 "$HOME/ugos-icons-1.3.0" && cd "$HOME/ugos-icons-1.3.0" && curl -fL --retry 2 -o kit.zip https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.0/ugos-icons-ssh-1.3.0.zip && echo '959a76552bafee0cf01e90bd259b0cd10e57dad7803bc935755d19bb16e9e60a  kit.zip' | sha256sum -c - && python3 -I -m zipfile -e kit.zip . && sudo python3 -I installer.py install --mobile --theme nas-soft --app-icons
+mkdir -m 700 "$HOME/ugos-icons-1.3.3" && cd "$HOME/ugos-icons-1.3.3" && curl -fL --retry 2 -o kit.zip https://github.com/xudong7587/UGOS-Pro-Custom-Themes/releases/download/v1.3.3/ugos-icons-ssh-1.3.3.zip && echo '81246c1e79492fb046f363d5c82c2a7862cd289a79d74f411fe3e5fb64c1bff7  kit.zip' | sha256sum -c - && python3 -I -m zipfile -e kit.zip . && sudo python3 -I installer.py install --mobile --theme nas-soft --app-icons
 ```
 
 刷新原来的绿联首页即可。默认支持内网 HTTP 9999、HTTPS 9443 和转发同一套网页与静态资源的反向代理，无需手填 IP。建议使用 HTTPS。若 NAS 无法直连 GitHub，可按[离线安装说明](docs/usage.md)操作。无需 Git 或 Docker。App 同步由本机 `ugos-app-icons.service` 运行，不开放网络端口。
 
 ## 加装 App 图标同步
 
-**已安装 1.2.1 网页版**时，保留旧安装目录。复制上方完整命令，仅把 `installer.py` 后面的 `install --mobile --theme nas-soft --app-icons` 换成 `app-icons enable`。这样会将 1.3.0 解压到新目录并启用服务，原有网页保持不变。也可追加 `--account 用户名`。如已解压 1.3.0 工具包，在新目录中直接执行下面这条命令即可。
+**已安装 1.2.1 网页版**时，保留旧安装目录。复制上方完整命令，仅把 `installer.py` 后面的 `install --mobile --theme nas-soft --app-icons` 换成 `app-icons enable`。这样会将 1.3.3 解压到新目录并启用服务，原有网页保持不变。也可追加 `--account 用户名`。如已解压 1.3.3 工具包，在新目录中直接执行下面这条命令即可。
 
 ```sh
 sudo python3 -I installer.py app-icons enable
 ```
 
-**已安装 1.1.2 至 1.2.0** 时，需要先用对应工具包卸载，再按新装步骤操作。「更新主程序」只更新当前浏览器中的网页程序。安装或升级 NAS 后台服务需要使用 SSH 工具包。
+**已安装 1.1.2 至 1.2.0 且需要 App 同步** 时，请先用对应工具包卸载，再按新装步骤操作。「更新主程序」只更新当前浏览器中的网页程序。安装或升级 NAS 后台服务需要使用 SSH 工具包。
 
 ## 选择主题
 
@@ -76,14 +90,14 @@ sudo python3 -I installer.py app-icons enable
 
 ## 卸载与回退
 
-**只关闭 App 同步**时，在 1.3.0 工具包目录中执行 `sudo python3 -I installer.py app-icons disable`。此操作还原图标并保留网页功能。使用 `sudo python3 -I installer.py app-icons status` 可查看状态。
+**只关闭 App 同步**时，在安装服务时使用的工具包目录中执行 `sudo python3 -I installer.py app-icons disable`。此操作还原图标并保留网页功能。使用 `sudo python3 -I installer.py app-icons status` 可查看状态。
 
-**从 1.2.1 加装的用户**请先在 1.3.0 目录执行上面的 `app-icons disable`，再到原 1.2.1 目录执行 `sudo python3 -I installer.py uninstall`。
+**从 1.2.1 加装的用户**请先在加装服务的目录执行上面的 `app-icons disable`，再到原 1.2.1 目录执行 `sudo python3 -I installer.py uninstall`。
 
-**全新安装 1.3.0 的用户**可执行下方命令完整卸载。若已启用服务，工具会先还原 App 图标，再恢复网页。保留个人配置和备份，App 图标备份位于 `/ugreen/.ugos-app-icons-81070/`。升级固件前建议先卸载。
+**全新安装 1.3.3 的用户**可执行下方命令完整卸载。若已启用服务，工具会先还原 App 图标，再恢复网页。保留个人配置和备份，App 图标备份位于 `/ugreen/.ugos-app-icons-81070/`。升级固件前建议先卸载。
 
 ```sh
-cd "$HOME/ugos-icons-1.3.0" && sudo python3 -I installer.py uninstall
+cd "$HOME/ugos-icons-1.3.3" && sudo python3 -I installer.py uninstall
 ```
 
 ## 开发与贡献

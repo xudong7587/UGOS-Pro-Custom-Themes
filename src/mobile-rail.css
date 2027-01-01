@@ -1,0 +1,22 @@
+:root[data-si-rail]{--si-rail:44px}
+:root[data-si-rail] [data-si-rail-host]{padding-inline-start:var(--si-rail)!important;box-sizing:border-box!important}
+:root[data-si-rail] body>nav.si-rail{
+  position:fixed;inset:var(--si-rail-top,0px) auto 0 0;box-sizing:border-box;
+  z-index:80;width:var(--si-rail);overflow:hidden auto;touch-action:pan-y pinch-zoom;
+  overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;
+  padding:4px 0;background:var(--si-rail-bg,var(--color-bg-2,#f5f7fb));
+  box-shadow:inset -1px 0 #7a87981f;
+}
+.si-rail::-webkit-scrollbar{display:none}
+:root[data-si-rail] body>nav.si-rail>button{
+  all:unset;box-sizing:border-box;flex:0 0 44px;width:44px;position:relative;display:flex;align-items:center;justify-content:center;
+  place-items:center;color:var(--si-rail-fg,var(--color-text-2,#52627a));cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:pan-y pinch-zoom;
+}
+.si-rail button::before{content:"";position:absolute;inset:3px 4px;border-radius:10px}
+:root[data-si-rail] body>nav.si-rail>button:is([aria-current],:focus-visible,:active){color:var(--si-rail-accent,#2765dc)}
+.si-rail button:is([aria-current],:active,:focus-visible)::before{background:currentColor;opacity:.12}
+.si-rail button[aria-current]::after{content:"";position:absolute;left:0;width:3px;top:14px;bottom:14px;background:currentColor;border-radius:0 3px 3px 0}
+.si-rail button:focus-visible::before{outline:2px solid currentColor;opacity:.55}
+:root[data-si-rail] body>nav.si-rail>button:disabled{opacity:.42;cursor:default}
+.si-rail button>.si-glyph{display:block;margin:auto;width:21px;height:21px;pointer-events:none}

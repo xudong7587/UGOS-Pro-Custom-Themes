@@ -1,0 +1,358 @@
+/* Added to the same-origin app document only in the narrow window.
+   Native headers have a centered title and a 40px drag target. */
+:root[data-si-admin] {
+  & .arco-tabs-nav-tab-list {display:flex;width:100%;flex-wrap:wrap;}
+  & [data-si-admin-header] {
+    z-index:4 !important;
+    box-sizing:border-box;
+    padding-inline:60px !important;
+  }
+  & [data-si-admin-header] :is(.name,.icon-title) {
+    max-width:100%;
+    min-width:0;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  & [data-si-admin-menu] {
+    border:0;
+    padding:0;
+    position:fixed;
+    top:0;
+    left:4px;
+    z-index:52;
+    width:52px;
+    font:500 14px system-ui;
+    height:40px;
+    border-radius:10px;
+    color:var(--color-text-1,CanvasText);
+    background:var(--color-fill-2,#80808010);
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-app-region:no-drag;
+  }
+  & [data-si-admin-menu][hidden] {display:none !important;}
+  & [data-si-admin-menu]:is(:active,[aria-expanded=true]) {
+    color:rgb(var(--primary-6,22,100,245));
+    background:var(--color-fill-3,#80808020);
+  }
+  & [data-si-admin-menu]:focus-visible {outline:2px solid currentColor;outline-offset:-4px;}
+  & [data-si-admin-side] {
+    box-sizing:border-box;
+    position:fixed !important;
+    inset:40px auto auto 0 !important;
+    z-index:51 !important;
+    width:100% !important;
+    min-width:0 !important;
+    height:calc(var(--si-view-h,100dvh) - 40px) !important;
+    max-height:calc(100% - 40px) !important;
+    padding:10px 0 max(12px,env(safe-area-inset-bottom)) !important;
+    overflow:hidden auto !important;
+    overscroll-behavior:contain;
+    border-radius:0;
+    background:var(--color-bg-2,Canvas) !important;
+    box-shadow:none;
+    transition:none !important;
+  }
+  & [data-si-admin-open] + :is(.arco-layout-content,.main-content,.layout-main,.container,.content,.right),
+  & [data-si-admin-side]:not([data-si-admin-open]) {visibility:hidden;pointer-events:none;}
+  & [data-si-admin-side] :is(.arco-menu-item,.item-list,.child-item) {min-height:44px;}
+  & [data-si-admin-side] :is(.arco-menu-selected,.item-list.active,.child-item.active) {
+    color:rgb(var(--primary-6,22,100,245)) !important;
+    background:var(--color-fill-3,#80808020) !important;
+  }
+  /* Keep sticky tabs and page footers below the menu. Modal roots are
+     portalled elsewhere by Arco, above this local stacking context. */
+  & [data-si-admin-side] + :is(.arco-layout-content,.main-content,.layout-main,.container,.content) {
+    min-width:0 !important;width:100% !important;isolation:isolate;
+  }
+  & :is(.task-operator,.storage-pools-space-header,.current-log-operate,.current-log-table-page,
+      .archive-records-table-page,.notification-notes-table-page,.networkConnect-header,
+      .page-footer-container,.page-footer-static,.filter-container) {
+    max-width:100%;flex-wrap:wrap;row-gap:8px;white-space:normal;min-width:0;
+  }
+  & :is(.task-operator,.storage-pools-space-header,.current-log-operate,.current-log-table-page,
+      .archive-records-table-page,.notification-notes-table-page,.networkConnect-header,
+      .page-footer-container,.page-footer-static,.filter-container) > * {min-width:0;max-width:100%;}
+}
+
+:root[data-si-admin=ctlmgr] {
+  /* The desktop host supplies this text asynchronously. */
+  & .app-container > .header > .icon-title > div:empty::after {content:"控制面板";}
+  & .home .home-search-input-bg .search-wrapper {width:min(320px,calc(100% - 24px));}
+  & .home .home-list-bg-wrapper {padding-inline:12px;}
+  & .home .home-list-bg .home-list-content-bg {
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr));
+  }
+  & .home .home-list-bg .home-list-content-bg .home-list-item-bg {
+    width:auto;margin:0;min-width:0;padding:12px 2px;text-align:center;overflow-wrap:anywhere;
+  }
+  & .home .home-list-bg .home-list-content-bg .home-list-item-bg .item-title {height:auto;}
+  & .search-result {max-width:calc(100vw - 28px);}
+  & .arco-layout-content:has(.header-tab) {display:flex;flex-direction:column;min-height:0;}
+  & .arco-layout-content .header-tab {padding-inline:12px;flex:none;}
+  & .arco-layout-content .layoutContent {height:auto !important;flex:1;min-height:0;}
+  & .arco-layout-content .layoutContent:not(.no-footer) {margin-bottom:80px;}
+  & .arco-layout-content .header-tab .arco-tabs-nav .arco-tabs-tab {margin:0 6px !important;}
+  & [data-si-admin-side] + .arco-layout-content {margin-inline:4px;}
+  & .arco-layout-content .layout-scroll-wrapper {overflow:auto;}
+  & .arco-layout-content .route-content {min-width:0;overflow-wrap:anywhere;}
+  & :is(.page-footer-container,.page-footer-static) {
+    box-sizing:border-box;padding:16px 12px max(16px,env(safe-area-inset-bottom));width:100% !important;
+    left:0 !important;
+  }
+  & :is(.page-footer-container,.page-footer-static) button {min-height:38px;min-width:52px;}
+  & .route-content .nas-input-root > input {min-height:36px;width:100%;min-width:0;box-sizing:border-box;}
+  & .route-content :is(.arco-form-item-wrapper-col,.arco-form-item-content,.arco-form-item-content-flex,
+       .nas-input-root,.arco-select,.arco-input-wrapper,.arco-textarea-wrapper,.arco-input-number) {
+    max-width:100% !important;min-width:0;
+  }
+  & .route-content :is(.networkConnect,.system-update,.about-convention,.convention,
+      .smb-item-bg,.terminal-bg .tips,.connect-item .item-header,.connect-item .item-content) {
+    padding-inline:12px;
+  }
+  /* 81070 ships both page-footer and footer-page. The second reserves
+     220px for the desktop sidebar even after the drawer is closed. */
+  & .arco-layout-content .footer-page {inset-inline:4px;width:auto;}
+  & .arco-layout-content .footer-page-container {
+    margin-right:0;padding:18px 12px 22px;flex-wrap:wrap;
+    justify-content:safe flex-end;gap:8px;
+  }
+  & .footer-page-container > button {min-height:40px;flex-shrink:0;}
+  & .terminal-bg {padding-inline:12px;box-sizing:border-box;}
+  & .terminal-bg .ssh-item-wrap {padding-left:0;}
+  & .terminal-bg .ssh-item {flex-wrap:wrap;row-gap:4px;}
+  & .terminal-bg .ssh-item-wrap :is(.ssh-port,.ssh-duration-cell,.ssh-content-cell) {
+    flex:1 1 150px;min-width:0;max-width:100%;
+  }
+  & .terminal-bg .tips {margin-inline:0;}
+  & .user-management-main {padding-inline:12px;}
+  & .user-management-header .filters {max-width:100%;flex:1 1 148px;}
+  & .user-management-header .filters .nas-input-root {flex:1;min-width:0;}
+  /* Keep the native row height and sort targets. The read-only description
+     fits on the second line of the name cell on the 81070 five-column list. */
+  @media (max-width:640px) {
+    & .user-main .user-list .virtual-table:has(.virtual-table-th:nth-child(5):last-child) {
+      --user-list-cell-padding:4px;
+      --si-account-end:58px 56px 42px;
+      min-width:278px;
+      & .header-wrap .virtual-table-tr {
+        grid-template-columns:minmax(0,1fr) 50px var(--si-account-end);
+      }
+      & .table-body .list-wrap {
+        grid-template-columns:minmax(0,1fr) var(--si-account-end);
+        grid-template-rows:38px 24px;
+      }
+      & .virtual-table-td {grid-row:1 / -1;}
+      & .virtual-table-td:first-child {grid-column:1;grid-row:1;}
+      & .virtual-table-td:nth-child(2) {grid-column:1;grid-row:2;}
+      & .virtual-table-td:nth-child(-n+2) .virtual-content {
+        height:100% !important;line-height:normal !important;
+      }
+      & .username-box .head-pic {width:24px;height:24px;margin-right:6px;}
+      & .username-box .username-info .nickname-box .mine-tag {padding:2px 4px;}
+      & .desc-over-line-wrapper {padding-left:30px;}
+      & .desc-over-line {font-size:12px;line-height:17px;color:var(--color-text-3);}
+    }
+  }
+  & .networkConnect-content {overflow:auto;}
+  & .connect-item .item-header {height:auto;min-height:56px;flex-wrap:wrap;}
+}
+@media (max-width:540px) {
+  :root[data-si-admin=ctlmgr] .route-content {
+    & .arco-form-item-layout-horizontal:not(.form-item-inline) {
+      flex-direction:column;align-items:stretch;height:auto;gap:4px;
+    }
+    & .arco-form-item-layout-horizontal:not(.form-item-inline) > :is(.arco-form-item-label-col,.arco-form-item-wrapper-col) {
+      width:100% !important;max-width:100% !important;flex:auto !important;
+      min-width:0;text-align:start;padding:0;margin-inline:0;height:auto;
+    }
+    & .arco-form-item-layout-horizontal > .arco-form-item-label-col {
+      justify-content:flex-start !important;
+    }
+    & .arco-form-item-layout-horizontal .arco-form-item-label {
+      text-align:start;white-space:normal;overflow-wrap:anywhere;padding:0;
+    }
+    & .arco-form-item-layout-horizontal .arco-form-item-content {margin-left:0;flex-wrap:wrap;}
+    & :is(.base-info,.base-info .info-row,.system-update,.convention-top-bg) {
+      flex-wrap:wrap;gap:8px;
+    }
+  }
+}
+
+:root[data-si-admin=storagemgr] {
+  & [data-si-admin-header] > .name:empty::after {content:"存储管理器";}
+  & .layout-main :is(.overview-content,.hard-disk-list,.storage-pools-home__scroll) {
+    overflow:auto;padding-inline:10px;
+  }
+  & .overview-content :is(.status-box-content,.hard-disk-status-info,.storage-space-status-info,
+      .performance-chart-container,.timing-task-plan) {padding-inline:12px;}
+  & .hard-disk-status-info .hard-disk-list {grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));}
+  & .storage-space-status-info .storage-pool-list {grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));}
+  & .storage-pools-space-header {gap:10px;}
+  & .storage-pool-card__header {padding-inline:10px;grid-template-columns:minmax(0,1fr) 28px 34px;}
+  & .storage-pool-card__toggle {column-gap:6px;margin-left:0;padding-left:0;}
+  & .storage-pool-card__summary {gap:8px;min-width:0;}
+  & .storage-pool-card__info {min-width:0;}
+  & :is(.storage-pool-card__meta-row,.storage-volume-row__meta-row,.storage-pool-card__name-row) {
+    flex-wrap:wrap;white-space:normal;
+  }
+  & .storage-volume-row {padding-inline:12px;column-gap:8px;}
+  & .hard-disk-list li.disk-item {padding:12px;flex-wrap:wrap;gap:8px;}
+  @media (max-width:540px) {
+    & .storage-volume-row__main {grid-template-columns:36px minmax(0,1fr);gap:8px;}
+    & .storage-volume-row__capacity {grid-column:1 / -1;}
+    & .storage-pool-card__icon {width:36px;height:36px;flex-basis:36px;}
+  }
+}
+
+:root[data-si-admin=logmgr] {
+  & [data-si-admin-header] > .name:empty::after {content:"日志中心";}
+  & .main-area :is(.current-log-operate,.current-log-table-page,.archive-records-table-page,
+       .notification-notes-table-page,.policy-configuration,.policy-notification) {padding-inline:12px;}
+  & .current-log-operate {height:auto !important;flex:none;}
+  & .current-log-operate > * {flex:1 0 100%;max-width:100%;}
+  & .current-log-operate .current-log-operate-bg {min-width:0;gap:6px;}
+  & .current-log-operate .filter-input {width:100% !important;max-width:100%;}
+  & .current-log-operate > div:not(.current-log-operate-bg) > div {
+    margin:0 !important;gap:6px;flex-wrap:wrap;justify-content:flex-start !important;
+  }
+  & .current-log-operate > div:not(.current-log-operate-bg) > div > * {margin:0 !important;}
+  & .current-log-operate .arco-btn {padding-inline:9px;min-width:0;}
+  & .current-log-operate .current-log-dressing {flex:none;}
+  & .current-log-operate .current-log-operate-input {width:min(200px,48vw);}
+  & .log-scroll-table {min-height:0;}
+  & .main-area :is(.policy-configuration,.policy-notification) {min-height:0;overflow:auto;}
+  & .main-area :is(.policy-configuration,.policy-notification) :is(.select,.arco-select,.nas-input-root) {max-width:100%;}
+  & .main-area :is(.policy-configuration,.policy-notification) :is(.form-item,.policy-notification-select) {
+    flex-wrap:wrap;row-gap:6px;
+  }
+  & .log-arco-dropdown {left:10px !important;max-width:calc(100vw - 20px);}
+}
+
+:root[data-si-admin=taskmgr] {
+  & [data-si-admin-header] > .name:empty::after {content:"任务管理器";}
+  & [data-si-admin-side] ~ .container .view-container {margin-left:0;width:100%;}
+  & .view-container > .header {height:auto !important;flex:none;}
+  & .head-tabs {padding-inline:8px !important;min-width:0;max-width:100%;}
+  & .head-tabs .arco-tabs {width:100%;height:auto !important;}
+  & .head-tabs .arco-tabs-tab {margin:0 6px !important;}
+  & .head-tabs .ivu-tabs-nav {min-width:0;max-width:100%;flex-wrap:wrap;}
+  & .task-operator {height:auto !important;}
+  & .view-container .body > * {min-width:0;}
+  & .view-container .body :is(.overview,.monitor-page,.monitor-task,.monitor-process,
+      .monitor-hard-disk,.monitor-memory,.monitor-network,.monitor-cpu,.monitor-storage,.monitor-gpu) {
+    min-width:0;padding-inline:12px;max-width:100%;
+  }
+  & .overview .overview-state {flex-wrap:wrap;gap:12px;}
+  & .overview .overview-state .state {flex:1 0 min(280px,100%);min-width:0;}
+  & .overview .overview-state .state :is(.details,.details-bg) {padding-inline:10px;}
+  & .monitor-page .monitor-header {flex-wrap:wrap;gap:8px;}
+  & .monitor-page .monitor-data-colums {padding-left:0;flex-wrap:wrap;}
+  & .monitor-page .monitor-data-colums .monitor-data {min-width:min(120px,100%);padding:0 6px;}
+}
+
+:root[data-si-admin=appmgr] {
+  & .application-center {min-width:0;width:100%;}
+  & .page-content > [data-si-admin-header] {padding-right:4px !important;}
+  /* The detail page supplies its own back button, name and actions. */
+  & .page-content > [data-si-admin-header]:empty {
+    justify-content:center;padding-right:60px !important;
+  }
+  & .page-content > [data-si-admin-header]:empty::after {
+    content:"应用中心";font-size:14px;font-weight:600;color:var(--color-text-1,CanvasText);
+  }
+  & .page-content > .header .detail-header {min-width:0;padding-inline:0;}
+  & .page-content > .header .detail-header .application {min-width:0;margin-right:4px;}
+  & [data-si-admin-side] .left-menu main {padding-top:0;}
+  & [data-si-admin-side] .left-menu .input-box {margin-top:0;}
+  & .application-content-wrap {padding-inline:12px;}
+  & .application-content-wrap .filter-container {gap:12px;}
+  & .application-content-wrap .recommend-apps {flex-wrap:wrap;height:auto;overflow:visible;}
+  & .application-content-wrap .recommend-content-box {height:auto;flex-direction:column;}
+  & .recommend-apps .app-box {min-width:80px;}
+  & .recommend-content-box .recommend-info {max-width:100%;}
+  & .page-content #app-list-row {margin-inline:0 !important;}
+  & .page-content #app-list-row > .col2 {
+    flex:0 0 100% !important;max-width:100% !important;width:100% !important;padding-inline:0 !important;
+  }
+  & .page-content .application .app-info {min-width:0;margin-inline:8px;}
+  & .page-content .application .btn-box {flex-shrink:0;}
+  & .page-content .application .btn-box .base-btn {min-height:32px;display:inline-flex;align-items:center;justify-content:center;}
+  & .page-content .app-detail-page .detail-appInfo .application-inner {padding-inline:4px;}
+  & .page-content .app-detail-page :is(.update-date,.version-info,.left-info.isDetail) {flex-wrap:wrap;gap:8px;}
+}
+
+:root[data-si-admin=helpmgr] {
+  & .app-container .right {min-width:0;isolation:isolate;padding-inline:4px;}
+  & .app-container .right .inner {overflow:auto;}
+  & .home-content {width:calc(100% - 24px);padding-top:20px;}
+  & .home-content .entry-list {grid-template-columns:repeat(auto-fit,minmax(120px,1fr));}
+  & .contact-view-container {padding:12px;gap:12px;}
+  @media (max-width:540px) {
+    & .home-content .knowledge-banner-content {inset-inline:14px;}
+    & .home-content .knowledge-banner-desc {min-width:0;}
+    & .home-content .knowledge-banner-art, & .contact-view-container .support-line {display:none;}
+    & .contact-view-container .support-content {flex-direction:column;gap:18px;}
+    & .contact-view-container .section-grid {grid-template-columns:1fr;}
+    & .tools-view-container .ctr-item .firmware-log-row {flex-wrap:wrap;gap:8px;}
+  }
+}
+
+/* The text directory and native search remain available above the shortcut rail. */
+:root[data-si-admin][data-si-rail] {
+  & [data-si-admin-menu] {left:0;width:var(--si-rail);font-size:13px;border-radius:0}
+  & [data-si-admin-header] {padding-inline:12px!important}
+  & [data-si-admin-side] {left:var(--si-rail)!important;width:calc(100% - var(--si-rail))!important}
+  & [data-si-admin-side] .search-result {max-width:calc(100vw - var(--si-rail) - 28px)}
+  & .user-management-main {padding-inline:6px}
+  & .user-main .user-list .virtual-table:has(.virtual-table-th:nth-child(5):last-child) {
+    min-width:0; --si-account-end:52px 42px 36px;
+    & .header-wrap .virtual-table-tr {grid-template-columns:minmax(0,1fr) 35px var(--si-account-end)}
+    & .username-box .head-pic {width:20px;height:20px;margin-right:4px}
+    & .desc-over-line-wrapper {padding-left:24px}
+  }
+  & .home-content .entry-list {grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr))}
+}
+:root[data-si-admin=ctlmgr][data-si-rail] {
+  & .app-container {width:100%!important;max-width:100%!important}
+  & .footer-page {left:calc(var(--si-rail) + 4px)!important;width:calc(100% - var(--si-rail) - 8px)!important}
+}
+/* Application Center establishes its own fixed containing block. */
+:root[data-si-admin=appmgr][data-si-rail] [data-si-admin-side] {left:0!important;width:100%!important}
+/* Fit the 6 protocol and 7 resource tabs in the space beside the rail. */
+:root[data-si-admin][data-si-rail] {
+  & .arco-tabs-nav-tab-list > .arco-tabs-tab[data-si-tab] {margin-inline:0!important}
+  & .header-tab .arco-tabs-nav-tab-list:has(>[data-si-tab]:nth-child(6))>[data-si-tab] {
+    flex-basis:min(44px,calc((100% - 10px) / 6))!important
+  }
+  & .head-tabs .arco-tabs-nav-tab-list:has(>[data-si-tab]:nth-child(7))>[data-si-tab] {
+    flex-basis:min(44px,calc((100% - 12px) / 7))!important
+  }
+}
+:root[data-si-admin=taskmgr] .monitor-page[data-si-pair] {
+  width:100%!important;box-sizing:border-box;
+  & .task-operator {gap:4px;align-items:center;flex-wrap:wrap}
+  & .task-operator button {margin:0!important;padding-inline:6px}
+  & .si-columns {
+    width:94px;flex:1 0 80px;font:13px system-ui;height:34px;color:var(--color-text-1);
+    border:0;border-radius:8px;background:var(--color-fill-2);padding-inline:5px
+  }
+  & .virtual-table #task-virtual-list {overflow:hidden auto!important;touch-action:pan-y pinch-zoom}
+  & .virtual-table :is(.table-row,.virtual-table-tr) {
+    display:grid!important;width:100%!important;min-width:0!important;
+    grid-template-columns:minmax(0,1fr) 27% 27%;
+  }
+  & .virtual-table :is(.table-row-td,.virtual-table-th){
+    width:auto!important;min-width:0!important;padding-inline:4px!important;
+  }
+  & .table-header-name {padding-inline:0!important;font-size:12px}
+  & .virtual-table .arco-column-handle {display:none}
+  & .table-row-td {font-size:12px}
+  & .table-row-td .app-name-wrap {width:100%;min-width:0}
+  & .table-row-td .app-name-tooltip {min-width:0;overflow:hidden}
+  &[data-si-pair="2"] :is(.table-row-td,.virtual-table-th):not(:first-child,:nth-child(2),:nth-child(3)),
+  &[data-si-pair="4"] :is(.table-row-td,.virtual-table-th):not(:first-child,:nth-child(4),:nth-child(5)),
+  &[data-si-pair="6"] :is(.table-row-td,.virtual-table-th):not(:first-child,:nth-child(6),:nth-child(7)),
+  &[data-si-pair="8"] :is(.table-row-td,.virtual-table-th):not(:first-child,:nth-child(8),:nth-child(9)) {display:none!important}
+}

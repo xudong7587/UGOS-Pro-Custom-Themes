@@ -25,6 +25,8 @@ run(async browser=>{
   await toggle.waitFor();
   for(const [width,height] of [[320,568],[390,844],[568,320]]){
     await pg.setViewportSize({width,height});
+    // The visual viewport resize event can arrive after setViewportSize resolves.
+    await pg.waitForFunction(h=>document.documentElement.style.getPropertyValue('--si-view-h')===h+'px',height);
     for(let i=0;i<2;i++){
       const [left,right,t,close,frame]=await Promise.all(['.nav-center','.nav-operate','.si-tools-toggle','.header button','iframe'].map(s=>pg.locator(s).boundingBox()));
       for(const b of [right,t]){

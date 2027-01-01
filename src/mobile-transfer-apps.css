@@ -1,0 +1,234 @@
+/* Native controllers retain navigation, filters and list virtualization. */
+[data-si-transfer-app] body,[data-si-transfer-app] #app{
+  box-sizing:border-box;min-width:0!important;max-width:100%;overflow-x:hidden
+}
+[data-si-transfer-app] #app > :is(header.host-shell-header,header.netdisk-app-header),
+[data-si-transfer-app=syncbackup] #app > header,
+[data-si-transfer-app=versionmgr] .version-manage-app > header{display:none!important}
+[data-si-transfer-app] [data-si-x-shell]{
+  position:relative;display:block!important;width:100%!important;box-sizing:border-box;
+  height:100%!important;margin:0!important;padding:48px 0 0!important;overflow:hidden
+}
+[data-si-transfer-app] [data-si-x-shell] > :is([data-si-x-side],[data-si-x-content]){
+  box-sizing:border-box;position:absolute!important;inset:48px 0 0!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  height:calc(100% - 48px)!important;max-height:none!important;min-height:0;
+  overflow:hidden auto!important;touch-action:pan-y pinch-zoom;overscroll-behavior:contain;
+  background:var(--color-bg-2,#fff);transition:none!important
+}
+[data-si-transfer-app] [data-si-x-shell]:not([data-si-x-open]) > [data-si-x-side],
+[data-si-transfer-app] [data-si-x-open] > [data-si-x-content]{
+  visibility:hidden;pointer-events:none;opacity:0
+}
+[data-si-transfer-app] [data-si-x-shell] > .si-transfer-head{
+  position:absolute;top:0;left:0;width:100%;height:48px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  box-sizing:border-box;padding:0 8px 0 16px;background:var(--color-bg-2,#fff);
+  border-bottom:1px solid #80808022;color:var(--color-text-1,#222);font-size:15px;font-weight:600
+}
+[data-si-transfer-app] .si-transfer-head span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+[data-si-transfer-app] .si-transfer-head button{
+  flex:none;width:56px;height:36px;border:0;border-radius:8px;cursor:pointer;
+  background:var(--color-fill-2,#80808012);color:rgb(var(--primary-6,34,104,230));
+  font-size:14px;font-weight:500;touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+[data-si-transfer-app] [data-si-x-side] :is(.arco-menu-inner,.virtual-tree,.ivu-menu){
+  width:100%!important;max-width:100%!important;overflow:hidden auto!important;touch-action:pan-y pinch-zoom
+}
+[data-si-transfer-app] :is(.arco-tabs-nav-tab,.arco-tabs-nav-tab-list){
+  touch-action:pan-y pinch-zoom!important;overflow-x:hidden!important;max-width:100%;
+  width:100%;transform:none!important;min-width:0
+}
+[data-si-transfer-app] .arco-tabs-nav-tab-list{flex-wrap:wrap;justify-content:flex-start;gap:0}
+[data-si-transfer-app] .arco-tabs-nav-tab-list>.arco-tabs-tab{
+  min-width:0;padding-inline:6px!important;margin-inline:3px!important;
+  flex:0 1 auto;white-space:normal;overflow-wrap:anywhere
+}
+[data-si-transfer-app] .arco-tabs-nav-button{display:none!important}
+[data-si-transfer-app] :is(.arco-empty-description,.ivu-empty-placeholder){
+  max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center
+}
+/* Download and Snapshot have top-level tabs rather than separate sidebars. */
+[data-si-transfer-app=downloadmgr] #app .app-main{height:100%;overflow:hidden auto}
+[data-si-transfer-app=downloadmgr] .download .wrapper{padding:0 8px;overflow:hidden auto}
+[data-si-transfer-app=downloadmgr] .download .download-header{
+  flex-direction:column;align-items:stretch;gap:2px;padding:2px 0
+}
+[data-si-transfer-app=downloadmgr] .download .download-header__tabs{width:100%;min-width:0;flex:auto}
+[data-si-transfer-app=downloadmgr] .download .header-right{margin:0 6px;justify-content:flex-end}
+[data-si-transfer-app=downloadmgr] .download .download-action{
+  flex-direction:column;align-items:stretch;gap:6px;padding:5px 0
+}
+[data-si-transfer-app=downloadmgr] .download .download-action .action-left{
+  display:flex;flex-wrap:wrap;gap:5px
+}
+[data-si-transfer-app=downloadmgr] .download .action-left :is(.arco-btn,.download-dropdown){
+  flex:1 0 auto;margin:0!important;padding-inline:5px!important;min-width:0!important
+}
+[data-si-transfer-app=downloadmgr] .download .action-left .download-dropdown .arco-btn{width:100%}
+[data-si-transfer-app=downloadmgr] .download .download-action .action-right{
+  margin:0;flex:none;justify-content:flex-start
+}
+[data-si-transfer-app=downloadmgr] .download .action-right .search{width:100%;max-width:100%}
+[data-si-transfer-app=downloadmgr] .download .search-advance{max-width:100%;max-height:62dvh;overflow:hidden auto}
+[data-si-transfer-app=snapshot] .home{position:relative}
+[data-si-transfer-app=snapshot] .home>.header{
+  position:absolute;inset:0 0 auto auto;width:46px;height:42px;z-index:5
+}
+[data-si-transfer-app=snapshot] .home>.header .app-name{display:none}
+[data-si-transfer-app=snapshot] .home .content-wrap .content{padding:0 8px;overflow:hidden auto}
+[data-si-transfer-app=snapshot] .home .content-wrap .content .home-tabs{margin-right:44px}
+[data-si-transfer-app=snapshot] .home .content .folder-list{margin:0;padding:0;overflow:hidden auto}
+/* Sync and backup. */
+[data-si-transfer-app=syncbackup] #app .page-content .menu-box{padding:8px}
+[data-si-transfer-app=syncbackup] #app .menu-box .download-client-card-wrap{
+  position:relative;bottom:auto;margin:12px 0;width:100%;max-width:100%
+}
+[data-si-transfer-app=syncbackup] #app .content-box :is(.router-view,.home-view-wrap,.sync-status-wrap,.home-connect-wrap){
+  box-sizing:border-box;min-width:0!important;max-width:100%!important;overflow-x:hidden
+}
+[data-si-transfer-app=syncbackup] #app .content-box :is(.sync-status-wrap,.home-connect-wrap){padding-inline:12px}
+/* Netdisk tools. */
+[data-si-transfer-app=netdisk] #app .layout{height:100%}
+[data-si-transfer-app=netdisk] #app.netdisk-app-container{padding:0}
+[data-si-transfer-app=netdisk] .layout .sider .sider-menu{height:auto;min-height:100%}
+[data-si-transfer-app=netdisk] .layout .content :is(.wrap,.wrap-container,.no-disk){
+  box-sizing:border-box;width:100%!important;min-width:0!important;max-width:100%;overflow:hidden auto
+}
+[data-si-transfer-app=netdisk] .layout .content .no-disk{
+  padding:12px;text-align:center;min-height:fit-content
+}
+[data-si-transfer-app=netdisk] .no-disk :is(.create-connect,.tips,img){white-space:normal;max-width:100%;overflow-wrap:anywhere}
+/* File version history. */
+[data-si-transfer-app=versionmgr] #app.version-manage-app{padding:0}
+[data-si-transfer-app=versionmgr] .version-manage-page :is(.splitter,.collapsed-tree-rail){display:none!important}
+[data-si-transfer-app=versionmgr] .left-menu-area .left-menu-tree.is-collapsed-hidden{
+  position:relative;inset:auto;visibility:inherit;pointer-events:inherit;width:100%;height:auto
+}
+[data-si-transfer-app=versionmgr] .version-manage-page .head-area{
+  height:auto;flex:none;padding:4px 6px;width:100%;box-sizing:border-box
+}
+[data-si-transfer-app=versionmgr] .head-area :is(.container,.head-router){
+  height:auto;display:flex;flex-wrap:wrap;min-width:0;gap:4px
+}
+[data-si-transfer-app=versionmgr] .head-area .head-router .head-router-input{min-width:0;flex:1}
+[data-si-transfer-app=versionmgr] .head-area .head-router .head-router-search{width:100%;flex:1 0 100%;margin:0}
+[data-si-transfer-app=versionmgr] .head-area .between{margin-top:4px}
+[data-si-transfer-app=versionmgr] .head-area .between>div{display:flex;flex-wrap:wrap;gap:4px;max-width:100%}
+[data-si-transfer-app=versionmgr] .head-area .between .arco-picker{margin:0;width:130px!important}
+[data-si-transfer-app=versionmgr] .version-manage-page .resources-list{padding-inline:6px}
+[data-si-transfer-app=versionmgr] .resources-list .content .virtual-list.list-mode{overflow-x:hidden!important;touch-action:pan-y pinch-zoom}
+[data-si-transfer-app=versionmgr] .resources-list .u-table-th{
+  position:absolute;inset:0 auto auto 0;padding:0 8px;white-space:nowrap
+}
+[data-si-transfer-app=versionmgr] .resources-list .u-table-th:first-child{min-width:240px}
+[data-si-transfer-app=versionmgr] .resources-list .u-table-th:nth-child(2){left:calc(100% - 100px);min-width:110px}
+[data-si-transfer-app=versionmgr] .resources-list .u-table-th:nth-child(n+3){visibility:hidden;pointer-events:none}
+[data-si-transfer-app=versionmgr] .resources-list .ug-table-header .u-table-tr{display:flex;height:40px}
+[data-si-transfer-app=versionmgr] .resources-list .u-table-td{padding:0 8px;min-width:0!important;width:auto!important;flex:1!important}
+[data-si-transfer-app=versionmgr] .resources-list .u-table-td:nth-of-type(2){flex:0 0 82px!important}
+[data-si-transfer-app=versionmgr] .resources-list .u-table-td:nth-of-type(n+3),
+[data-si-transfer-app=versionmgr] .resources-list :is(.u-table-th-resizer,.empty-box){display:none}
+[data-si-transfer-app=versionmgr] .resources-list :is(.file-item.list,.list-wrap,.u-table-tr){
+  min-width:0!important;max-width:100%;width:100%!important
+}
+[data-si-transfer-app=versionmgr] .version-manage-page .main-footer{padding-inline:6px;flex-wrap:wrap;overflow:hidden auto}
+[data-si-transfer-app=versionmgr] .guide-wrap .content{
+  box-sizing:border-box;width:calc(100% - 24px)!important;height:auto;max-height:calc(100dvh - 24px);
+  padding:26px 18px!important;overflow:hidden auto
+}
+[data-si-transfer-app=versionmgr] .guide-wrap .content :is(.header-title,.left-wrap,.text-wrap,.text-item){
+  width:100%;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere
+}
+[data-si-transfer-app=versionmgr] .guide-wrap .content .bg-img-wrap{display:none}
+[data-si-transfer-app=versionmgr] .guide-wrap .content .header-title{font-size:18px;padding-right:26px}
+[data-si-transfer-app=versionmgr] .version-manage-main>.version-manage-page{
+  display:flex;flex-direction:column;min-height:min(360px,100%);overflow:hidden auto
+}
+[data-si-transfer-app=versionmgr] .version-manage-main{overflow:hidden auto}
+[data-si-transfer-app=versionmgr] .version-manage-main .main-area{height:auto;min-height:170px;flex:1 0 170px}
+[data-si-transfer-app=versionmgr] .version-manage-main .main-footer{flex:none}
+[data-si-transfer-app=versionmgr] .head-area .head-router-search .main-page-search-input{max-width:100%;width:100%}
+[data-si-transfer-app=snapshot] .home>.header .tools{overflow:visible;padding:0!important;justify-content:center}
+[data-si-transfer-app=snapshot] .home>.header .tools .operate{position:static!important;margin:0!important;padding:0!important;transform:none!important}
+[data-si-transfer-app=snapshot] .home>.header .tools .operate .btn{margin:0;width:40px;height:40px}
+[data-si-transfer-app=netdisk] .layout .wrapper>[data-si-x-side]{background:var(--color-bg-2,#fff)!important}
+[data-si-transfer-app=syncbackup] .page-content .menu-box>.ivu-menu{background:none!important}
+[data-si-transfer-app=syncbackup] .page-content .menu-box>.ivu-menu .ivu-menu-item-active{background:#3984ef16!important;color:#1168de}
+
+/* Recycled rows keep their native heights. */
+[data-si-transfer-app=downloadmgr] .download :is(.download-virtual-table__row,.download-virtual-table__header-row){
+  min-width:0!important;width:100%!important;max-width:100%;
+  grid-template-columns:minmax(0,1fr) 82px 48px!important
+}
+[data-si-transfer-app=downloadmgr] .download :is(.download-virtual-table__cell,.download-virtual-table__header-cell):nth-child(n+3){display:none}
+[data-si-transfer-app=downloadmgr] .download :is(.download-virtual-table__cell,.download-virtual-table__header-cell){padding-inline:4px}
+[data-si-transfer-app=downloadmgr] .download :is(.download-virtual-table,.virtual-list,.download-virtual-table__body){
+  min-width:0;max-width:100%;overflow-x:hidden!important;touch-action:pan-y pinch-zoom
+}
+[data-si-transfer-app=downloadmgr] .download .download-progress-cell{min-width:0;max-width:100%}
+[data-si-transfer-app=downloadmgr] .download .download-virtual-table__row .si-x-info{align-self:center}
+[data-si-transfer-app=downloadmgr] .download .table-wrapper{min-height:165px}
+[data-si-transfer-app] :is(.si-x-info,.si-x-modal button){
+  flex:0 0 48px;height:36px;margin:0;cursor:pointer;font-size:14px;color:rgb(var(--primary-6,34,104,230));
+  border-radius:8px;background:none;padding:0 6px;border:0;touch-action:manipulation
+}
+[data-si-transfer-app] .si-x-modal{
+  margin:auto;width:min(90vw,400px);box-sizing:border-box;position:fixed;inset:0;
+  overflow:hidden auto;max-height:calc(100dvh - 24px);border-radius:14px;padding:0 16px 12px;
+  background:var(--color-bg-2,#fff);color:var(--color-text-1,#222);border:none
+}
+[data-si-transfer-app] .si-x-modal::backdrop{background:#08132952}
+[data-si-transfer-app] .si-x-modal strong{display:block;position:sticky;top:0;line-height:52px;font-size:16px;font-weight:600;background:inherit}
+[data-si-transfer-app] .si-x-modal button{position:sticky;display:block;top:6px;margin:-44px 0 8px auto}
+[data-si-transfer-app] .si-x-modal dl{margin:0}
+[data-si-transfer-app] .si-x-modal dt{font-size:12px;color:var(--color-text-3,#555)}
+[data-si-transfer-app] .si-x-modal dd{font-size:14px;line-height:1.45;margin:4px 0 14px;overflow-wrap:anywhere}
+[data-si-transfer-app] :is(.folder-list .arco-table,.table_content .ivu-table) :is(table,tbody){
+  width:100%!important;max-width:100%;min-width:0!important;display:block
+}
+[data-si-transfer-app] :is(.folder-list .arco-table,.table_content .ivu-table) colgroup,
+[data-si-transfer-app] .folder-list .arco-table-header{display:none}
+[data-si-transfer-app] :is(.folder-list .arco-table,.table_content .ivu-table) tbody tr{
+  display:grid;height:auto!important;min-height:0!important;max-height:none!important;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;padding:12px 6px;border-bottom:1px solid #80808022
+}
+[data-si-transfer-app] :is(.folder-list .arco-table,.table_content .ivu-table) tbody td{
+  display:block;width:auto!important;min-width:0;height:auto!important;border:none;white-space:normal;padding:0
+}
+[data-si-transfer-app] :is(.folder-list .arco-table,.table_content .ivu-table) tbody td:is(:first-child,:last-child){grid-column:1/-1}
+[data-si-transfer-app] :is(.folder-list .arco-table,.table_content .ivu-table) tbody td:first-child{font-weight:600}
+[data-si-transfer-app] :is(.folder-list .arco-table,.table_content .ivu-table) tbody td[data-si-x-label]:not(:first-child,:last-child)::before{
+  content:attr(data-si-x-label);font-size:12px;color:var(--color-text-3,#555);display:block
+}
+[data-si-transfer-app] :is(.folder-list .arco-table,.table_content .ivu-table) tbody :is(.arco-table-cell,.ivu-table-cell,.arco-auto-tooltip-content,.arco-table-td-content){
+  width:100%;max-width:100%;height:auto;min-width:0;overflow-wrap:anywhere;white-space:normal;padding:0
+}
+[data-si-transfer-app] :is(.folder-list .arco-table-body,.table_content .ivu-table-body){
+  overflow:hidden auto!important;touch-action:pan-y pinch-zoom;overscroll-behavior:contain
+}
+[data-si-transfer-app=syncbackup] .table_content :is(.ivu-table-header,.ivu-table-tip){
+  width:100%!important;max-width:100%;overflow-x:hidden!important
+}
+[data-si-transfer-app=syncbackup] .table_content .ivu-table-header :is(thead,tr){display:flex;flex-wrap:wrap;width:100%}
+[data-si-transfer-app=syncbackup] .table_content .ivu-table-header th{width:auto;flex:1 0 auto}
+[data-si-transfer-app=syncbackup] .table_content .ivu-table-header .ivu-table-cell{padding-inline:4px}
+
+[data-si-transfer-app=snapshot] .folder-list .arco-table .operate-cell .operate-btn{
+  display:inline-flex;align-items:center;justify-content:center;margin:0 12px 0 0;width:36px;height:36px
+}
+[data-si-transfer-app=snapshot] .folder-list .arco-table .arco-table-body{
+  height:100%!important;max-height:100%!important
+}
+[data-si-transfer-app=snapshot] .folder-list .arco-table :is(.arco-table-content,.arco-table-container){
+  overflow:hidden!important;touch-action:pan-y pinch-zoom
+}
+[data-si-transfer-app=netdisk] .layout .content .wrap{min-height:270px}
+/* Once the two snapshot tabs occupy the rail, keep their refresh button
+   away from the dismissible filesystem hint in the first row. */
+:root[data-si-transfer-app=snapshot][data-si-rail] {
+  & body>nav.si-rail {bottom:44px}
+  & .home>.header {position:fixed;inset:auto auto 0 0;width:var(--si-rail);height:44px;background:var(--si-rail-bg,var(--color-fill-1,#f3f5f8))}
+  & .home>.header :is(.tools,.operate,.btn) {display:grid;place-items:center;position:static;margin:0;padding:0;box-sizing:border-box;width:44px!important;min-width:44px;max-width:44px;height:44px!important}
+}
+:root[data-si-transfer-app=versionmgr][data-si-rail] .head-area .between .version-time-picker {width:96px!important}

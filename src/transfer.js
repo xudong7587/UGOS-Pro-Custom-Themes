@@ -17,16 +17,17 @@ export function bindTransfers(state, save) {
     swallowUntil=0;
     if (e.button!==0 || !e.isPrimary || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const {grid,host,container,apps,settings}=state();
-    if (!settings?.enabled || !grid?.isConnected || grid.closest('.system-desktop.top') ||
+    if (!settings || (!settings.enabled && e.pointerType!=='touch') || !grid?.isConnected || grid.closest('.system-desktop.top') ||
         grid.parentElement.matches('.freeze,.is-dragging') || !grid.getClientRects().length) return;
     const btn=host && e.composedPath().find(n=>n.matches?.('button[data-id]') && n.getRootNode()===host.shadowRoot);
-    const region=e.target.closest?.('.click-region');
+    const region=e.target.closest?.('.click-region') || (e.pointerType==='touch' &&
+      e.target.closest?.('.app-name')?.parentElement?.querySelector('.click-region'));
     if (!btn && (!region || !grid.contains(region))) return;
     const app=btn?apps.get(btn.dataset.id):[...apps.values()].find(a=>a.click===region);
     if (!app || (!btn && app.node.hasAttribute('data-si-pinned'))) return;
     const abort=new AbortController();
     const d=drag={grid,host,container,btn,app,abort,source:btn||region,pointer:e.pointerId,
-      touch:e.pointerType==='touch',x:e.clientX,y:e.clientY,pins:settings.pins};
+      touch:e.pointerType==='touch',since:performance.now(),x:e.clientX,y:e.clientY,pins:settings.pins};
     const options={capture:true,signal:abort.signal};
     window.addEventListener('pointermove',move,options);
     window.addEventListener('pointerup',end,options);
@@ -40,10 +41,18 @@ export function bindTransfers(state, save) {
       // Keep quick swipes available to the native scroller. A stationary
       // press arms the drag before the first movement of the finger.
       window.addEventListener('touchmove',ev=>{
-        if(d.active && ev.cancelable)ev.preventDefault();
+        if(ev.touches.length!==1) {cancel();return;}
+        if((d.active || d.armed) && ev.cancelable)ev.preventDefault();
       },{...options,passive:false});
-      window.addEventListener('contextmenu',ev=>{if(d.active) stop(ev);},options);
-      d.hold=setTimeout(()=>{if (drag===d) begin(d);},320);
+      window.addEventListener('contextmenu',ev=>{
+        if(ev.composedPath().includes(d.source) || d.app.node.contains(ev.target)) {
+          stop(ev);
+          d.context=true;
+        }
+      },options);
+      // A pause is not a drag. Wait for movement so a slow tap can still open
+      // the app, or a stationary long press can request its native actions.
+      if(settings.enabled)d.hold=setTimeout(()=>{if(drag===d)d.armed=true;},340);
     }
   }
   function begin(d) {
@@ -75,8 +84,14 @@ export function bindTransfers(state, save) {
     if (!d || d.pointer!==e.pointerId) return;
     if (!d.active) {
       const dist=Math.hypot(e.clientX-d.x,e.clientY-d.y);
-      if (d.touch) {if(dist>8) clear();return;}
-      if (dist<(d.btn?6:3)) return;
+      if (d.touch) {
+        if(dist<8)return;
+        if(!d.armed){
+          clear();
+          swallowUntil=performance.now()+500;
+          return;
+        }
+      } else if (dist<(d.btn?6:3)) return;
       begin(d);
     }
     if(!d.grid.isConnected || !d.source.isConnected) return cancel();
@@ -157,7 +172,16 @@ export function bindTransfers(state, save) {
   }
   function end(e) {
     if (!drag || drag.pointer!==e.pointerId) return;
-    if (!drag.active) return void clear();
+    if (!drag.active) {
+      const d=clear();
+      if(d.touch && (d.context || performance.now()-d.since>=520)) {
+        swallowUntil=performance.now()+550;
+        if(d.app.click.isConnected) d.app.click.dispatchEvent(new MouseEvent('contextmenu',{
+          view:window,bubbles:true,cancelable:true,button:2,clientX:e.clientX,clientY:e.clientY
+        }));
+      }
+      return;
+    }
     const dest=target(drag,e.clientX,e.clientY);
     const d=clear();
     if (!dest) {

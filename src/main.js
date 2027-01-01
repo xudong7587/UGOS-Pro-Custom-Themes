@@ -1,4 +1,5 @@
 import {initialize, accepts, effective, remember} from './bridge.js';
+import {installMobileWindows} from './mobile-windows.js';
 import {installMobileMenu} from './mobile-menu.js';
 import {bindPreview} from './live-preview.js';
 import {accountPreferences,shared} from './account.js';
@@ -327,6 +328,7 @@ export function mount(host,attachUpdates) {
   }
   addStyle(document, 'sunny-ugos-icons', desktopCSS+'\n'+transferCSS);
   installMobileMenu(phone);
+  installMobileWindows(phone);
   if(hosted)sync=accountPreferences({
     dock,phone,scope,receive,read,
     dirty:()=>[...panels.values()].some(p=>p.isDirty()),

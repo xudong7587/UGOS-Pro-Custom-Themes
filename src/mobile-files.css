@@ -1,0 +1,167 @@
+/* File Manager only. Do not change row or tile dimensions: the virtual lists
+   calculate their scroll offsets from those sizes. */
+[data-si-files] #app.file-manage-app{min-width:0!important;padding:0}
+/* The surrounding cloud window already provides the title and window controls. */
+[data-si-files] #app.file-manage-app>header{display:none!important}
+[data-si-files] #app.file-manage-app>.container.file-manage-page{height:100%!important}
+[data-si-files] .container.file-manage-page{overflow:hidden;isolation:isolate}
+[data-si-files] .container.file-manage-page>.right{width:100%!important;min-width:0!important;flex:1 1 100%}
+[data-si-files] .container.file-manage-page>.splitter,
+[data-si-files] .container.file-manage-page .collapsed-tree-rail,
+[data-si-files] .file-detail-panel-entry__splitter{display:none!important}
+[data-si-files] .container.file-manage-page>.left{
+  position:absolute!important;inset:0 auto 0 0;z-index:5!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  box-sizing:border-box;padding-top:48px;overflow:hidden auto;overscroll-behavior:contain;
+  background:var(--color-bg-2,#fff);box-shadow:2px 0 16px #0002;
+  visibility:hidden;pointer-events:none;opacity:0;
+}
+[data-si-files][data-si-tree] .container.file-manage-page>.left{
+  visibility:visible;pointer-events:auto;opacity:1
+}
+@media(prefers-reduced-motion:no-preference){
+  [data-si-files] .container.file-manage-page>.left{transition:opacity .18s ease-out!important}
+}
+[data-si-files] .left-menu-area .left-menu-tree.is-collapsed-hidden{
+  position:relative;inset:auto;visibility:inherit;pointer-events:inherit;width:100%;height:auto
+}
+[data-si-files] [data-si-file]{
+  margin:0;padding:0;border:0;border-radius:8px;
+  background:none;color:var(--color-text-1,#222);
+  font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+[data-si-files] [data-si-file]:not([hidden]){
+  display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px
+}
+[data-si-files] [data-si-file] svg{
+  width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round
+}
+[data-si-files] [data-si-file]:active{background:var(--color-fill-2,#80808022)}
+[data-si-files] [data-si-file=menu]{position:absolute;z-index:2;left:2px;top:5px}
+[data-si-files] .si-file-tree-title:not([hidden]){
+  position:absolute;inset:0 0 auto;z-index:6;box-sizing:border-box;height:48px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px 0 16px;font-size:15px;font-weight:600;color:var(--color-text-1,#222);
+  background:var(--color-bg-2,#fff);border-bottom:1px solid #80808022
+}
+[data-si-files] .si-file-tree-title [data-si-file=close-tree]{
+  width:56px;flex-basis:56px;height:36px;color:rgb(var(--primary-6,34,104,230));font-weight:500
+}
+[data-si-files] .left-menu-area .virtual-tree{overflow-x:hidden!important;overflow-y:auto!important;touch-action:pan-y pinch-zoom}
+[data-si-files] .container.file-manage-page>.right:not(:has(.head-area .head-router)){padding-top:46px;box-sizing:border-box}
+[data-si-files] .file-manage-page .head-area{
+  box-sizing:border-box;height:auto;padding:3px 6px 5px;flex:none
+}
+[data-si-files] .head-area .head-router{box-sizing:border-box;padding-left:36px;gap:4px}
+[data-si-files] .head-area .head-router .head-router-operation{margin-right:0;min-height:32px;display:flex;align-items:center}
+[data-si-files]:not([data-si-search]) .head-router-operation > :is(button,.icon) {min-height:30px;touch-action:manipulation}
+[data-si-files] .head-area .head-router .head-router-input{padding:4px 5px;gap:2px;flex:1 1 0}
+[data-si-files] .head-area .head-router .edit-router,
+[data-si-files] .head-area .head-router-search input{font-size:16px;min-width:0}
+[data-si-files]:not([data-si-search]) .head-area .head-router-search,
+[data-si-search] .head-area .head-router .head-router-input,
+[data-si-search] .head-area .head-router .head-router-operation{display:none}
+[data-si-search] .head-area .head-router .head-router-search{margin:0;flex:1 1 0;width:auto;min-width:0}
+[data-si-search] [data-si-file=search] svg{display:none}
+[data-si-search] [data-si-file=search]::after{content:'×';font-size:24px}
+[data-si-files] .file-manage-page .main-footer{
+  overflow:hidden auto;flex-wrap:wrap;align-content:flex-start;gap:6px;touch-action:pan-y pinch-zoom
+}
+[data-si-files] .main-footer>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+[data-si-files] .head-area>.container{height:42px}
+[data-si-files] .head-area>.container.between{
+  height:auto;min-height:40px;flex-wrap:wrap;gap:6px;justify-content:flex-start
+}
+[data-si-files] .head-area .quick-operation-slot{flex:1 1 calc(100% - 60px);min-width:0}
+[data-si-files] .head-area .quick-operation-box,
+[data-si-files] .head-area .tools-box-area{
+  display:flex;flex-wrap:wrap;height:auto;gap:4px;align-items:center;justify-content:space-between
+}
+[data-si-files] .head-area .tools-box-area{order:3;flex:1 1 calc(100% - 72px)}
+[data-si-files] .head-area :is(.quick-operation-box,.tools-box-area) .operate-drop-btn{margin:0;padding:0;height:36px;width:36px}
+[data-si-files] .head-area .tools-box-area .operate-drop-btn.operate-view{width:54px}
+[data-si-files] .head-area [data-si-file=tools]:not([hidden]){
+  width:54px;flex-basis:54px;height:36px;background:var(--color-fill-2,#80808022)
+}
+[data-si-files] .head-area [data-si-file=tools]{margin-left:auto}
+[data-si-files] .head-area .si-file-actions:not([hidden])~.quick-operation-slot{order:2;flex:1 0 100%}
+[data-si-files]:not([data-si-file-tools]) .head-area .si-file-actions:not([hidden])~.quick-operation-slot,
+[data-si-files]:not([data-si-file-tools]) .head-area .tools-box-area{display:none}
+[data-si-files] [data-si-file][hidden],[data-si-files] .si-file-actions[hidden]{display:none!important}
+[data-si-files] .si-file-actions:not([hidden]){display:flex;align-items:center;gap:4px}
+[data-si-files] .si-file-actions [data-si-file]:not([hidden]){
+  flex-basis:52px;width:52px;height:34px;background:var(--color-fill-2,#80808022)
+}
+[data-si-files] .si-file-actions [data-si-file=open]:not([hidden]){color:#fff;background:rgb(var(--primary-6,34,104,230))}
+[data-si-files] .file-manage-page .main-footer{height:38px;padding:0 8px}
+[data-si-files] .file-manage-page .resources-list{padding-inline:6px;box-sizing:border-box}
+[data-si-files] .file-manage-page .resources-list .file-item{touch-action:pan-y pinch-zoom}
+[data-si-files] .resources-list .content .virtual-list.list-mode{overflow-x:hidden!important}
+[data-si-files] .si-file-info{
+  position:fixed;inset:0;margin:auto;box-sizing:border-box;max-height:calc(100dvh - 24px);
+  overflow:hidden auto;width:min(90vw,400px);padding:0 16px 16px;
+  border:none;border-radius:14px;background:var(--color-bg-2,#fff);color:var(--color-text-1,#222)
+}
+[data-si-files] .si-file-info::backdrop{background:#08132952}
+[data-si-files] .si-file-info h3{
+  background:inherit;position:sticky;top:0;line-height:52px;font-size:16px;font-weight:600;margin:0
+}
+[data-si-files] .si-file-info [data-si-file=close-info]{
+  position:sticky;top:6px;margin:-45px 0 7px auto;width:54px;color:rgb(var(--primary-6,34,104,230))
+}
+[data-si-files] .si-file-info dl{margin:0}
+[data-si-files] .si-file-info dt{font-size:12px;color:var(--color-text-3,#555)}
+[data-si-files] .si-file-info dd{margin:4px 0 14px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+@media(max-height:290px){
+  [data-si-files] .head-area>.container.between{max-height:82px;overflow:hidden auto}
+}
+/* Name and size stay visible. Details read the remaining native cells vertically. */
+[data-si-files] .resources-list{--si-size:100px}
+[data-si-files] .resources-list .u-table-td{
+  flex:1 1 0!important;min-width:0!important;width:auto!important;padding-inline:8px
+}
+[data-si-files] .resources-list .u-table-th{
+  /* UGOS reads clientWidth on first mount and stores it for the desktop view.
+     Keep native measurements, even when a header is outside the compact view. */
+  position:absolute;inset:auto auto 0 0;padding-inline:8px;white-space:nowrap
+}
+[data-si-files] .resources-list .u-table-th:first-of-type{
+  min-width:240px
+}
+[data-si-files] .resources-list .u-table-th:nth-of-type(2){
+  left:calc(100% - var(--si-size) + 30px);min-width:110px
+}
+[data-si-files] .resources-list .u-table-th:nth-of-type(n+3){visibility:hidden;pointer-events:none}
+[data-si-files] .resources-list .ug-table-header .u-table-tr{display:flex}
+
+[data-si-files] .resources-list .u-table-td:nth-of-type(2){
+  flex:0 0 var(--si-size)!important;border-radius:0 5px 5px 0
+}
+[data-si-files] .resources-list .u-table-td:nth-of-type(n+3),
+[data-si-files] .resources-list :is(.u-table-th-resizer,.list-wrap>.empty-box){display:none}
+[data-si-files] .resources-list :is(.u-table-tr,.file-item.list,.list-wrap){
+  width:100%!important;min-width:0!important;max-width:100%
+}
+[data-si-files] .resources-list .list-name-wrap{min-width:0;max-width:100%}
+[data-si-files] .main-body .file-detail-panel-entry{
+  position:absolute;inset:0 0 0 auto;z-index:3;max-width:100%;background:var(--color-bg-2,#fff);
+  box-shadow:-3px 0 12px #0001
+}
+[data-si-files] .main-body .file-detail-panel-entry__content{max-width:100%;min-width:0}
+/* Reserve the entire column, including its own tree toggle. */
+:root[data-si-files][data-si-rail] {
+  --si-rail-bg:var(--color-fill-1,#f5f7fa);
+  & [data-si-file=menu] {
+    position:fixed!important;left:0;top:0;width:44px;height:44px;border-radius:0;
+    background:var(--si-rail-bg);color:var(--si-rail-fg,#536885);
+    box-shadow:inset -1px 0 #7a87981f,inset 0 -1px #7a87981f;
+  }
+  & .head-area .head-router {padding-left:0}
+  & .left-menu-area {min-width:0}
+  & .resources-list {--si-size:78px}
+  & .head-area .quick-operation-box {gap:2px}
+  & .head-area .quick-operation-box .operate-drop-btn {width:clamp(31px,calc((100vw - 126px)/6),36px)}
+  &:has(.collapsed-tree-actions button) .left-menu-footer-bar {display:none}
+  & nav.si-rail button:nth-last-child(2) {margin-top:auto}
+
+}

@@ -1,0 +1,120 @@
+/* A separate, vertical account directory leaves the form its full width. */
+:root[data-si-app=accountsettings][data-si-navigation] .account-setting-layout {
+  box-sizing:border-box;position:relative;height:100dvh;overflow:hidden;
+  & .account-setting-menu {padding-block:8px!important;}
+  & .account-setting-menu .arco-menu-inner {display:flex;flex-direction:column;gap:4px;}
+  & .arco-menu-item {width:100%;margin:0}
+  & .right-content {width:100%;min-width:0;min-height:0;overflow:hidden auto;}
+  & .local-account-page {padding-top:0;}
+  & .local-account-page .title-header {padding:10px 12px;}
+  & .local-account-page .info-title {margin-inline:12px;}
+  & :is(.user-info-page,.account-security-page,.account-safe-container) {padding-inline:12px;}
+  & .info-wrap {padding-inline:10px;max-width:100%;overflow-wrap:anywhere;}
+  & .info-wrap > * {gap:8px;flex-wrap:wrap;height:auto;min-height:44px;}
+  & .info-wrap .set-btn {height:auto;min-height:36px;align-items:center;}
+  & .edit-nickname-wrap {max-width:55vw;}
+}
+
+:root[data-si-app=notifycenter] .notify-page-container {
+  min-width:0 !important;
+  width:100%;
+  box-sizing:border-box;
+  & .notify-all {padding:6px 8px;}
+  & .notify-all .search-container {
+    box-sizing:border-box;
+    padding:4px 0;margin-bottom:6px;
+    flex-wrap:wrap;gap:6px;flex-shrink:0;height:auto;
+    & > * {flex-shrink:0;}
+    & .filter-container {min-width:fit-content;}
+    & .padding-small {padding-inline:4px;}
+  }
+  & .notify-search-dropdown {width:min(68vw,320px);}
+  & .paging-container {padding-top:4px;overflow:auto;max-width:100%;justify-content:safe end;}
+  & >header {display:none}
+  & >.arco-spin {height:100%}
+  & .arco-table-container table {width:100%!important;min-width:0!important;table-layout:fixed}
+  & .arco-table-container col {width:auto!important}
+  & .arco-table-container .arco-table-cell {padding-inline:4px}
+  & .arco-table-container tbody tr:has(td:nth-child(4)) {display:grid;grid-template-columns:20% 30% 50%;padding:5px 3px;border-bottom:1px solid var(--color-border-2,#eee)}
+  & .arco-table-container tbody tr:has(td:nth-child(4)) td {height:auto;min-width:0;display:block;border:0}
+  & .arco-table-container tbody tr:has(td:nth-child(4)) td:last-child {grid-column:1/-1;white-space:normal;overflow-wrap:anywhere}
+  & .arco-table-container tbody:has(td:nth-child(4)) {display:block;width:100%}
+  & .arco-table-container tbody:has(td:nth-child(4)) td:last-child * {white-space:normal;overflow-wrap:anywhere;max-width:100%}
+  & .arco-table-td {height:44px;}
+}
+:root[data-si-app=notifycenter] .notify-center-filter-dropdown {
+  max-width:calc(100vw - 16px);
+  max-height:calc(100dvh - 16px);
+  overflow:auto;
+  & .filter-criteria {padding:10px 12px;}
+}
+:root[data-si-app=taskcenter] {
+  & [class*="tc__allActions_"] {
+    flex-wrap:wrap;gap:4px;align-items:center;flex-shrink:0;margin-bottom:8px;
+    & > * {flex:none;white-space:nowrap;}
+  }
+  & [class*="tc__tableWrap_"] {min-width:0;overflow:hidden auto;touch-action:pan-y pinch-zoom;}
+  & [class*="tc__wrap_"]:has(> [class*="tc__allActions_"]) {padding-inline:10px;}
+  & [class*="tc__rowActions_"] {visibility:visible;opacity:1;}
+}
+:root[data-si-app=personalization] .ug-personalization {
+  height:100dvh;
+  & .menu-bar-wrapper, & .format-wrapper {
+    box-sizing:border-box;
+    max-height:calc(100dvh - 126px);overflow:auto;
+    padding:0 14px;
+    margin-top:0;
+    & .switch-list {width:100%;min-width:0;}
+    & .switch-item {padding-block:14px;gap:10px;}
+    & .format-item {width:100%;gap:8px;margin:14px auto;}
+    & .format-item .label {width:auto;min-width:74px;max-width:36%;}
+    & .format-item .content {width:auto;min-width:0;}
+  }
+  & > footer {padding:10px 14px;}
+}
+:root[data-si-app=globalsearch] {
+  & .search-range-menu-container {padding-inline:10px;}
+  & .exclude-folder-setting-container .header-box {gap:6px;padding-right:8px;margin-left:8px;}
+  & .result-list-item {min-height:42px;}
+}
+/* UGOS Arco installs fixed inline column widths after measuring the desktop.
+   Use the actual sortable header buttons and independent, wrapping body rows. */
+:root:is([data-si-app=office],[data-si-app=notifycenter],[data-si-app=comic]) .arco-table {
+  & :is(.arco-table-header .arco-table-element,thead,tbody:not(:has(.arco-table-tr-empty)),.arco-table-body table:not(:has(.arco-table-tr-empty))) {
+    display:block;min-width:0!important;width:100%!important;max-width:100%!important;
+  }
+  & colgroup {display:none}
+  & tr.arco-table-tr:not(.arco-table-tr-empty) {display:flex;width:100%;min-width:0!important}
+  & :is(.arco-table-th,.arco-table-tr:not(.arco-table-tr-empty) .arco-table-td) {
+    display:flex;align-items:center;flex:1 1 0;min-width:0!important;max-width:none!important;width:auto!important;padding:0;
+  }
+  & .arco-table-cell {width:100%!important;max-width:100%;min-width:0;padding-inline:4px!important;overflow-wrap:anywhere}
+  & .arco-table-th-title {white-space:normal!important;overflow-wrap:anywhere}
+  & .arco-table-operation {flex:0 0 28px}
+  & .arco-table-cell-with-sorter {gap:1px}
+  & .arco-table-body {overflow-y:auto!important}
+  & .arco-table-empty-row td {width:100%!important}
+}
+:root[data-si-app=office] .table-wrapper .arco-table-tr:not(.arco-table-tr-empty)>*:last-child {flex:0 0 54px}
+:root[data-si-app=notifycenter] .notify-page-container {height:100dvh!important}
+:root[data-si-app=notifycenter] .arco-table tbody tr.arco-table-tr:has(td:nth-child(4)) {display:grid}
+
+:root[data-si-app=comic] .user-permission__header {height:auto!important;min-height:16px;max-height:25vh;overflow:auto;padding:8px}
+:root[data-si-app=comic] .user-permission__table-container {height:auto!important;flex:1;min-height:0;padding-inline:10px}
+:root[data-si-app=comic] .arco-table .arco-table-tr>:first-child:not([colspan]) {flex:1.3 1 0}
+:root[data-si-app=comic] .arco-table .arco-table-tr>:last-child:not([colspan]) {flex:0 0 54px}
+:root[data-si-app=taskcenter] main>[class*="tc__wrap_"]:has([class*="tc__title_"]) {display:none}
+:root[data-si-app=taskcenter] main>.task-center-home {height:100dvh}
+:root[data-si-app=notifycenter] #app:has(.notify-page-container) {height:100dvh!important}
+/* Notification metadata, followed by a full-width, wrapping message. */
+:root[data-si-app=notifycenter] .notify-page-container .arco-table {
+  & thead tr:has(th:nth-child(4)), & tbody tr.arco-table-tr:has(td:nth-child(4)) {
+    display:grid!important;grid-template-columns:20% 30% 50%;height:auto!important;
+  }
+  & thead tr:has(th:nth-child(4)) th:nth-child(4), & .arco-table-column-handle {display:none!important}
+  & tbody tr:has(td:nth-child(4)) :is(td,.arco-table-cell) {height:auto!important;min-width:0}
+  & tbody tr:has(td:nth-child(4)) td:last-child * {
+    overflow-wrap:anywhere;white-space:normal!important;max-height:none!important;
+    line-height:1.5;-webkit-line-clamp:unset!important;
+  }
+}

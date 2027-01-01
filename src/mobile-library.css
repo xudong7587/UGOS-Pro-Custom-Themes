@@ -1,0 +1,174 @@
+/* Keep one full-width pane visible at a time. Never reparent the app's Vue nodes. */
+:root[data-si-navigation] {
+  --si-paper:var(--color-bg-2,#fff);
+  & :is(.setting-layout-left,.comic-nav-menu,.sidebar-shell,.office-layout>.side,.account-setting-menu,.app-content>.nav-menu-wrapper) {
+    position:absolute!important;inset:0!important;z-index:1020!important;
+    box-sizing:border-box;width:100%!important;min-width:0!important;max-width:100%!important;
+    height:100%!important;padding:8px 12px!important;margin:0!important;
+    background:var(--si-paper)!important;overflow:hidden auto!important;
+    touch-action:pan-y pinch-zoom;overscroll-behavior:contain;visibility:hidden;pointer-events:none;
+  }
+  &[data-si-directory] :is(.setting-layout-left,.comic-nav-menu,.sidebar-shell,.office-layout>.side,.account-setting-menu,.app-content>.nav-menu-wrapper) {
+    visibility:visible;pointer-events:auto;
+  }
+  &[data-si-directory] :is(.setting-layout-right,.comic-nav-menu + .app-main,.sidebar-shell ~ section,.office-layout>.right-wrapper,.account-setting-menu + .right-content,.app-content>.nav-menu-wrapper ~ *,#ebook-custom-header,#video-custom-header) {
+    visibility:hidden!important;pointer-events:none;
+  }
+  & :is(.arco-menu-item,.nav-menu-item,.ug-menu-item) {min-height:44px;display:flex;align-items:center;touch-action:manipulation}
+  & .arco-menu-inner {width:100%;padding:0}
+  & .arco-menu-item-inner {flex:1;min-width:0}
+}
+:root[data-si-app=videomgr][data-si-navigation] {
+  --si-paper:#16191e;
+  & #video-custom-header {padding:0 6px!important;gap:4px;justify-content:space-between}
+  & #video-custom-header :is(.logo,.window-controls) {display:none}
+  & #video-custom-header .left-wrap {flex:1;min-width:0;padding:0;margin:0;width:auto}
+  & #video-custom-header .left-wrap .btn-container {width:100%;gap:0;min-width:0}
+  & #video-custom-header .right-wrap {flex:0 0 38px;width:38px}
+  & #video-custom-header .search-input .ivu-input-box {width:100%!important;min-width:0}
+  & #video-custom-header .search-input .ivu-input {width:auto;flex:1;min-width:0}
+  & #video-custom-header .search-input input {width:100%;min-width:0}
+  & #video-custom-header .search-input {flex:1;min-width:0;width:auto;margin:0}
+  & #video-custom-header :is(.back-icon,.forward-icon,.refresh-icon) {width:36px;height:40px;flex:none}
+  & .nav-menu-wrapper .ug-nav-menu {width:100%;height:auto;padding:0;overflow:visible}
+  & .nav-menu-wrapper .ug-menu-item-wrap {height:auto;width:100%;margin-bottom:4px}
+  & .nav-menu-wrapper .ug-menu-item {width:100%;margin:0;padding-inline:12px}
+  & .nav-menu-wrapper .ug-menu-item-title {width:auto;flex:1}
+  & .app-content :is(.content-container,.home-wrap>.content-wrap,.responsive-layout,.content-main) {
+    margin-left:0!important;width:100%!important;min-width:0!important;
+  }
+  & .app-content .empty-wrap {padding-inline:14px;text-align:center}
+  & .app-content .empty-text {height:auto;max-width:100%}
+  & .app-content .full-loading .ivu-loading-box {padding-left:0}
+}
+:root[data-si-app=ebookmgr][data-si-navigation] {
+  & .sidebar-shell .swipe-slider__handle {display:none}
+  & #ebook-custom-header {box-sizing:border-box;width:100%;padding:0 12px!important;justify-content:center}
+  & #ebook-custom-header .app-header__item {position:relative;left:auto!important;inset-inline:auto;margin-inline:0!important;width:100%;min-width:0}
+  & #ebook-custom-header :is(.header-search,.c-search__input) {width:100%!important;max-width:100%}
+  & .sidebar-shell ~ section {width:100%;min-width:0}
+  & .sidebar-shell ~ section>div {padding-inline:8px}
+  & .has-header-placeholder header {gap:6px;flex-wrap:wrap}
+}
+:root[data-si-app=comic][data-si-navigation] {
+  & .app-container>.app-main {width:100%;min-width:0;flex:1}
+  & .app-header:empty {display:none}
+  & .comic-nav-menu {display:flex;flex-direction:column;gap:4px}
+  & .comic-nav-menu>.nav-menu-item {width:100%;margin:0;padding-inline:12px}
+  & .empty-description {height:auto;max-width:100%;overflow-wrap:anywhere}
+}
+:root[data-si-app=office][data-si-navigation] {
+  & .online-office>header {display:none}
+  & .online-office .office-layout {height:100%;min-width:0;position:relative}
+  & .office-layout .right-wrapper {width:100%;min-width:0;flex:1}
+  & .right-wrapper>.header {height:auto;min-height:56px;flex-wrap:wrap;padding:8px;gap:4px}
+  & .right-wrapper .content-wrapper {padding:6px;min-width:0}
+  & .table-wrapper {width:100%;min-width:0;max-width:100%}
+  & .arco-table-element {table-layout:fixed;width:100%!important;min-width:0!important}
+  & .arco-table-element col {width:auto!important}
+  & .arco-table-element col:first-child {width:28px!important}
+  & .arco-table-element col:last-child {width:54px!important}
+  & .arco-table-cell {padding-inline:4px}
+  & .edit-tips-modal {padding:12px}
+  & .edit-tips-modal .arco-modal-footer {padding-inline:0!important}
+}
+:root[data-si-app=editor] {
+  & .editor-container>header {display:none}
+  & .editor-container .editor-loading {height:100%;min-width:0}
+  & .editor>.editor-footer {height:auto;min-height:58px;flex-direction:column;gap:3px;padding:4px 6px}
+  & .editor-footer .line {width:100%;font-size:12px;line-height:18px;white-space:nowrap;text-align:center}
+  & .editor-footer .select-container {width:100%;min-width:0;gap:4px}
+  & .editor-footer .select-container>* {flex:1 1 0;min-width:0;margin:0!important}
+  & .editor-footer .select-container>:last-child {flex:0 0 69px}
+  & .editor-footer .select-container .arco-select {width:100%;padding-inline:4px;font-size:12px;min-width:0}
+}
+:root[data-si-app=note][data-si-navigation] #_app_container_ {
+  & >header>div:first-child, & .sidebar-resize-handle {display:none}
+  & >main>div:not(.scrollbar) {display:none}
+  & >main>.scrollbar {width:100%;min-width:0;overflow-x:hidden;touch-action:pan-y pinch-zoom}
+  & >main>.scrollbar>.w-full>div {margin-inline:12px!important;max-width:calc(100% - 24px)}
+  & >main>.scrollbar .tiptap {padding-inline:0!important;overflow-wrap:anywhere}
+}
+:root[data-si-app=note][data-si-directory] #_app_container_ {
+  & >header>div:first-child {display:flex;width:100%!important;padding:0 12px;justify-content:flex-end}
+  & >header>div:not(:first-child), & >main>.scrollbar {display:none}
+  & >main {padding-top:48px}
+  & >main .group.cursor-pointer {min-height:44px}
+  & >main {display:flex;flex-direction:column;overflow:hidden auto;touch-action:pan-y pinch-zoom}
+  & >main>div:not(.scrollbar) {
+    display:flex!important;flex-direction:column;width:100%!important;height:50%!important;
+    min-height:166px;min-width:0!important;max-width:none!important;flex:none;
+  }
+  & .sidebar, & main>div>div {min-width:0!important;width:100%!important}
+  & .sidebar>.h-13 {height:6px}
+}
+
+:root[data-si-app=globalsearch][data-si-navigation] {
+  & .setting-layout-right {flex:1;min-width:0;width:100%!important;padding-top:6px!important}
+  & .setting-layout-left .sidebar {padding:0!important;width:100%!important;height:auto!important}
+  & .file-index-wrapper {padding-inline:12px!important}
+  & .setting-page_content-box .arco-tabs-nav-tab {height:auto!important}
+}
+:root[data-si-app=note][data-si-navigation] #_app_container_ {
+  & >header .tiptap-toolbar {
+    position:fixed!important;inset:auto 0 0!important;width:100%!important;box-sizing:border-box;
+    height:auto!important;max-height:38dvh;flex-wrap:wrap!important;gap:4px;justify-content:center;
+    padding:4px 6px max(4px,env(safe-area-inset-bottom));overflow:hidden auto!important;
+    touch-action:pan-y pinch-zoom;background:var(--si-paper);
+  }
+  & .tiptap-toolbar .tiptap-separator {display:none}
+  & >main>.scrollbar>.w-full {padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  & >header .cursor-pointer {min-width:36px;min-height:36px}
+}
+:root[data-si-rail][data-si-navigation] {
+  & #_app_container_ > header,
+  & #ebook-custom-header {left:var(--si-rail)!important;max-width:calc(100vw - var(--si-rail))}
+  & #_app_container_ > header .tiptap-toolbar {left:var(--si-rail)!important;width:calc(100% - var(--si-rail))!important}
+  & .app-content>.nav-menu-wrapper {left:var(--si-rail)!important;max-width:calc(100vw - var(--si-rail))!important}
+}
+:root[data-si-app=videomgr][data-si-rail] {
+  --si-rail-bg:#20232a;--si-rail-fg:#cfd6df;--si-rail-accent:#91cbff;
+}
+/* Keep the real video category items in their Vue menu and lay them out
+   across the top. The text directory remains available for unfamiliar icons. */
+:root[data-si-app=videomgr][data-si-rail] #video-custom-header {
+  left:0!important;max-width:100vw;box-sizing:border-box;
+}
+:root[data-si-app=videomgr][data-si-rail]:not([data-si-directory]):has(.ug-submenu .ug-menu-item) {
+  & #app .app-content {height:calc(100% - 88px)!important;margin-top:88px!important;min-height:0}
+  & #app .nav-menu-wrapper + div {height:100%!important;min-height:0}
+  & #app .content-container {max-height:100%;overflow:hidden auto}
+  & #app .content-container > div {margin-top:0!important;max-height:calc(100dvh - 88px)}
+  & #app .nav-menu-wrapper .ug-nav-menu {margin:0!important;padding:0!important}
+  & #app .nav-menu-wrapper .ug-submenu {margin:0!important;padding:0!important}
+  & #app .nav-menu-wrapper {
+    position:fixed!important;inset:44px 0 auto var(--si-rail)!important;height:44px!important;
+    padding:0!important;overflow:visible!important;
+  }
+  & .ug-nav-menu > :is(.ug-menu-item-wrap,.ug-submenu ~ *), & .ug-submenu-title {display:none}
+  & .ug-nav-menu>.ug-submenu:has(.ug-menu-item)>ul {
+    display:flex!important;visibility:visible;pointer-events:auto;flex-wrap:wrap;
+    width:100%;padding:0;margin:0;gap:2px;overflow:hidden auto;max-height:44px;
+    touch-action:pan-y pinch-zoom;
+  }
+  & .ug-nav-menu>.ug-submenu>ul>div {flex:1;min-width:42px}
+  & .ug-nav-menu .ug-submenu .ug-menu-item-wrap {margin:0}
+  & .ug-nav-menu .ug-submenu .ug-menu-item {justify-content:center;padding:0;border-radius:10px}
+  & .ug-menu-item-title {position:absolute;clip-path:inset(50%);max-width:1px;overflow:hidden}
+  & .ug-menu-icon {margin:0!important}
+}
+
+:root[data-si-app=accountsettings][data-si-rail] #app {
+  & :is(.account-setting,.account-setting-layout) {width:100%!important;min-width:0;max-width:100%}
+}
+
+/* The native notebook toolbar has commands on its trailing edge. */
+:root[data-si-app=note][data-si-navigation] body>.si-note-sections {
+  position:fixed;top:4px;left:calc(var(--si-rail,0px) + 4px);right:138px;z-index:81;
+  height:44px;display:flex;gap:2px;flex-wrap:wrap;overflow:hidden auto;scrollbar-width:none;
+  touch-action:pan-y pinch-zoom;
+  & button {border:none;background:transparent;padding:0;border-radius:9px;font:inherit;
+    width:40px;height:44px;display:grid;place-items:center;color:var(--color-text-2,#52627a)}
+  & button:is(:active,[aria-current]) {color:#2765dc;background:#2765dc18}
+  & .si-glyph {width:21px;height:21px;pointer-events:none}
+}

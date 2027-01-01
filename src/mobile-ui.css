@@ -1,0 +1,118 @@
+/* The sheet exists only while the narrow window is mounted. Preserve dialogs,
+   native submit/cancel handlers and scrolling inside virtual tables. */
+:root[data-si-app] {touch-action:auto; -webkit-text-size-adjust:100%;text-size-adjust:100%;}
+:root[data-si-app] body {touch-action:auto; min-width:0 !important;min-height:0 !important;}
+:root[data-si-app] :is(#app,#root) {touch-action:auto;min-width:0 !important;min-height:0 !important;max-width:100%;}
+:root[data-si-app] :is(button,[role=button],.arco-btn,.arco-menu-item,.arco-tabs-tab) {
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+:root[data-si-app] :is(input:not([type]),input:is([type=text],[type=search],[type=password],[type=email],[type=number]),textarea):focus {
+  font-size:max(16px,1em);
+  scroll-margin-block:14px;
+}
+:root[data-si-app] :is(.arco-table-content,.arco-table-body,.ivu-table-overflowX,.el-table__body-wrapper) {
+  max-width:100%;
+  min-width:0;
+  touch-action:pan-y pinch-zoom;
+}
+:root[data-si-app] :is(.arco-table,.arco-table-container,.arco-tabs,.arco-layout-content,.arco-form-item-content) {min-width:0;}
+:root[data-si-app] :is(.arco-pagination,.ivu-page) {max-width:100%;height:auto;flex-wrap:wrap;justify-content:safe end;}
+:root[data-si-app] :is(.arco-pagination,.ivu-page) > * {flex-shrink:0;}
+:root[data-si-app] .arco-tabs-nav-tab {min-width:0;touch-action:pan-y pinch-zoom;}
+:root[data-si-app] .arco-tabs-nav-tab-list {display:flex;min-width:0;max-width:100%;flex-wrap:wrap;transform:none!important;}
+:root[data-si-app] .arco-tabs-nav-tab-list .arco-tabs-tab {margin-inline:6px;white-space:normal;overflow-wrap:anywhere}
+:root[data-si-app] .arco-tabs-nav-tab-list .arco-tabs-tab-active {box-shadow:inset 0 -2px currentColor}
+:root[data-si-app] .arco-tabs-nav-tab-list .arco-tabs-nav-ink {display:none}
+:root[data-si-app] .arco-tabs-nav-button {display:none}
+:root[data-si-app] .arco-tabs-tab {min-height:36px;}
+
+:root:is([data-si-app],[data-si-handset]) {
+  --si-dialog-limit:calc(var(--si-view-h,100dvh) - 16px);
+  & :is(.arco-modal-wrapper,.ivu-modal-wrap) {
+    box-sizing:border-box;
+    top:var(--si-view-y,0px) !important;
+    height:var(--si-view-h,100dvh) !important;
+    width:100%;
+    overflow:auto;
+    overscroll-behavior:contain;
+  }
+  & .arco-modal-wrapper {
+    max-height:var(--si-view-h,100dvh);
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    white-space:normal;
+  }
+  & :is(.arco-modal,.ivu-modal,.ivu-modal-content,.el-dialog,[role=dialog].ug-dialog) {
+    box-sizing:border-box;
+    min-width:0 !important;
+    max-width:calc(100vw - 16px) !important;
+    max-height:var(--si-dialog-limit) !important;
+    overflow:auto;
+    overscroll-behavior:contain;
+    margin:0 auto !important;
+    text-align:start;
+    border-radius:14px;
+  }
+  & .arco-modal-wrapper > .arco-modal:not([hidden]):not([style*='display: none']) {
+    display:inline-flex !important;
+    flex-direction:column;
+    vertical-align:middle;
+    inset:auto !important;
+    transform:none !important;
+  }
+  & :is(.ivu-modal,.el-dialog) {top:8px !important;}
+  & :is(.arco-modal-header,.arco-modal-footer,.ivu-modal-header,.ivu-modal-footer,.el-dialog__footer) {
+    box-sizing:border-box;
+    flex:none;
+    padding:10px 14px !important;
+    height:auto;
+    min-height:44px;
+  }
+  & :is(.arco-modal-header,.ivu-modal-header) {padding-inline-end:42px !important;}
+  & .arco-modal-title {min-width:0;overflow-wrap:anywhere;}
+  & :is(.arco-modal-body,.ivu-modal-body,.el-dialog__body) {
+    flex:1 1 auto;
+    overflow:auto !important;
+    min-height:0 !important;
+    min-width:0 !important;
+    max-width:100%;
+    box-sizing:border-box;
+    padding:12px 14px;
+    overscroll-behavior:contain;
+  }
+  & :is(.arco-modal-footer,.ivu-modal-footer,.el-dialog__footer) {
+    position:sticky;
+    bottom:0;
+    background:var(--color-bg-3,var(--el-bg-color,Canvas));
+    z-index:1;
+    white-space:normal;
+    flex-wrap:wrap;
+    text-align:end;
+  }
+  & :is(.arco-modal-footer,.ivu-modal-footer,.el-dialog__footer) button {min-height:38px;margin-block:2px;}
+  & :is(.arco-modal-close-btn,.ivu-modal-close) {
+    right:4px;top:4px;
+    width:38px;height:38px;
+    display:grid;
+    place-items:center;
+  }
+  & :is(.arco-drawer,.ivu-drawer,.el-drawer) {max-width:100vw !important;max-height:var(--si-view-h,100dvh) !important;}
+  & :is(.arco-drawer-body,.ivu-drawer-body) {overflow:auto;min-height:0;overscroll-behavior:contain;}
+  & :is(.arco-trigger-popup,.arco-dropdown,.arco-select-dropdown,.arco-popover-content,.ivu-select-dropdown,.ivu-poptip-popper,.context-menu,.ug-context-menu) {
+    box-sizing:border-box;
+    min-width:0 !important;
+    max-width:calc(100vw - 12px) !important;
+  }
+  & :is(.arco-dropdown-list-wrapper,.arco-select-dropdown-list-wrapper,.ivu-select-dropdown,.ug-context-menu,.context-menu,.arco-popover-content) {
+    max-height:var(--si-dialog-limit) !important;
+    overflow:auto;
+    overscroll-behavior:contain;
+  }
+  & :is(.arco-dropdown-option,.ivu-dropdown-item,.arco-select-option,.ivu-select-item) {
+    box-sizing:border-box;
+    min-height:38px;
+  }
+  & [data-si-clamp] {translate:var(--si-offset-x) var(--si-offset-y) !important;}
+}

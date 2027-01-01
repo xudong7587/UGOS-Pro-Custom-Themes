@@ -1,0 +1,85 @@
+/* The menu fills the available width without changing ownership of the
+   original elements. The app's own modal layer stays above both views. */
+html[data-si-service] {
+  & .si-service-nav:not([hidden]) {
+    display:flex;align-items:center;position:fixed;z-index:50;top:0;left:0;justify-content:center;width:var(--si-rail,44px);
+    gap:8px;height:40px;padding:0;border:0;border-radius:9px;
+    color:var(--color-text-1,#1d2531);background:transparent;font:500 13px/1 system-ui;
+  }
+  & .si-service-nav:is(:active,[aria-expanded=true]) {color:rgb(var(--primary-6,22,100,245));background:#0055ff12}
+  & #app [data-si-service-menu] {
+    width:100% !important;min-width:0;max-width:100%;height:100%;
+    overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;
+  }
+  & #app [data-si-service-content] {width:100%;min-width:0;max-width:100%}
+  &:not([data-si-service-open]) #app [data-si-service-menu],
+  &[data-si-service-open] #app [data-si-service-content] {display:none}
+}
+html[data-si-service=kvm] #app .app-main {
+  & [data-si-service-menu] a {display:block;min-height:48px}
+  & .bootstrap .content {padding:16px;min-height:0;overflow:auto}
+  & .bootstrap .header {display:none}
+  & [class^="_toolbar_"]:has([class*="_clearToolbarBtn_"]) {
+    gap:8px;flex-wrap:wrap;
+    & > [class^="_toolbarLeft_"] {flex:1 1 102px;min-width:0}
+    & > [class^="_toolbarLeft_"] .arco-input-wrapper {width:100%;min-width:0}
+    & > [class^="_toolbarRight_"] {flex:none;gap:8px}
+    & .arco-btn {padding-inline:10px}
+  }
+}
+html[data-si-service=iscsi] .iscsi-mgr-app {
+  & .layout-page {height:calc(100dvh - 40px)}
+  & .layout-page [data-si-service-menu] {transition:none}
+  & .san-menu .arco-menu-inner {overflow-x:hidden;overflow-y:auto;touch-action:pan-y pinch-zoom}
+  & .setting-container-content {min-width:0;box-sizing:border-box;padding-inline:16px}
+  & .setting-container-content :is(.setting-container-title,.setting-form-validate) {margin-inline:0}
+  & .setting-form-validate .arco-form-item {display:block}
+  & .setting-form-validate :is(.arco-form-item-label-col,.arco-form-item-wrapper-col) {
+    box-sizing:border-box;max-width:100%;width:100% !important;
+  }
+  & .setting-form-validate .arco-form-item-label-col {text-align:start}
+  & .san-menu .arco-menu-item {min-height:48px}
+  & .layout-main-section .layout-inner {margin-inline:4px;width:calc(100% - 8px);overflow:auto}
+  & .san-page-empty {padding-inline:14px;box-sizing:border-box;max-width:100%}
+  & .san-page-empty :is(.arco-empty-image,.image) {max-width:100%;height:auto;margin-inline:auto}
+  & .san-page-empty .desc {overflow-wrap:anywhere}
+  & .header .title img.icon:is([src=""],:not([src])) {display:none}
+}
+html[data-si-service=aiconsole] {
+  & #_app_container_ > #video-custom-header:empty {pointer-events:none}
+  & #_app_container_ .sidebar-item > div {min-height:48px}
+  & #_app_container_ aside.sidebar .arco-scrollbar-container {touch-action:pan-y pinch-zoom}
+}
+html[data-si-service=cameramgr] {
+  & section > #video-custom-header:empty {pointer-events:none}
+  & #app [data-si-service-menu] > div {min-width:0;max-width:none;width:100%}
+  & #app [data-si-service-menu] nav button {min-height:48px}
+  & #app [data-si-service-menu] .arco-scrollbar-container {touch-action:pan-y pinch-zoom}
+  & body[arco-theme=dark] .si-service-nav {color:#eff4ff}
+}
+html[data-si-service=dlna] #app .main-view > main.home {
+  min-width:0;box-sizing:border-box;padding:16px;
+  & .center {min-width:0}
+  & .logo {height:auto}
+  & .logo img {height:auto;max-width:100%}
+  & .serverStatus {gap:12px}
+  & .serverStatus .left {flex:1;min-width:0;width:auto;overflow-wrap:anywhere}
+  & .serverStatus .right {flex:none}
+  & .button-panel {flex-wrap:wrap;row-gap:8px}
+}
+html[data-si-service=vault] .strong-box-main .register-page .register {
+  overflow:auto;
+  & .register-content {
+    height:auto;min-height:100%;padding:12px;box-sizing:border-box;transform:none;
+    flex-direction:column;justify-content:safe center;gap:14px;
+  }
+  & .img-wrap {width:112px;height:120px;flex:none}
+  & .img-wrap .img-text {width:calc(100vw - 48px);white-space:normal;text-align:center}
+  & .register-form {width:min(340px,100%);padding:20px 16px;box-sizing:border-box}
+}
+html[data-si-service=kvm][data-si-rail] #app>.app {width:100%!important;max-width:100%!important}
+html[data-si-service][data-si-rail] #video-custom-header {width:calc(100% - var(--si-rail))!important}
+html[data-si-service=cameramgr] body[arco-theme=dark] {
+  --si-rail-bg:#17191f;--si-rail-fg:#d2d8e2;--si-rail-accent:#89b7ff;
+  & .si-service-nav {height:40px;border-radius:0;background:var(--si-rail-bg)}
+}

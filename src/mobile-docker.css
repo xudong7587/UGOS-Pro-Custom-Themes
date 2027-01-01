@@ -1,0 +1,103 @@
+/* Only change the installed app's 40px title strip and its native sidebar. */
+html[data-si-docker] .si-docker-nav {display:none}
+html[data-si-docker]:has(body#docker > #app > .docker_app > .header + .arco-spin > .page-content > .menu-box) {
+  & .si-docker-nav {
+    position:fixed;top:0;left:0;justify-content:center;width:var(--si-rail,44px);z-index:50;display:flex;align-items:center;
+    height:40px;border:0;border-radius:9px;padding:0;gap:8px;
+    color:var(--color-text-1,#1d2531);background:transparent;font:500 13px/1 system-ui;
+  }
+  & .si-docker-nav:is(:active,[aria-expanded=true]) {color:rgb(var(--primary-6,22,100,245));background:#0055ff12}
+  & .docker_app .page-content > .menu-box {display:none}
+  &[data-si-docker-open] .docker_app .page-content > .menu-box {
+    display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;z-index:4;
+  }
+  & .docker_app .page-content {position:relative}
+  & .docker_app .menu-box .arco-menu {height:100%}
+  & .docker_app .menu-box .arco-menu-inner {
+    box-sizing:border-box;padding:8px;height:100%;
+    overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;
+  }
+  & .docker_app .menu-box .arco-menu-item {min-height:48px}
+  &[data-si-docker-open] .docker_app .page-content > .right-content-box {visibility:hidden;pointer-events:none}
+}
+html[data-si-docker] body#docker > #app > .docker_app {
+  & > .header > .title img.icon:is([src=""],:not([src])) {display:none}
+  & .page-content .right-content-box {width:100%;min-height:0;min-width:0}
+  & .page-content .right-content-box .router-view {margin-inline:4px;box-sizing:border-box;max-width:calc(100% - 8px)}
+  & .overview {padding:0;margin-inline:0;display:flex;flex-direction:column;gap:8px}
+  & .overview > * {flex:none}
+  & .overview .small-screen-tutorial {order:1;margin:0}
+  & .overview .dashboard {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:8px}
+  & .overview .dashboard .cpu-chart {margin:0}
+  & .overview .cpu-memory :is(.cpu-memory-title,.cpu-memory-content) {padding-left:14px}
+  & .overview .cpu-memory .cpu-memory-content {height:136px}
+  & .overview .cpu-memory .cpu-memory-gauge {right:0}
+  & .overview .cpu-memory .cpu-memory-text {right:43px}
+  & .overview .cpu-memory .mem-info .cpu-title {margin-right:14px !important}
+  & .overview .small-kanban {
+    display:grid;grid-template-columns:1fr 84px;height:auto;padding:8px 14px 14px !important;
+  }
+  & .overview .small-kanban .kanban-left {padding-top:8px}
+  & .overview .small-kanban .service-operation {margin-top:6px;font-size:16px}
+  & .overview .small-kanban .kanban-right, & .overview .small-kanban .kanban-right img {width:84px;height:74px}
+  & .overview .small-kanban .kanban-content {
+    position:static;grid-column:1/-1;width:auto;margin-top:4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+  }
+  & .overview .small-kanban .kanban-item {width:auto;padding-left:0 !important}
+  & .overview .small-kanban .kanban-label {font-size:13px}
+  & .overview .small-kanban .kanban-info {min-width:0}
+  @media (max-width:335px) {
+    & .overview .small-kanban .kanban-content {grid-template-columns:1fr 1fr;row-gap:10px}
+    & .container-page .container-item .progress-box {display:grid;grid-template-columns:1fr}
+    & .container-page .container-item .progress-item {width:100%;position:relative}
+  }
+  & .overview .small-kanban .kanban-value {font-size:16px;overflow-wrap:anywhere}
+  & .overview .narrow-screen-chart {margin:0}
+  & .container-page.router-view {width:calc(100% - 8px)}
+  & .container-page .header-content1, & .project-page .project-header {margin-inline:10px}
+  & .project-page .list-scroll .list {padding-inline:8px}
+  & .project-page .list-item1 {
+    display:grid;grid-template-columns:1fr auto;gap:6px;padding:12px;margin-bottom:10px;
+  }
+  & .project-page .list-item1 .left {grid-column:1/-1;min-width:0;margin-right:0}
+  & .project-page .list-item1 .img-box {margin-right:9px}
+  & .project-page .list-item1 .img-box .img {width:32px;height:32px;padding:5px}
+  & .project-page .list-item1 .name-wrap {min-width:0}
+  & .project-page .list-item1 .name {max-width:100%}
+  & .project-page .list-item1 .middle {justify-self:start}
+  & .project-page .list-item1 .right {margin:0;gap:4px}
+  & .container-page .header-wrap, & .project-page .project-header {gap:5px;flex-wrap:wrap}
+  & .container-page .header-wrap .btn-wrap {gap:6px;flex:none}
+  & :is(.project-header,.header-wrap) .arco-btn {padding-inline:7px;flex:none}
+  & .project-header .header-spacer {display:none}
+  & :is(.project-header,.header-wrap) .filterIcon-wrap {flex:none;margin-right:0 !important}
+  & :is(.project-header,.header-wrap) .arco-input-wrapper {flex:1 0 72px;min-width:0;margin-right:0}
+  & .container-page .scroll-container {margin-left:8px}
+  & .container-page .container-item {
+    display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 9px;
+    margin:0 8px 10px 0;padding:12px;
+  }
+  & .container-page .container-item .container-img-box {width:32px;height:32px;display:grid;place-items:center}
+  & .container-page .container-item .container-img {width:22px;height:22px}
+  & .container-page .container-item .container-info-box {width:auto;margin-left:0;min-width:0}
+  & .container-page .container-item .container-content {display:block}
+  & .container-page .container-item .container-content-item {width:100%}
+  & .container-page .container-item .small-character-box {position:static}
+  & .container-page .container-item .progress-box {margin-top:8px !important;gap:10px}
+  & .container-page .container-item .progress-item {flex:1;min-width:0;margin:0}
+  & .container-page .container-item .network-box {margin:5px 0 0 !important;flex-flow:row wrap;gap:10px}
+  & .container-page .container-item .container-handle {grid-column:1/-1;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+  & .mirror > header {padding:0 10px 8px}
+  & .mirror > header .mirror-tabs {margin:0}
+  & .mirror > header .animated-input-wrap {position:static;margin-top:6px;gap:8px}
+  & .mirror > header .animated-input-box {flex:1;min-width:0}
+  & .mirror > header .animated-input-box .animated-input {width:100% !important;margin:0}
+  & .mirror > .tab-content {min-height:0;overflow:auto}
+  & .log-page .header-content {padding-inline:10px;gap:8px}
+  & .log-page .header-content .arco-input-wrapper {min-width:0;flex:1}
+  & .log-page .header-content .arco-input-wrapper + :empty {display:none}
+  & .log-page .header-content .handle-box {display:flex;flex:none}
+  & .log-page .header-content .handle-box .arco-btn {padding-inline:9px}
+  & .migration-page .migration-content {padding-inline:14px;overflow:auto}
+  & .network-box.router-view {padding-inline:12px}
+}
